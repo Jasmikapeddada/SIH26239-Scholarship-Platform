@@ -1,0 +1,38 @@
+flowchart TD
+    A([Student opens portal]) --> B[Register or log in]
+    B --> C[Complete student profile]
+    C --> D[Select Pre-Matric ST Scholarship]
+    D --> E{Application type?}
+    E -->|Fresh| F[Enter Class IX application details]
+    E -->|Renewal| G[Retrieve previous record and enter Class X details]
+    F --> H[Upload scheme-required documents]
+    G --> I[Upload updated academic and other required evidence]
+    I --> J[Run upload and file-quality checks]
+    H --> J
+    J --> K{Required files present and readable?}
+    K -->|No| L[Show missing or unreadable items]
+    L --> M[Student corrects and re-uploads]
+    M --> J
+    K -->|Yes| N[AI document processing]
+    N --> N1[Image preprocessing with OpenCV]
+    N1 --> N2[Document-type classification]
+    N2 --> N3[OCR and text extraction]
+    N3 --> N4[Field extraction and cross-document comparison]
+    N4 --> O[Completeness and scheme eligibility rules]
+    O --> P[Generate explainable verification report]
+    P --> Q[Institute Nodal Officer review]
+    Q --> R{Institute decision}
+    R -->|Correction required| L
+    R -->|Reject with reason| X([Application rejected])
+    R -->|Forward| S[District or State-level officer review]
+    S --> T{Final authorized decision}
+    T -->|Correction required| L
+    T -->|Reject with reason| X
+    T -->|Approve| U[Record sanction decision]
+    U --> V[Calculate eligible benefit components]
+    V --> W[Create simulated payment transaction]
+    W --> Y[Update separate application and payment statuses]
+    Y --> Z([Student views status and payment simulation])
+
+    AA[AI findings are advisory; officers make final decisions] -.-> Q
+    AB[Prototype only: no real bank, PFMS or treasury transfer] -.-> W

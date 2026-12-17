@@ -6,7 +6,7 @@ A collaborative dataset and documentation repository for the SIH26239 project un
 
 This repository organizes scheme-specific information, eligibility rules, document requirements, application workflows, financial benefits, and synthetic test cases to support development and evaluation of an AI-assisted scholarship document intelligence system.
 
-The system is intended to assist students and authorized officers. AI outputs are advisory; final application decisions remain with authorized human officers.
+AI outputs are advisory. Final application decisions remain with authorized human officers.
 
 ## Repository structure
 
@@ -43,7 +43,7 @@ Each scheme folder is intended to contain:
 - Use clear commit messages.
 - Open a Pull Request to propose changes to `main`.
 - Include source references and the applicable academic year/guideline version when adding scheme rules.
-- Do not overwrite another member's work; pull the latest changes before editing.
+- Pull the latest changes before editing to reduce conflicts.
 
 ## Data and privacy rules
 
