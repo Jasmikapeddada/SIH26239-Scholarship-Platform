@@ -1,0 +1,162 @@
+{
+  "schema_version": "1.0",
+  "scheme_id": "MOTA_PRE_MATRIC_ST",
+  "scheme_name": "Pre-Matric Scholarship for ST Students studying in Classes IX and X",
+  "renewal_type": "Class IX to Class X",
+  "rule_basis": {
+    "primary_guideline": "MoTA Pre-Matric Scholarship Guidelines dated 17 October 2022",
+    "guideline_coverage": "2021-22 to 2025-26",
+    "official_reference": "https://tribal.nic.in/downloads/guidelines/pre-matric/guidelines-Pre-matric-17-Oct-2022.pdf",
+    "currency_warning": "Verify continuation orders and amendments before applying these rules to academic year 2026-27 or later."
+  },
+  "renewal_policy": {
+    "renewal_is_automatic": false,
+    "human_officer_verification_required": true,
+    "renewal_target_class": "X",
+    "previous_class": "IX",
+    "final_decision_authority": "Authorised scheme officers",
+    "missing_information_policy": "Missing academic or document information must be marked incomplete or sent for manual review. Do not automatically reject the student."
+  },
+  "rules": [
+    {
+      "rule_id": "PMR001",
+      "rule_name": "Previous Scholarship Record",
+      "category": "renewal_history",
+      "field": "student.previous_class",
+      "operator": "equals",
+      "expected_value": "IX",
+      "severity": "mandatory",
+      "failure_result": "manual_review",
+      "failure_message": "The renewal application must be associated with the student's previous Class IX scholarship record.",
+      "notes": "Use the previous application or award record to establish the renewal link. If the record cannot be found, refer the case for officer verification."
+    },
+    {
+      "rule_id": "PMR002",
+      "rule_name": "Promotion to Class X",
+      "category": "academic_progression",
+      "field": "student.current_class",
+      "operator": "equals",
+      "expected_value": "X",
+      "severity": "mandatory",
+      "failure_result": "fail",
+      "failure_message": "This renewal process is intended for a student progressing from Class IX to Class X."
+    },
+    {
+      "rule_id": "PMR003",
+      "rule_name": "Passed Class IX",
+      "category": "academic_progression",
+      "field": "academic.previous_class_result",
+      "operator": "equals",
+      "expected_value": "pass",
+      "severity": "mandatory",
+      "failure_result": "fail",
+      "failure_message": "The student must pass Class IX to qualify for renewal in Class X.",
+      "notes": "The result must be supported by the institution's academic record or marksheet and verified by the authorised officer."
+    },
+    {
+      "rule_id": "PMR004",
+      "rule_name": "Good Conduct",
+      "category": "student_conduct",
+      "field": "student.good_conduct_status",
+      "operator": "equals",
+      "expected_value": true,
+      "severity": "mandatory",
+      "failure_result": "manual_review",
+      "failure_message": "Renewal is subject to the student's good conduct.",
+      "notes": "Do not create an automated conduct score. Use institution confirmation and officer verification."
+    },
+    {
+      "rule_id": "PMR005",
+      "rule_name": "Regular Attendance",
+      "category": "attendance",
+      "field": "student.regular_attendance_confirmed",
+      "operator": "equals",
+      "expected_value": true,
+      "severity": "mandatory",
+      "failure_result": "manual_review",
+      "failure_message": "Renewal is subject to regular attendance.",
+      "notes": "The central guideline does not specify a universal numeric attendance percentage. Do not invent one. Store any applicable State-specific threshold separately after verification."
+    },
+    {
+      "rule_id": "PMR006",
+      "rule_name": "No Repeat Award for the Same Class",
+      "category": "renewal_history",
+      "field": "student.previous_award_for_class_X",
+      "operator": "equals",
+      "expected_value": false,
+      "severity": "mandatory",
+      "failure_result": "fail",
+      "failure_message": "The scholarship cannot be awarded again for the same class.",
+      "notes": "Check the available award history. If reliable history is unavailable, send the case for manual review."
+    },
+    {
+      "rule_id": "PMR007",
+      "rule_name": "Income Certificate Validity",
+      "category": "document_validity",
+      "field": "documents.income_certificate",
+      "operator": "valid_for_class_X",
+      "expected_value": true,
+      "severity": "mandatory",
+      "failure_result": "manual_review",
+      "failure_message": "Verify that the income certificate submitted at admission to Class IX remains valid for Class X.",
+      "notes": "The guideline states that the income certificate is obtained once at admission to Class IX and remains valid for Class X, subject to the stated requirements."
+    },
+    {
+      "rule_id": "PMR008",
+      "rule_name": "Continued Compliance with Scheme Conditions",
+      "category": "general_eligibility",
+      "field": "application.central_scheme_conditions",
+      "operator": "verified",
+      "expected_value": true,
+      "severity": "mandatory",
+      "failure_result": "manual_review",
+      "failure_message": "The student's continuing compliance with applicable scheme conditions must be verified.",
+      "notes": "Re-check relevant conditions such as ST status, domicile, institution recognition, bank details and scholarship overlap where required or where information has changed."
+    },
+    {
+      "rule_id": "PMR009",
+      "rule_name": "Institute Verification",
+      "category": "officer_verification",
+      "field": "verification.institute_nodal_officer_status",
+      "operator": "equals",
+      "expected_value": "verified",
+      "severity": "mandatory",
+      "failure_result": "manual_review",
+      "failure_message": "The renewal application requires verification by the Institute Nodal Officer."
+    },
+    {
+      "rule_id": "PMR010",
+      "rule_name": "Further State or District Verification",
+      "category": "officer_verification",
+      "field": "verification.state_or_district_officer_status",
+      "operator": "verified_or_not_yet_processed",
+      "expected_value": true,
+      "severity": "mandatory",
+      "failure_result": "manual_review",
+      "failure_message": "The application must follow the applicable State or UT verification process.",
+      "notes": "The system should track the verification stage and route the case to the appropriate authorised officer. It must not create or assume real officer identities."
+    }
+  ],
+  "renewal_workflow": [
+    "Student logs in using the existing account.",
+    "Student selects the previous Class IX application.",
+    "System loads the previous application details for review.",
+    "Student selects renewal for Class X.",
+    "Student updates information that has changed.",
+    "Student provides the Class IX result or promotion details and any documents requested by the applicable portal.",
+    "AI-assisted document processing extracts relevant information and flags possible issues.",
+    "The eligibility rules engine evaluates the renewal conditions.",
+    "The system generates a renewal verification report.",
+    "Institute Nodal Officer reviews the application.",
+    "District or State officers complete the applicable verification stages.",
+    "The authorised department makes the final decision.",
+    "For the project prototype, payment status is updated using simulated payment records only."
+  ],
+  "decision_logic": {
+    "all_renewal_conditions_pass": "Mark as provisionally eligible for officer review.",
+    "class_IX_result_not_pass": "Mark the academic progression condition as failed.",
+    "attendance_or_conduct_unclear": "Send for manual review.",
+    "income_certificate_question": "Check the Class IX admission certificate and its validity for Class X; do not automatically demand a new certificate unless the applicable rule requires it.",
+    "final_decision_authority": "Authorised scheme officers, not the AI system."
+  }
+}

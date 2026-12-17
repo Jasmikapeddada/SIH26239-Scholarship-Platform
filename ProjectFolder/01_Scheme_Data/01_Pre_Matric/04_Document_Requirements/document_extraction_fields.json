@@ -1,0 +1,438 @@
+{
+  "schema_version": "1.0",
+  "scheme_id": "MOTA_PRE_MATRIC_ST",
+  "purpose": "Defines the fields to be extracted from Pre-Matric Scholarship application documents.",
+  "extraction_policy": {
+    "ocr_engine": "PaddleOCR",
+    "preprocessing": "OpenCV",
+    "information_extraction": [
+      "Regex",
+      "spaCy NER",
+      "Rule-based field extraction"
+    ],
+    "classification": "TF-IDF and Linear SVM or an equivalent trained document classifier",
+    "confidence_policy": {
+      "high_confidence": "Field may be used for automated comparison, subject to validation.",
+      "medium_confidence": "Flag the field for review if it affects eligibility.",
+      "low_confidence": "Do not rely on the extracted value; request a clearer document or manual verification."
+    },
+    "confidence_thresholds": {
+      "high": 0.90,
+      "medium": 0.70,
+      "low": 0.70
+    },
+    "threshold_note": "These are initial prototype thresholds, not official government standards. Tune them using a labelled validation dataset.",
+    "human_verification_required": true,
+    "raw_document_storage": "Store uploaded documents only in an access-controlled environment with an appropriate retention policy.",
+    "sensitive_data_policy": "Use synthetic or masked Aadhaar and bank information in development and AI training datasets."
+  },
+  "common_fields": [
+    {
+      "field_id": "EXT001",
+      "field_name": "student_name",
+      "data_type": "string",
+      "extraction_methods": [
+        "OCR",
+        "NER",
+        "label_based_extraction"
+      ],
+      "normalization": "Trim whitespace and standardise letter case for comparison. Preserve the original extracted value.",
+      "required": true
+    },
+    {
+      "field_id": "EXT002",
+      "field_name": "father_or_mother_name",
+      "data_type": "string",
+      "extraction_methods": [
+        "OCR",
+        "NER",
+        "label_based_extraction"
+      ],
+      "normalization": "Trim whitespace and standardise letter case for comparison.",
+      "required": false
+    },
+    {
+      "field_id": "EXT003",
+      "field_name": "date_of_birth",
+      "data_type": "date",
+      "extraction_methods": [
+        "OCR",
+        "Regex",
+        "date_parser"
+      ],
+      "accepted_formats": [
+        "DD-MM-YYYY",
+        "DD/MM/YYYY",
+        "YYYY-MM-DD"
+      ],
+      "normalization": "Convert valid dates to YYYY-MM-DD while preserving the original extracted text.",
+      "required": false
+    },
+    {
+      "field_id": "EXT004",
+      "field_name": "certificate_number",
+      "data_type": "string",
+      "extraction_methods": [
+        "OCR",
+        "Regex",
+        "label_based_extraction"
+      ],
+      "normalization": "Remove accidental whitespace around the value. Do not remove meaningful characters.",
+      "required": false
+    },
+    {
+      "field_id": "EXT005",
+      "field_name": "issue_date",
+      "data_type": "date",
+      "extraction_methods": [
+        "OCR",
+        "Regex",
+        "date_parser"
+      ],
+      "accepted_formats": [
+        "DD-MM-YYYY",
+        "DD/MM/YYYY",
+        "YYYY-MM-DD"
+      ],
+      "normalization": "Convert valid dates to YYYY-MM-DD.",
+      "required": false
+    },
+    {
+      "field_id": "EXT006",
+      "field_name": "issuing_authority",
+      "data_type": "string",
+      "extraction_methods": [
+        "OCR",
+        "NER",
+        "label_based_extraction"
+      ],
+      "normalization": "Trim whitespace and preserve the extracted authority name.",
+      "required": false
+    },
+    {
+      "field_id": "EXT007",
+      "field_name": "issuing_state_or_ut",
+      "data_type": "string",
+      "extraction_methods": [
+        "OCR",
+        "NER",
+        "dictionary_matching"
+      ],
+      "normalization": "Map recognised State or UT name variations to a standard name while retaining the original value.",
+      "required": false
+    }
+  ],
+  "document_fields": [
+    {
+      "document_id": "PMDOC001",
+      "document_type": "identity_document",
+      "fields": [
+        {
+          "field_name": "student_name",
+          "data_type": "string",
+          "required": true,
+          "comparison_targets": [
+            "application.student_name",
+            "domicile_certificate.student_name",
+            "st_certificate.student_name"
+          ]
+        },
+        {
+          "field_name": "aadhaar_number_or_masked_identifier",
+          "data_type": "string",
+          "required": true,
+          "sensitive": true,
+          "comparison_targets": [
+            "application.masked_aadhaar_identifier"
+          ],
+          "privacy_rule": "Do not save full Aadhaar values in the AI training dataset. Use masked or synthetic values."
+        },
+        {
+          "field_name": "date_of_birth",
+          "data_type": "date",
+          "required": false,
+          "comparison_targets": [
+            "application.date_of_birth"
+          ]
+        }
+      ]
+    },
+    {
+      "document_id": "PMDOC002",
+      "document_type": "domicile_certificate",
+      "fields": [
+        {
+          "field_name": "student_name",
+          "data_type": "string",
+          "required": true,
+          "comparison_targets": [
+            "application.student_name",
+            "identity_document.student_name",
+            "st_certificate.student_name"
+          ]
+        },
+        {
+          "field_name": "father_or_mother_name",
+          "data_type": "string",
+          "required": false,
+          "comparison_targets": [
+            "application.parent_name",
+            "income_certificate.parent_or_guardian_name"
+          ]
+        },
+        {
+          "field_name": "domicile_state_or_ut",
+          "data_type": "string",
+          "required": true,
+          "comparison_targets": [
+            "application.domicile_state"
+          ]
+        },
+        {
+          "field_name": "certificate_number",
+          "data_type": "string",
+          "required": false
+        },
+        {
+          "field_name": "issue_date",
+          "data_type": "date",
+          "required": false
+        },
+        {
+          "field_name": "issuing_authority",
+          "data_type": "string",
+          "required": false
+        }
+      ]
+    },
+    {
+      "document_id": "PMDOC003",
+      "document_type": "st_caste_certificate",
+      "fields": [
+        {
+          "field_name": "student_name",
+          "data_type": "string",
+          "required": true,
+          "comparison_targets": [
+            "application.student_name",
+            "identity_document.student_name",
+            "domicile_certificate.student_name"
+          ]
+        },
+        {
+          "field_name": "tribe_name",
+          "data_type": "string",
+          "required": true,
+          "comparison_targets": [
+            "application.declared_tribe"
+          ]
+        },
+        {
+          "field_name": "certificate_number",
+          "data_type": "string",
+          "required": false
+        },
+        {
+          "field_name": "issue_date",
+          "data_type": "date",
+          "required": false
+        },
+        {
+          "field_name": "issuing_authority",
+          "data_type": "string",
+          "required": false
+        },
+        {
+          "field_name": "issuing_state_or_ut",
+          "data_type": "string",
+          "required": false,
+          "comparison_targets": [
+            "application.domicile_state"
+          ]
+        }
+      ]
+    },
+    {
+      "document_id": "PMDOC004",
+      "document_type": "income_certificate",
+      "fields": [
+        {
+          "field_name": "student_name_or_family_reference",
+          "data_type": "string",
+          "required": true,
+          "comparison_targets": [
+            "application.student_name"
+          ]
+        },
+        {
+          "field_name": "parent_or_guardian_name",
+          "data_type": "string",
+          "required": false,
+          "comparison_targets": [
+            "application.parent_name",
+            "application.guardian_name"
+          ]
+        },
+        {
+          "field_name": "annual_family_income",
+          "data_type": "number",
+          "unit": "INR",
+          "required": true,
+          "extraction_methods": [
+            "OCR",
+            "Regex",
+            "numeric_value_parser"
+          ],
+          "comparison_targets": [
+            "application.declared_annual_family_income",
+            "eligibility_rules.maximum_annual_income"
+          ]
+        },
+        {
+          "field_name": "income_period_or_financial_year",
+          "data_type": "string",
+          "required": true,
+          "comparison_targets": [
+            "application.academic_year",
+            "application.class_IX_admission_year"
+          ]
+        },
+        {
+          "field_name": "certificate_number",
+          "data_type": "string",
+          "required": false
+        },
+        {
+          "field_name": "issue_date",
+          "data_type": "date",
+          "required": true
+        },
+        {
+          "field_name": "issuing_authority",
+          "data_type": "string",
+          "required": false
+        }
+      ]
+    },
+    {
+      "document_id": "PMDOC005",
+      "document_type": "disability_certificate",
+      "fields": [
+        {
+          "field_name": "student_name",
+          "data_type": "string",
+          "required": true,
+          "comparison_targets": [
+            "application.student_name"
+          ]
+        },
+        {
+          "field_name": "disability_or_medical_condition",
+          "data_type": "string",
+          "required": true
+        },
+        {
+          "field_name": "certificate_number",
+          "data_type": "string",
+          "required": false
+        },
+        {
+          "field_name": "issue_date",
+          "data_type": "date",
+          "required": false
+        },
+        {
+          "field_name": "issuing_medical_authority",
+          "data_type": "string",
+          "required": false
+        },
+        {
+          "field_name": "issuing_state_or_ut",
+          "data_type": "string",
+          "required": false
+        }
+      ]
+    },
+    {
+      "document_id": "PMDOC006",
+      "document_type": "student_photograph",
+      "fields": [
+        {
+          "field_name": "photograph_image",
+          "data_type": "image",
+          "required": true,
+          "extraction_methods": [
+            "image_quality_analysis"
+          ],
+          "notes": "Check that an image is present and usable. Do not perform face recognition or biometric matching."
+        }
+      ]
+    }
+  ],
+  "renewal_extraction_fields": [
+    {
+      "document_type": "class_IX_marksheet_or_result_record",
+      "status": "portal_or_institution_dependent",
+      "fields": [
+        {
+          "field_name": "student_name",
+          "data_type": "string",
+          "required": true
+        },
+        {
+          "field_name": "school_name",
+          "data_type": "string",
+          "required": false
+        },
+        {
+          "field_name": "class",
+          "data_type": "string",
+          "required": true
+        },
+        {
+          "field_name": "academic_year",
+          "data_type": "string",
+          "required": true
+        },
+        {
+          "field_name": "result_status",
+          "data_type": "string",
+          "required": true,
+          "expected_values": [
+            "pass",
+            "fail",
+            "promoted",
+            "unclear"
+          ]
+        }
+      ],
+      "notes": "This extraction profile supports renewal verification. The exact evidence requested must follow the applicable portal or institution process."
+    }
+  ],
+  "extraction_output_format": {
+    "document_id": "PMDOC003",
+    "document_type": "st_caste_certificate",
+    "file_name": "sample_st_certificate.png",
+    "extraction_status": "completed",
+    "fields": {
+      "student_name": {
+        "value": "Sample Student",
+        "confidence": 0.96
+      },
+      "tribe_name": {
+        "value": "Sample Tribe",
+        "confidence": 0.91
+      },
+      "certificate_number": {
+        "value": "SAMPLE-12345",
+        "confidence": 0.94
+      },
+      "issue_date": {
+        "value": "2025-06-15",
+        "confidence": 0.93
+      }
+    },
+    "requires_manual_review": false,
+    "note": "Illustrative synthetic output only. It is not a real certificate or verification result."
+  }
+}

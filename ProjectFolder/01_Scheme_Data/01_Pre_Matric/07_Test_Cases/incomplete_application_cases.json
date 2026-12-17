@@ -1,0 +1,221 @@
+
+{
+  "dataset_version": "1.0",
+  "scheme_id": "MOTA_PRE_MATRIC_ST",
+  "dataset_type": "incomplete_application_cases",
+  "description": "Synthetic cases for testing missing, unreadable and invalid application documents.",
+  "test_cases": [
+    {
+      "case_id": "PM_INC_001",
+      "application_id": "SIM-PM-2026-301",
+      "application_type": "fresh",
+      "student": {
+        "name": "Pavan Kumar",
+        "category": "ST",
+        "class": "IX"
+      },
+      "documents": {
+        "aadhaar_details": "available",
+        "domicile_certificate": "available",
+        "st_certificate": "missing",
+        "income_certificate": "available",
+        "photograph": "available"
+      },
+      "expected_result": {
+        "application_completeness": "incomplete",
+        "missing_documents": [
+          "st_certificate"
+        ],
+        "correction_required": true,
+        "eligibility": "not_evaluated",
+        "reason": "The mandatory ST certificate is missing."
+      }
+    },
+    {
+      "case_id": "PM_INC_002",
+      "application_id": "SIM-PM-2026-302",
+      "application_type": "fresh",
+      "student": {
+        "name": "Rani Devi",
+        "category": "ST",
+        "class": "IX"
+      },
+      "documents": {
+        "aadhaar_details": "available",
+        "domicile_certificate": "missing",
+        "st_certificate": "available",
+        "income_certificate": "available",
+        "photograph": "available"
+      },
+      "expected_result": {
+        "application_completeness": "incomplete",
+        "missing_documents": [
+          "domicile_certificate"
+        ],
+        "correction_required": true,
+        "eligibility": "not_evaluated",
+        "reason": "The domicile certificate has not been uploaded."
+      }
+    },
+    {
+      "case_id": "PM_INC_003",
+      "application_id": "SIM-PM-2026-303",
+      "application_type": "fresh",
+      "student": {
+        "name": "Suresh Murmu",
+        "category": "ST",
+        "class": "IX"
+      },
+      "documents": {
+        "aadhaar_details": "available",
+        "domicile_certificate": "available",
+        "st_certificate": "available",
+        "income_certificate": "missing",
+        "photograph": "available"
+      },
+      "expected_result": {
+        "application_completeness": "incomplete",
+        "missing_documents": [
+          "income_certificate"
+        ],
+        "correction_required": true,
+        "eligibility": "not_evaluated",
+        "reason": "The family income certificate is missing."
+      }
+    },
+    {
+      "case_id": "PM_INC_004",
+      "application_id": "SIM-PM-2026-304",
+      "application_type": "fresh",
+      "student": {
+        "name": "Meena Naik",
+        "category": "ST",
+        "class": "IX"
+      },
+      "documents": {
+        "aadhaar_details": "available",
+        "domicile_certificate": "available",
+        "st_certificate": "available",
+        "income_certificate": "available",
+        "photograph": "missing"
+      },
+      "expected_result": {
+        "application_completeness": "incomplete",
+        "missing_documents": [
+          "photograph"
+        ],
+        "correction_required": true,
+        "eligibility": "not_evaluated",
+        "reason": "The required scanned passport-size photograph is missing."
+      }
+    },
+    {
+      "case_id": "PM_INC_005",
+      "application_id": "SIM-PM-2026-305",
+      "application_type": "fresh",
+      "student": {
+        "name": "Naveen Soren",
+        "category": "ST",
+        "class": "IX"
+      },
+      "documents": {
+        "aadhaar_details": "available",
+        "domicile_certificate": "available",
+        "st_certificate": "available",
+        "income_certificate": "unreadable",
+        "photograph": "available"
+      },
+      "expected_result": {
+        "application_completeness": "incomplete",
+        "unreadable_documents": [
+          "income_certificate"
+        ],
+        "correction_required": true,
+        "eligibility": "not_evaluated",
+        "reason": "The uploaded income certificate is not readable. Request a clearer scan."
+      }
+    },
+    {
+      "case_id": "PM_INC_006",
+      "application_id": "SIM-PM-2026-306",
+      "application_type": "fresh",
+      "student": {
+        "name": "Kavya Devi",
+        "category": "ST",
+        "class": "IX",
+        "disability_allowance_claimed": true
+      },
+      "documents": {
+        "aadhaar_details": "available",
+        "domicile_certificate": "available",
+        "st_certificate": "available",
+        "income_certificate": "available",
+        "photograph": "available",
+        "disability_certificate": "missing"
+      },
+      "expected_result": {
+        "application_completeness": "complete_for_regular_benefit",
+        "conditional_benefit_status": "incomplete",
+        "missing_conditional_documents": [
+          "disability_certificate"
+        ],
+        "disability_allowance": "not_evaluated",
+        "correction_required": true,
+        "reason": "The student has claimed the additional disability allowance but has not uploaded the supporting certificate. The regular scholarship documents are otherwise complete."
+      }
+    },
+    {
+      "case_id": "PM_INC_007",
+      "application_id": "SIM-PM-2026-307",
+      "application_type": "renewal",
+      "student": {
+        "name": "Rohit Kumar",
+        "category": "ST",
+        "class": "X",
+        "previous_class": "IX"
+      },
+      "documents": {
+        "previous_application_record": "available",
+        "class_ix_result": "missing",
+        "domicile_certificate": "previously_verified",
+        "st_certificate": "previously_verified",
+        "income_certificate": "valid_for_class_x"
+      },
+      "expected_result": {
+        "application_completeness": "incomplete",
+        "missing_documents": [
+          "class_ix_result"
+        ],
+        "correction_required": true,
+        "eligibility": "not_evaluated",
+        "reason": "The Class IX result or promotion evidence required to evaluate renewal has not been provided."
+      }
+    },
+    {
+      "case_id": "PM_INC_008",
+      "application_id": "SIM-PM-2026-308",
+      "application_type": "fresh",
+      "student": {
+        "name": "Sanjay Murmu",
+        "category": "ST",
+        "class": "IX"
+      },
+      "documents": {
+        "aadhaar_details": "available",
+        "domicile_certificate": "available",
+        "st_certificate": "available",
+        "income_certificate": "expired_or_not_valid_for_application",
+        "photograph": "available"
+      },
+      "expected_result": {
+        "application_completeness": "incomplete",
+        "invalid_documents": [
+          "income_certificate"
+        ],
+        "correction_required": true,
+        "eligibility": "not_evaluated",
+        "reason": "The uploaded income certificate does not satisfy the applicable validity requirements. Request a valid certificate or refer the issue for officer verification."
+      }
+    }
+  ]
+}

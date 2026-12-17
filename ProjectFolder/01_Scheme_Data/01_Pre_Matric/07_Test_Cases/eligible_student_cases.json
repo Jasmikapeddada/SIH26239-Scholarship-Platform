@@ -1,0 +1,211 @@
+
+{
+  "dataset_version": "1.0",
+  "scheme_id": "MOTA_PRE_MATRIC_ST",
+  "dataset_type": "eligible_student_cases",
+  "description": "Synthetic student applications that satisfy the documented Pre-Matric ST scholarship eligibility conditions.",
+  "test_cases": [
+    {
+      "case_id": "PM_ELG_001",
+      "application_id": "SIM-PM-2026-001",
+      "application_type": "fresh",
+      "student": {
+        "name": "Aarav Kumar",
+        "category": "ST",
+        "domicile_state": "Andhra Pradesh",
+        "tribe_notification_valid_for_domicile": true,
+        "class": "IX",
+        "school_type": "government_recognised",
+        "family_annual_gross_income": 180000,
+        "parents_status": "both_alive",
+        "both_parents_working": true,
+        "receiving_another_scholarship": false,
+        "accommodation_type": "day_scholar",
+        "disability_allowance_claimed": false
+      },
+      "documents": {
+        "aadhaar_details": "available",
+        "domicile_certificate": "valid",
+        "st_certificate": "valid",
+        "income_certificate": "valid",
+        "photograph": "available"
+      },
+      "expected_result": {
+        "eligibility": "eligible",
+        "document_completeness": "complete",
+        "manual_review_required": false,
+        "expected_annual_benefit_inr": 3000,
+        "reason": "Meets the documented ST, domicile, class, institution and income conditions."
+      }
+    },
+    {
+      "case_id": "PM_ELG_002",
+      "application_id": "SIM-PM-2026-002",
+      "application_type": "fresh",
+      "student": {
+        "name": "Bhuvana Devi",
+        "category": "ST",
+        "domicile_state": "Andhra Pradesh",
+        "tribe_notification_valid_for_domicile": true,
+        "class": "IX",
+        "school_type": "government",
+        "family_annual_gross_income": 220000,
+        "parents_status": "both_alive",
+        "both_parents_working": false,
+        "receiving_another_scholarship": false,
+        "accommodation_type": "hosteller",
+        "disability_allowance_claimed": false
+      },
+      "documents": {
+        "aadhaar_details": "available",
+        "domicile_certificate": "valid",
+        "st_certificate": "valid",
+        "income_certificate": "valid",
+        "photograph": "available"
+      },
+      "expected_result": {
+        "eligibility": "eligible",
+        "document_completeness": "complete",
+        "manual_review_required": false,
+        "expected_annual_benefit_inr": 6250,
+        "reason": "Meets the documented eligibility conditions and is classified as a hosteller."
+      }
+    },
+    {
+      "case_id": "PM_ELG_003",
+      "application_id": "SIM-PM-2026-003",
+      "application_type": "renewal",
+      "student": {
+        "name": "Charan Naik",
+        "category": "ST",
+        "domicile_state": "Odisha",
+        "tribe_notification_valid_for_domicile": true,
+        "class": "X",
+        "previous_class": "IX",
+        "previous_class_result": "passed",
+        "school_type": "government_recognised",
+        "family_annual_gross_income": 200000,
+        "income_certificate_valid_for_class_x": true,
+        "receiving_another_scholarship": false,
+        "accommodation_type": "day_scholar",
+        "disability_allowance_claimed": false,
+        "conduct_and_attendance_verified": true
+      },
+      "documents": {
+        "previous_application_record": "available",
+        "class_ix_result": "available",
+        "domicile_certificate": "valid",
+        "st_certificate": "valid",
+        "income_certificate": "valid_for_class_x"
+      },
+      "expected_result": {
+        "eligibility": "eligible",
+        "document_completeness": "complete",
+        "manual_review_required": false,
+        "expected_annual_benefit_inr": 3000,
+        "reason": "Passed Class IX and satisfies the documented renewal conditions."
+      }
+    },
+    {
+      "case_id": "PM_ELG_004",
+      "application_id": "SIM-PM-2026-004",
+      "application_type": "fresh",
+      "student": {
+        "name": "Divya Kumari",
+        "category": "ST",
+        "domicile_state": "Jharkhand",
+        "tribe_notification_valid_for_domicile": true,
+        "class": "IX",
+        "school_type": "government_recognised",
+        "family_annual_gross_income": 150000,
+        "parents_status": "orphan",
+        "guardian_supporting_student": true,
+        "receiving_another_scholarship": false,
+        "accommodation_type": "day_scholar",
+        "disability_allowance_claimed": false
+      },
+      "documents": {
+        "aadhaar_details": "available",
+        "domicile_certificate": "valid",
+        "st_certificate": "valid",
+        "photograph": "available",
+        "guardian_relationship_evidence": "available"
+      },
+      "expected_result": {
+        "eligibility": "eligible",
+        "document_completeness": "complete",
+        "manual_review_required": false,
+        "expected_annual_benefit_inr": 3000,
+        "reason": "The guideline provides an exception to the income condition for an orphan supported by a guardian. The guardian income must not be used to reject this case."
+      }
+    },
+    {
+      "case_id": "PM_ELG_005",
+      "application_id": "SIM-PM-2026-005",
+      "application_type": "fresh",
+      "student": {
+        "name": "Esha Murmu",
+        "category": "ST",
+        "domicile_state": "Odisha",
+        "tribe_notification_valid_for_domicile": true,
+        "class": "IX",
+        "school_type": "government_recognised",
+        "family_annual_gross_income": 240000,
+        "parents_status": "both_alive",
+        "receiving_another_scholarship": false,
+        "accommodation_type": "day_scholar",
+        "disability_allowance_claimed": true,
+        "qualifying_disability_certificate": true
+      },
+      "documents": {
+        "aadhaar_details": "available",
+        "domicile_certificate": "valid",
+        "st_certificate": "valid",
+        "income_certificate": "valid",
+        "photograph": "available",
+        "disability_certificate": "valid"
+      },
+      "expected_result": {
+        "eligibility": "eligible",
+        "document_completeness": "complete",
+        "manual_review_required": false,
+        "expected_annual_benefit_inr": 10200,
+        "reason": "Meets the documented eligibility conditions and has supporting evidence for the additional disability allowance."
+      }
+    },
+    {
+      "case_id": "PM_ELG_006",
+      "application_id": "SIM-PM-2026-006",
+      "application_type": "fresh",
+      "student": {
+        "name": "Farhan Soren",
+        "category": "ST",
+        "domicile_state": "Jharkhand",
+        "tribe_notification_valid_for_domicile": true,
+        "class": "IX",
+        "school_type": "government_recognised",
+        "family_annual_gross_income": 200000,
+        "studying_outside_domicile_state": true,
+        "current_study_state": "West Bengal",
+        "receiving_another_scholarship": false,
+        "accommodation_type": "hosteller",
+        "disability_allowance_claimed": false
+      },
+      "documents": {
+        "aadhaar_details": "available",
+        "domicile_certificate": "valid",
+        "st_certificate": "valid",
+        "income_certificate": "valid",
+        "photograph": "available"
+      },
+      "expected_result": {
+        "eligibility": "eligible",
+        "document_completeness": "complete",
+        "processing_domicile_state": "Jharkhand",
+        "manual_review_required": false,
+        "expected_annual_benefit_inr": 6250,
+        "reason": "The domicile State processes the application even when the student studies in another State."
+      }
+    }
+  ]
+}

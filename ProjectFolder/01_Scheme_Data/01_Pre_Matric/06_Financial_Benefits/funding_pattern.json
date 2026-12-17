@@ -1,0 +1,76 @@
+
+{
+  "schema_version": "1.0",
+  "scheme_id": "MOTA_PRE_MATRIC_ST",
+  "scheme_name": "Pre-Matric Scholarship for ST Students studying in Classes IX and X",
+  "funding_type": "Centrally Sponsored Scheme",
+  "rule_basis": {
+    "guideline_date": "2022-10-17",
+    "guideline_coverage": "2021-22 to 2025-26",
+    "official_reference": "https://tribal.nic.in/downloads/guidelines/pre-matric/guidelines-Pre-matric-17-Oct-2022.pdf",
+    "currency_note": "Verify whether the funding pattern has been continued or amended for 2026-27 and subsequent academic years."
+  },
+  "funding_sharing": [
+    {
+      "category": "General States",
+      "central_government_share_percent": 75,
+      "state_government_share_percent": 25,
+      "total_percent": 100
+    },
+    {
+      "category": "North Eastern and specified Hilly States",
+      "central_government_share_percent": 90,
+      "state_government_share_percent": 10,
+      "total_percent": 100
+    },
+    {
+      "category": "Union Territories without Legislature",
+      "central_government_share_percent": 100,
+      "state_government_share_percent": 0,
+      "total_percent": 100
+    }
+  ],
+  "fund_release_conditions": [
+    "Submission of required utilization certificates.",
+    "Release or provision of the corresponding State share, wherever applicable.",
+    "Submission of the required Statement of Expenditure.",
+    "Compliance with applicable fund-release and monitoring requirements.",
+    "Required information and expenditure records reflected through the prescribed systems."
+  ],
+  "funding_responsibilities": {
+    "central_government": [
+      "Provides the applicable Central Government share.",
+      "Monitors implementation and fund utilization.",
+      "Reviews expenditure and required reports."
+    ],
+    "state_government_or_ut_administration": [
+      "Provides the applicable State share, wherever required.",
+      "Implements the scheme through the prescribed State or UT mechanism.",
+      "Processes eligible applications and coordinates disbursement.",
+      "Maintains expenditure and utilization records."
+    ]
+  },
+  "prototype_configuration": {
+    "funding_pattern_storage": true,
+    "automatic_fund_release": false,
+    "government_account_integration": false,
+    "real_fund_transfer": false,
+    "funding_share_calculation": "For demonstration only, calculate the Central and State shares using the configured percentages and a sample total expenditure.",
+    "sample_data_only": true,
+    "note": "The prototype demonstrates funding-share calculations. It does not process government funds or determine actual fund releases."
+  },
+  "sample_calculation": {
+    "description": "Illustrative calculation for a general State. This is not an actual government fund release.",
+    "sample_total_scheme_expenditure_inr": 1000000,
+    "central_government_share_percent": 75,
+    "state_government_share_percent": 25,
+    "calculated_central_share_inr": 750000,
+    "calculated_state_share_inr": 250000
+  },
+  "important_distinction": [
+    "Funding-sharing percentages describe the division of scheme expenditure between governments.",
+    "Student scholarship entitlement is calculated separately using the applicable benefit rates.",
+    "The Central Government share must not be confused with the amount payable to an individual student.",
+    "The prototype must not claim that it releases funds to students or government departments."
+  ]
+}

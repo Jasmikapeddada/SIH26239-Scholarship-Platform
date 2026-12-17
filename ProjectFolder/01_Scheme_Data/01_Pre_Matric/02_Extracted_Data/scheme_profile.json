@@ -1,0 +1,193 @@
+{
+  "scheme_id": "MOTA_PRE_MATRIC_ST",
+  "scheme_name": "Pre-Matric Scholarship for Scheduled Tribe Students Studying in Classes IX and X",
+  "short_name": "Pre-Matric Scholarship for ST Students",
+  "ministry": "Ministry of Tribal Affairs, Government of India",
+  "implementing_authority": "State Governments and Union Territory Administrations",
+  "scheme_type": "Centrally Sponsored Scheme",
+  "beneficiary_category": "Scheduled Tribe (ST)",
+  "study_level": "Pre-Matric",
+  "eligible_classes": [
+    9,
+    10
+  ],
+  "geographical_scope": "Studies in India; scholarship awarded by the student's domicile State/UT",
+  "objective": "Support ST students in Classes IX and X, reduce dropouts during the transition to secondary education, and improve progression to post-matric education.",
+  "guideline": {
+    "title": "Pre-Matric Scholarship for Scheduled Tribe Students Studying in Classes IX & X – Guidelines",
+    "issuing_authority": "Ministry of Tribal Affairs",
+    "document_date": "2022-10-17",
+    "stated_scheme_period": "2021-22 to 2025-26",
+    "source_file": "guidelines-Pre-matric-17-Oct-2022.pdf",
+    "source_pages": "PDF pages 1-12"
+  },
+  "academic_year_applicability": {
+    "last_year_explicitly_covered_in_guideline": "2025-26",
+    "status_for_2026_27": "Needs confirmation from a current MoTA continuation/revised guideline or official State/NSP notification before being treated as current.",
+    "note": "Do not assume the 2021-22 to 2025-26 guideline period automatically extends to 2026-27."
+  },
+  "application_types": [
+    "Fresh",
+    "Renewal"
+  ],
+  "eligibility_summary": {
+    "student_category": "Must belong to an ST notified in relation to the student's domicile State/UT.",
+    "school_type": "Government school or school recognised by Government or a Central/State Board of Secondary Education.",
+    "family_income_limit_inr_per_annum": 250000,
+    "income_definition": "Gross family income from all sources, without Income Tax Act exemptions or deductions.",
+    "other_scholarship": "Student should not be receiving another scholarship.",
+    "bank_account": "Valid account in a Scheduled Bank, in the name of the student or parent, active/non-dormant and linked with Aadhaar and mobile number as described in the guideline.",
+    "repeat_class": "Scholarship for a class is available for one year only; no second scholarship for repeating the same class. Renewal is available on promotion to the next class."
+  },
+  "income_calculation": {
+    "both_parents_alive_and_working": "Combine gross income of both parents.",
+    "only_one_parent_alive": "Consider income of the surviving parent.",
+    "other_earning_family_members": "Income of earning siblings or other family members is excluded.",
+    "orphan_supported_by_guardian": "Income criterion does not apply.",
+    "income_certificate_timing": "Required once at admission to Class IX and valid for Class X as well.",
+    "certificate_year": "Certificate should be issued in the same year as admission; for salaried parents, previous financial-year income is considered.",
+    "self_declaration": "Self-declaration or affidavit of self-assessed income is not acceptable."
+  },
+  "documents_explicitly_listed_in_main_guideline": [
+    {
+      "document": "Aadhaar number",
+      "condition": "Listed in guideline; handle only in a secure, consent-based, legally compliant way."
+    },
+    {
+      "document": "Domicile certificate",
+      "condition": "As required by the State/UT portal."
+    },
+    {
+      "document": "ST certificate",
+      "condition": "Issued by competent authority of the State."
+    },
+    {
+      "document": "Family income certificate",
+      "condition": "Self-assessment affidavit is not accepted."
+    },
+    {
+      "document": "Disability certificate",
+      "condition": "Where applicable; competent State/UT medical authority."
+    },
+    {
+      "document": "Scanned passport-size photograph",
+      "condition": "Image should be clear and legible."
+    }
+  ],
+  "financial_benefits": {
+    "scholarship_duration_months_per_academic_year": 10,
+    "day_scholar": {
+      "scholarship_monthly_inr": 225,
+      "scholarship_annual_inr": 2250,
+      "books_and_adhoc_grant_annual_inr": 750,
+      "base_total_annual_inr": 3000
+    },
+    "hosteller": {
+      "scholarship_monthly_inr": 525,
+      "scholarship_annual_inr": 5250,
+      "books_and_adhoc_grant_annual_inr": 1000,
+      "base_total_annual_inr": 6250
+    },
+    "additional_disability_allowance": {
+      "day_scholar_monthly_inr": 600,
+      "day_scholar_annual_inr": 7200,
+      "hosteller_monthly_inr": 800,
+      "hosteller_annual_inr": 9600,
+      "duration_months": 12,
+      "eligible_certification": "Disability as defined under the applicable Act, certified by competent State/UT medical authority; guideline also extends the provision to leprosy-cured students and students with sickle cell anaemia or thalassemia with necessary certificate."
+    },
+    "rate_source": "Main guideline PDF page 4-5; amount amendment dated 2019-12-20; rates are also reproduced in the 2022 guideline."
+  },
+  "renewal": {
+    "class_x_renewal_condition": "Award continues subject to good conduct and regular attendance; renewed for Class X after the student passes Class IX.",
+    "same_class_repeat": "No scholarship for the same class twice.",
+    "scholarship_duration": "10 months in an academic year; additional disability allowance is paid for all 12 months."
+  },
+  "verification_roles": [
+    {
+      "role": "Institute Nodal Officer",
+      "level": "First level",
+      "responsibilities": [
+        "Register on the scholarship portal with valid institutional documents.",
+        "Check correctness of application details and uploaded documents.",
+        "Maintain physical supporting-document copies.",
+        "Verify, reject or mark the application defective with reasons."
+      ]
+    },
+    {
+      "role": "District/State Nodal Officer",
+      "level": "Second/third level",
+      "responsibilities": [
+        "Verify application details and uploaded documents.",
+        "Verify, reject or mark the application defective with reasons.",
+        "Monitor institute-level pending applications and ensure timely scrutiny."
+      ]
+    },
+    {
+      "role": "State/UT implementing authority",
+      "level": "Scheme implementation",
+      "responsibilities": [
+        "Invite applications through its portal or NSP.",
+        "Arrange verification and beneficiary processing.",
+        "Coordinate disbursement through DBT and State-level implementation."
+      ]
+    },
+    {
+      "role": "Ministry of Tribal Affairs",
+      "level": "Central monitoring/funding",
+      "responsibilities": [
+        "Administer the Centrally Sponsored Scheme and Central assistance.",
+        "Monitor implementation, data exchange and fund utilisation."
+      ]
+    }
+  ],
+  "suggested_timeline_from_guideline": {
+    "student_registration_fresh_and_renewal": "1 April to 31 July",
+    "institute_verification": "By 31 August",
+    "institute_state_verification": "By 30 September",
+    "suggested_disbursement": "By 31 October",
+    "qualification": "These dates are expressly described as suggestive; the State/UT portal notification for the relevant academic year controls actual dates."
+  },
+  "funding_pattern": {
+    "ordinary_states": {
+      "central_share_percent": 75,
+      "state_share_percent": 25
+    },
+    "north_eastern_and_hilly_states": {
+      "central_share_percent": 90,
+      "state_share_percent": 10
+    },
+    "eligible_uts_without_legislative_assembly_and_own_grants": {
+      "central_share_percent": 100,
+      "state_share_percent": 0
+    }
+  },
+  "application_and_payment": {
+    "application_platform": "State/UT online portal; States/UTs may opt for the National Scholarship Portal.",
+    "payment_mode": "Direct Benefit Transfer (DBT) to the student's bank account is the intended/preferred mode described in the guideline.",
+    "domicile_rule": "A student belonging to one State but studying in another State applies to the competent authority of the domicile State.",
+    "student_action": "Keep bank account active, ensure correct bank/IFSC details, use an active mobile number, monitor portal/SMS updates and correct defective applications within the portal deadline."
+  },
+  "data_quality_and_cautions": [
+    "The main guideline states a scheme period of 2021-22 to 2025-26. Confirm a current continuation or revised guideline for 2026-27.",
+    "The 2019 amount amendment revises day-scholar and hosteller monthly scholarship rates; the 2022 main guideline reproduces these rates.",
+    "The 2020 income amendment raises the annual parental income ceiling from INR 2,00,000 to INR 2,50,000 effective AY 2020-21; the 2022 main guideline also states INR 2,50,000.",
+    "Aadhaar-related notifications and UIDAI memoranda are identity/payment administration references, not additional academic eligibility criteria.",
+    "The old 2017 Aadhaar-enrolment deadline circular is historical; do not encode its deadline as a current rule.",
+    "The EDU Proforma Annex is an older State proposal/fund-assistance format, not a current student application form.",
+    "The Annexure-II PDF titled Fund Release and Beneficiaries for Central Sector Scholarship Schemes concerns National Scholarship/Fellowship/Overseas schemes, not this Pre-Matric Centrally Sponsored Scheme. Do not use its figures as Pre-Matric statistics.",
+    "The Excel workbook contains state-wise historical fund release/utilisation/beneficiary information for Pre-Matric and Post-Matric schemes. Keep it as historical monitoring data, not as eligibility criteria or current benefit rates.",
+    "Aadhaar and bank details are sensitive personal data. Do not place real student identity documents, Aadhaar numbers or bank account details in this research repository or public Git repository."
+  ],
+  "sources": [
+    "guidelines-Pre-matric-17-Oct-2022.pdf",
+    "Income_Emendment.pdf",
+    "AMountAmmendement2019.pdf",
+    "Aadhar Notification for 8 schemes 9.6.pdf",
+    "Circular for Aadhar enrollment 04102017.pdf",
+    "OM Aadhaar for disbursement of benefits_0001.pdf",
+    "EDUProformaAnnex.pdf",
+    "AnnexureI-PreMatricnPost-MatricScholarshipFundreleasedUtilizedBeneficiary2013-24to2025-26.xlsx"
+  ],
+  "record_status": "Research extraction draft based on files uploaded by the project team; verify academic-year continuation and any later amendments before production use."
+}

@@ -1,0 +1,174 @@
+
+{
+  "schema_version": "1.0",
+  "scheme_id": "MOTA_PRE_MATRIC_ST",
+  "scheme_name": "Pre-Matric Scholarship for ST Students studying in Classes IX and X",
+  "rule_basis": {
+    "guideline_title": "Guidelines for Pre-Matric Scholarship for ST Students studying in Classes IX and X",
+    "guideline_date": "2022-10-17",
+    "guideline_coverage": "2021-22 to 2025-26",
+    "official_reference": "https://tribal.nic.in/downloads/guidelines/pre-matric/guidelines-Pre-matric-17-Oct-2022.pdf",
+    "currency_note": "Verify continuation, amendments and applicable rates before using for academic year 2026-27 or later."
+  },
+  "currency": "INR",
+  "benefit_period": {
+    "regular_scholarship_months": 10,
+    "disability_allowance_months": 12,
+    "academic_year_based": true
+  },
+  "eligibility_prerequisites": {
+    "application_must_be_complete": true,
+    "scheme_eligibility_rules_must_pass": true,
+    "ai_document_report_must_be_available": true,
+    "required_officer_approvals_must_be_completed": true,
+    "final_sanction_required": true,
+    "notes": [
+      "AI document verification is advisory and does not constitute final sanction.",
+      "An officer must review the application and make the required decision.",
+      "A missing or uncertain document must not automatically be treated as a payment approval."
+    ]
+  },
+  "benefit_components": {
+    "regular_scholarship": {
+      "day_scholar": {
+        "monthly_rate": 225,
+        "months": 10,
+        "annual_amount": 2250
+      },
+      "hosteller": {
+        "monthly_rate": 525,
+        "months": 10,
+        "annual_amount": 5250
+      }
+    },
+    "books_and_ad_hoc_grant": {
+      "day_scholar": {
+        "annual_amount": 750
+      },
+      "hosteller": {
+        "annual_amount": 1000
+      }
+    },
+    "additional_disability_allowance": {
+      "day_scholar": {
+        "monthly_rate": 600,
+        "months": 12,
+        "annual_amount": 7200
+      },
+      "hosteller": {
+        "monthly_rate": 800,
+        "months": 12,
+        "annual_amount": 9600
+      },
+      "requires_valid_certificate": true,
+      "certificate_issuing_authority": "Competent State or UT medical authority",
+      "conditional": true
+    }
+  },
+  "calculation_rules": {
+    "accommodation_type_required": true,
+    "allowed_accommodation_types": [
+      "day_scholar",
+      "hosteller"
+    ],
+    "base_scholarship_calculation": "monthly_rate * 10",
+    "book_grant_calculation": "annual fixed amount based on accommodation type",
+    "disability_allowance_calculation": "monthly disability rate * 12, only when applicable and supported by the required certificate",
+    "total_benefit_calculation": "regular scholarship + books and ad-hoc grant + applicable disability allowance",
+    "do_not_add_disability_allowance_without_eligibility": true,
+    "do_not_exceed_configured_scheme_amounts": true
+  },
+  "example_calculations": [
+    {
+      "case_id": "PM_DAY_001",
+      "accommodation_type": "day_scholar",
+      "disability_allowance": false,
+      "regular_scholarship": 2250,
+      "book_grant": 750,
+      "disability_allowance_amount": 0,
+      "total_annual_benefit": 3000
+    },
+    {
+      "case_id": "PM_HOSTEL_001",
+      "accommodation_type": "hosteller",
+      "disability_allowance": false,
+      "regular_scholarship": 5250,
+      "book_grant": 1000,
+      "disability_allowance_amount": 0,
+      "total_annual_benefit": 6250
+    },
+    {
+      "case_id": "PM_DAY_DIS_001",
+      "accommodation_type": "day_scholar",
+      "disability_allowance": true,
+      "regular_scholarship": 2250,
+      "book_grant": 750,
+      "disability_allowance_amount": 7200,
+      "total_annual_benefit": 10200
+    },
+    {
+      "case_id": "PM_HOSTEL_DIS_001",
+      "accommodation_type": "hosteller",
+      "disability_allowance": true,
+      "regular_scholarship": 5250,
+      "book_grant": 1000,
+      "disability_allowance_amount": 9600,
+      "total_annual_benefit": 15850
+    }
+  ],
+  "payment_simulation": {
+    "enabled": true,
+    "real_money_transfer": false,
+    "real_bank_integration": false,
+    "pfms_integration": false,
+    "treasury_integration": false,
+    "payment_trigger": "Only after final approval and simulated sanction.",
+    "processing_steps": [
+      "Read the approved application.",
+      "Confirm the approved accommodation category.",
+      "Check whether the disability allowance is applicable and supported.",
+      "Calculate each benefit component.",
+      "Calculate the total annual entitlement.",
+      "Create a simulated payment record.",
+      "Update the payment status.",
+      "Record the action in the audit log."
+    ],
+    "payment_status_values": [
+      "not_eligible",
+      "awaiting_approval",
+      "approved_for_simulation",
+      "simulation_processing",
+      "simulated_success",
+      "simulated_failed",
+      "on_hold"
+    ],
+    "sample_transaction_id_format": "SIM-PM-YYYY-APPLICATIONID",
+    "sensitive_data_policy": "Use synthetic payment references and masked or dummy bank details. Never store real bank account numbers for the prototype."
+  },
+  "separate_status_tracking": {
+    "application_status": [
+      "draft",
+      "submitted",
+      "under_verification",
+      "correction_required",
+      "approved",
+      "rejected"
+    ],
+    "payment_status": [
+      "not_eligible",
+      "awaiting_approval",
+      "approved_for_simulation",
+      "simulation_processing",
+      "simulated_success",
+      "simulated_failed",
+      "on_hold"
+    ],
+    "rule": "Application status and payment status must be maintained as separate fields."
+  },
+  "human_review_requirements": [
+    "Only authorized officers can approve or reject applications.",
+    "The AI report must not independently sanction a scholarship.",
+    "Any uncertainty about disability eligibility or supporting documents must be referred for officer review.",
+    "All simulated payment actions must be traceable through audit logs."
+  ]
+}

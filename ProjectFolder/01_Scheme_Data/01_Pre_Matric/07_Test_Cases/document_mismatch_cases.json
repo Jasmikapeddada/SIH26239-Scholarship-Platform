@@ -1,0 +1,164 @@
+
+{
+  "dataset_version": "1.0",
+  "scheme_id": "MOTA_PRE_MATRIC_ST",
+  "dataset_type": "document_mismatch_cases",
+  "description": "Synthetic cases for testing OCR extraction, information comparison and AI-assisted document verification.",
+  "comparison_policy": {
+    "minor_name_variation": "Flag for review when similarity is uncertain. Do not automatically reject.",
+    "major_identity_mismatch": "Refer for officer verification.",
+    "certificate_validity_uncertainty": "Refer for manual review.",
+    "ocr_low_confidence": "Request a clearer upload or manual review.",
+    "ai_authentication_limit": "AI can extract and compare document information but cannot independently establish that a government certificate is genuine."
+  },
+  "test_cases": [
+    {
+      "case_id": "PM_MIS_001",
+      "application_id": "SIM-PM-2026-201",
+      "mismatch_type": "name_mismatch",
+      "application_data": {
+        "student_name": "Ravi Kumar"
+      },
+      "document_data": {
+        "document_type": "st_certificate",
+        "extracted_student_name": "Ravi Kumar Reddy",
+        "ocr_confidence": 0.96
+      },
+      "expected_result": {
+        "comparison_status": "possible_mismatch",
+        "manual_review_required": true,
+        "reason": "The extracted name contains an additional surname not present in the application."
+      }
+    },
+    {
+      "case_id": "PM_MIS_002",
+      "application_id": "SIM-PM-2026-202",
+      "mismatch_type": "date_of_birth_mismatch",
+      "application_data": {
+        "date_of_birth": "2012-05-14"
+      },
+      "document_data": {
+        "document_type": "school_record",
+        "extracted_date_of_birth": "2012-06-14",
+        "ocr_confidence": 0.95
+      },
+      "expected_result": {
+        "comparison_status": "mismatch_detected",
+        "manual_review_required": true,
+        "reason": "The date of birth extracted from the school record differs from the application data."
+      }
+    },
+    {
+      "case_id": "PM_MIS_003",
+      "application_id": "SIM-PM-2026-203",
+      "mismatch_type": "income_mismatch",
+      "application_data": {
+        "declared_annual_family_income": 180000
+      },
+      "document_data": {
+        "document_type": "income_certificate",
+        "extracted_annual_family_income": 260000,
+        "ocr_confidence": 0.97
+      },
+      "expected_result": {
+        "comparison_status": "mismatch_detected",
+        "manual_review_required": true,
+        "reason": "The income amount extracted from the certificate differs from the amount declared in the application. The officer must review the discrepancy and apply the income rule to verified information."
+      }
+    },
+    {
+      "case_id": "PM_MIS_004",
+      "application_id": "SIM-PM-2026-204",
+      "mismatch_type": "domicile_state_mismatch",
+      "application_data": {
+        "domicile_state": "Andhra Pradesh"
+      },
+      "document_data": {
+        "document_type": "domicile_certificate",
+        "extracted_domicile_state": "Telangana",
+        "ocr_confidence": 0.98
+      },
+      "expected_result": {
+        "comparison_status": "mismatch_detected",
+        "manual_review_required": true,
+        "reason": "The domicile State in the certificate differs from the application. The student and certificate details need officer verification."
+      }
+    },
+    {
+      "case_id": "PM_MIS_005",
+      "application_id": "SIM-PM-2026-205",
+      "mismatch_type": "wrong_document_type",
+      "application_data": {
+        "expected_document_type": "st_certificate"
+      },
+      "document_data": {
+        "uploaded_file": "sample_income_certificate.pdf",
+        "predicted_document_type": "income_certificate",
+        "classification_confidence": 0.94
+      },
+      "expected_result": {
+        "comparison_status": "wrong_document_uploaded",
+        "manual_review_required": false,
+        "correction_required": true,
+        "reason": "An income certificate was uploaded in the ST certificate field. Ask the student to upload the correct document."
+      }
+    },
+    {
+      "case_id": "PM_MIS_006",
+      "application_id": "SIM-PM-2026-206",
+      "mismatch_type": "low_ocr_confidence",
+      "application_data": {
+        "student_name": "Sita Kumari"
+      },
+      "document_data": {
+        "document_type": "income_certificate",
+        "extracted_student_name": "S?ta K?mari",
+        "ocr_confidence": 0.48
+      },
+      "expected_result": {
+        "comparison_status": "uncertain_extraction",
+        "manual_review_required": true,
+        "correction_required": true,
+        "reason": "The extracted text is unreliable because OCR confidence is low. Request a clearer document or officer review."
+      }
+    },
+    {
+      "case_id": "PM_MIS_007",
+      "application_id": "SIM-PM-2026-207",
+      "mismatch_type": "tribe_information_mismatch",
+      "application_data": {
+        "claimed_tribe": "Tribe A",
+        "domicile_state": "Andhra Pradesh"
+      },
+      "document_data": {
+        "document_type": "st_certificate",
+        "extracted_tribe": "Tribe B",
+        "ocr_confidence": 0.97
+      },
+      "expected_result": {
+        "comparison_status": "mismatch_detected",
+        "manual_review_required": true,
+        "reason": "The tribe extracted from the certificate differs from the application declaration. Refer to the competent officer for verification."
+      }
+    },
+    {
+      "case_id": "PM_MIS_008",
+      "application_id": "SIM-PM-2026-208",
+      "mismatch_type": "minor_name_spelling_variation",
+      "application_data": {
+        "student_name": "Anitha Kumari"
+      },
+      "document_data": {
+        "document_type": "domicile_certificate",
+        "extracted_student_name": "Anita Kumari",
+        "ocr_confidence": 0.93
+      },
+      "expected_result": {
+        "comparison_status": "possible_minor_variation",
+        "manual_review_required": true,
+        "automatic_rejection": false,
+        "reason": "A minor spelling difference was detected. String similarity can flag the variation, but an officer should confirm identity."
+      }
+    }
+  ]
+}

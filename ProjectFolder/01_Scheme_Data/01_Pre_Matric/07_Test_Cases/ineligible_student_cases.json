@@ -1,0 +1,186 @@
+
+{
+  "dataset_version": "1.0",
+  "scheme_id": "MOTA_PRE_MATRIC_ST",
+  "dataset_type": "ineligible_student_cases",
+  "description": "Synthetic applications that fail one or more documented scheme eligibility conditions.",
+  "test_cases": [
+    {
+      "case_id": "PM_INELG_001",
+      "application_id": "SIM-PM-2026-101",
+      "student": {
+        "name": "Gopal Rao",
+        "category": "OBC",
+        "domicile_state": "Andhra Pradesh",
+        "class": "IX",
+        "school_type": "government",
+        "family_annual_gross_income": 150000,
+        "receiving_another_scholarship": false
+      },
+      "expected_result": {
+        "eligibility": "ineligible",
+        "failed_rules": [
+          "ST_CATEGORY_REQUIRED"
+        ],
+        "reason": "The student does not belong to the Scheduled Tribe category."
+      }
+    },
+    {
+      "case_id": "PM_INELG_002",
+      "application_id": "SIM-PM-2026-102",
+      "student": {
+        "name": "Harini Devi",
+        "category": "ST",
+        "domicile_state": "Andhra Pradesh",
+        "tribe_notification_valid_for_domicile": false,
+        "class": "IX",
+        "school_type": "government_recognised",
+        "family_annual_gross_income": 180000,
+        "receiving_another_scholarship": false
+      },
+      "expected_result": {
+        "eligibility": "ineligible",
+        "failed_rules": [
+          "TRIBE_MUST_BE_RECOGNISED_IN_DOMICILE_STATE"
+        ],
+        "reason": "The claimed tribe is not established as a Scheduled Tribe in relation to the student's domicile State."
+      }
+    },
+    {
+      "case_id": "PM_INELG_003",
+      "application_id": "SIM-PM-2026-103",
+      "student": {
+        "name": "Imran Kumar",
+        "category": "ST",
+        "domicile_state": "Odisha",
+        "tribe_notification_valid_for_domicile": true,
+        "class": "XI",
+        "school_type": "government_recognised",
+        "family_annual_gross_income": 180000,
+        "receiving_another_scholarship": false
+      },
+      "expected_result": {
+        "eligibility": "ineligible",
+        "failed_rules": [
+          "CLASS_NOT_COVERED"
+        ],
+        "reason": "The scheme covers students studying in Classes IX and X only."
+      }
+    },
+    {
+      "case_id": "PM_INELG_004",
+      "application_id": "SIM-PM-2026-104",
+      "student": {
+        "name": "Jyothi Naik",
+        "category": "ST",
+        "domicile_state": "Andhra Pradesh",
+        "tribe_notification_valid_for_domicile": true,
+        "class": "IX",
+        "school_type": "unrecognised",
+        "family_annual_gross_income": 160000,
+        "receiving_another_scholarship": false
+      },
+      "expected_result": {
+        "eligibility": "ineligible",
+        "failed_rules": [
+          "RECOGNISED_INSTITUTION_REQUIRED"
+        ],
+        "reason": "The institution does not meet the documented government or government-recognised school requirement."
+      }
+    },
+    {
+      "case_id": "PM_INELG_005",
+      "application_id": "SIM-PM-2026-105",
+      "student": {
+        "name": "Kiran Murmu",
+        "category": "ST",
+        "domicile_state": "Jharkhand",
+        "tribe_notification_valid_for_domicile": true,
+        "class": "IX",
+        "school_type": "government_recognised",
+        "family_annual_gross_income": 280000,
+        "parents_status": "both_alive",
+        "both_parents_working": true,
+        "receiving_another_scholarship": false
+      },
+      "expected_result": {
+        "eligibility": "ineligible",
+        "failed_rules": [
+          "FAMILY_INCOME_EXCEEDS_LIMIT"
+        ],
+        "income_limit_inr": 250000,
+        "reason": "Combined gross annual income of both working parents exceeds the documented annual family income limit."
+      }
+    },
+    {
+      "case_id": "PM_INELG_006",
+      "application_id": "SIM-PM-2026-106",
+      "student": {
+        "name": "Lakshmi Soren",
+        "category": "ST",
+        "domicile_state": "Odisha",
+        "tribe_notification_valid_for_domicile": true,
+        "class": "IX",
+        "school_type": "government_recognised",
+        "family_annual_gross_income": 180000,
+        "receiving_another_scholarship": true
+      },
+      "expected_result": {
+        "eligibility": "ineligible",
+        "failed_rules": [
+          "OTHER_SCHOLARSHIP_RECEIVED"
+        ],
+        "reason": "The student is already receiving another scholarship and cannot receive this scholarship simultaneously."
+      }
+    },
+    {
+      "case_id": "PM_INELG_007",
+      "application_id": "SIM-PM-2026-107",
+      "application_type": "renewal",
+      "student": {
+        "name": "Manoj Kumar",
+        "category": "ST",
+        "domicile_state": "Andhra Pradesh",
+        "tribe_notification_valid_for_domicile": true,
+        "class": "X",
+        "previous_class": "IX",
+        "previous_class_result": "failed",
+        "school_type": "government_recognised",
+        "family_annual_gross_income": 180000,
+        "receiving_another_scholarship": false
+      },
+      "expected_result": {
+        "eligibility": "ineligible",
+        "failed_rules": [
+          "RENEWAL_PROMOTION_REQUIREMENT_NOT_MET"
+        ],
+        "reason": "The student has not passed Class IX and therefore does not meet the documented Class X renewal condition."
+      }
+    },
+    {
+      "case_id": "PM_INELG_008",
+      "application_id": "SIM-PM-2026-108",
+      "application_type": "renewal",
+      "student": {
+        "name": "Nisha Devi",
+        "category": "ST",
+        "domicile_state": "Jharkhand",
+        "tribe_notification_valid_for_domicile": true,
+        "class": "IX",
+        "previous_class": "IX",
+        "previous_class_result": "repeated",
+        "school_type": "government_recognised",
+        "family_annual_gross_income": 180000,
+        "previous_award_for_same_class": true,
+        "receiving_another_scholarship": false
+      },
+      "expected_result": {
+        "eligibility": "ineligible",
+        "failed_rules": [
+          "REPEATED_CLASS_ALREADY_AWARDED"
+        ],
+        "reason": "The scholarship cannot be awarded a second time for the same class."
+      }
+    }
+  ]
+}

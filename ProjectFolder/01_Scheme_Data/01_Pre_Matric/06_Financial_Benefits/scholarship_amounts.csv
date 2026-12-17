@@ -1,0 +1,7 @@
+scheme_id,scheme_name,benefit_component,student_category,rate_per_month,number_of_months,annual_amount_inr,applicability,source_section,notes
+MOTA_PRE_MATRIC_ST,Pre-Matric Scholarship for ST Students,Scholarship,Day Scholar,225,10,2250,All eligible day scholars,Section 3.4,Monthly scholarship for 10 months
+MOTA_PRE_MATRIC_ST,Pre-Matric Scholarship for ST Students,Scholarship,Hosteller,525,10,5250,All eligible hostellers,Section 3.4,Monthly scholarship for 10 months
+MOTA_PRE_MATRIC_ST,Pre-Matric Scholarship for ST Students,Books and Ad-hoc Grant,Day Scholar,0,1,750,All eligible day scholars,Section 3.4,Annual grant
+MOTA_PRE_MATRIC_ST,Pre-Matric Scholarship for ST Students,Books and Ad-hoc Grant,Hosteller,0,1,1000,All eligible hostellers,Section 3.4,Annual grant
+MOTA_PRE_MATRIC_ST,Pre-Matric Scholarship for ST Students,Additional Disability Allowance,Day Scholar,600,12,7200,Eligible students with qualifying disability or specified certified condition,Section 3.4,Additional allowance for 12 months
+MOTA_PRE_MATRIC_ST,Pre-Matric Scholarship for ST Students,Additional Disability Allowance,Hosteller,800,12,9600,Eligible students with qualifying disability or specified certified condition,Section 3.4,Additional allowance for 12 months

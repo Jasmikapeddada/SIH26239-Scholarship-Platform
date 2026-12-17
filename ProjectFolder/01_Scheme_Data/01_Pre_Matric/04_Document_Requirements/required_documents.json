@@ -1,0 +1,311 @@
+{
+  "schema_version": "1.0",
+  "scheme_id": "MOTA_PRE_MATRIC_ST",
+  "scheme_name": "Pre-Matric Scholarship for ST Students studying in Classes IX and X",
+  "document_policy": {
+    "primary_guideline": "MoTA Pre-Matric Scholarship Guidelines dated 17 October 2022",
+    "guideline_coverage": "2021-22 to 2025-26",
+    "official_reference": "https://tribal.nic.in/downloads/guidelines/pre-matric/guidelines-Pre-matric-17-Oct-2022.pdf",
+    "important_note": "Verify continuation orders and amendments before using these requirements for academic year 2026-27 or later.",
+    "document_verification_is_final": false,
+    "human_officer_verification_required": true,
+    "ai_role": "AI may classify documents, extract information, check readability and identify possible mismatches. It cannot independently authenticate government certificates.",
+    "missing_document_policy": "If a required document is missing, mark the application incomplete and identify the missing document. Do not automatically declare the student ineligible.",
+    "state_portal_policy": "Additional documents requested by a State or UT portal must be maintained separately from the central MoTA document list."
+  },
+  "document_categories": {
+    "central_guideline_documents": "Documents specifically listed in the MoTA guideline.",
+    "conditional_documents": "Documents required only when a particular condition applies.",
+    "application_information": "Information required for application processing but not necessarily a separate document listed in the central guideline.",
+    "renewal_documents": "Academic evidence or other information required for renewal, subject to the applicable portal and verification process."
+  },
+  "fresh_application_documents": [
+    {
+      "document_id": "PMDOC001",
+      "document_name": "Aadhaar Card or Aadhaar Details",
+      "document_type": "identity_document",
+      "category": "central_guideline_documents",
+      "requirement_status": "listed_in_guideline",
+      "mandatory": true,
+      "applicable_to": [
+        "fresh_application",
+        "renewal_application"
+      ],
+      "purpose": "Identity-related information and the Aadhaar linkage requirement specified by the scheme.",
+      "accepted_format": [
+        "PDF",
+        "JPG",
+        "JPEG",
+        "PNG"
+      ],
+      "expected_information": [
+        "student_name",
+        "aadhaar_number_or_masked_identifier",
+        "date_of_birth"
+      ],
+      "validation_level": "basic_document_and_field_validation",
+      "ai_checks": [
+        "document_type_classification",
+        "text_extraction",
+        "name_extraction",
+        "readability_check",
+        "masked_identifier_format_check"
+      ],
+      "manual_verification": true,
+      "privacy_note": "Use masked or synthetic Aadhaar values in the prototype. Do not store full Aadhaar numbers in AI training datasets. Do not implement real Aadhaar authentication."
+    },
+    {
+      "document_id": "PMDOC002",
+      "document_name": "Domicile Certificate",
+      "document_type": "domicile_certificate",
+      "category": "central_guideline_documents",
+      "requirement_status": "listed_in_guideline",
+      "mandatory": true,
+      "applicable_to": [
+        "fresh_application",
+        "renewal_application"
+      ],
+      "purpose": "To establish the student's State or UT of domicile for scheme processing.",
+      "accepted_format": [
+        "PDF",
+        "JPG",
+        "JPEG",
+        "PNG"
+      ],
+      "expected_information": [
+        "student_name",
+        "father_or_mother_name",
+        "domicile_state_or_ut",
+        "certificate_number",
+        "issue_date",
+        "issuing_authority"
+      ],
+      "validation_level": "field_and_cross_document_validation",
+      "ai_checks": [
+        "document_type_classification",
+        "text_extraction",
+        "student_name_extraction",
+        "domicile_state_extraction",
+        "certificate_number_extraction",
+        "date_extraction",
+        "readability_check"
+      ],
+      "manual_verification": true,
+      "notes": "The domicile State or UT is important for determining which State or UT processes the application. Studying in another State does not automatically change the student's domicile."
+    },
+    {
+      "document_id": "PMDOC003",
+      "document_name": "Scheduled Tribe Certificate",
+      "document_type": "st_caste_certificate",
+      "category": "central_guideline_documents",
+      "requirement_status": "listed_in_guideline",
+      "mandatory": true,
+      "applicable_to": [
+        "fresh_application",
+        "renewal_application"
+      ],
+      "purpose": "To provide evidence of the applicant's Scheduled Tribe category.",
+      "accepted_format": [
+        "PDF",
+        "JPG",
+        "JPEG",
+        "PNG"
+      ],
+      "expected_information": [
+        "student_name",
+        "tribe_name",
+        "certificate_number",
+        "issue_date",
+        "issuing_authority",
+        "issuing_state_or_ut"
+      ],
+      "validation_level": "field_and_cross_document_validation",
+      "ai_checks": [
+        "document_type_classification",
+        "text_extraction",
+        "student_name_extraction",
+        "tribe_name_extraction",
+        "certificate_number_extraction",
+        "date_extraction",
+        "readability_check"
+      ],
+      "manual_verification": true,
+      "notes": "The tribe must be recognised in relation to the applicant's domicile State or UT. OCR extraction cannot establish the legal genuineness of the certificate or independently confirm Scheduled Tribe status."
+    },
+    {
+      "document_id": "PMDOC004",
+      "document_name": "Family Income Certificate",
+      "document_type": "income_certificate",
+      "category": "central_guideline_documents",
+      "requirement_status": "listed_in_guideline",
+      "mandatory": true,
+      "applicable_to": [
+        "fresh_application",
+        "renewal_application"
+      ],
+      "purpose": "To establish the applicable annual gross family income.",
+      "accepted_format": [
+        "PDF",
+        "JPG",
+        "JPEG",
+        "PNG"
+      ],
+      "expected_information": [
+        "student_name_or_family_reference",
+        "parent_or_guardian_name",
+        "annual_family_income",
+        "income_period_or_financial_year",
+        "certificate_number",
+        "issue_date",
+        "issuing_authority"
+      ],
+      "validation_level": "field_and_rule_validation",
+      "ai_checks": [
+        "document_type_classification",
+        "text_extraction",
+        "income_amount_extraction",
+        "income_period_extraction",
+        "certificate_number_extraction",
+        "date_extraction",
+        "readability_check"
+      ],
+      "manual_verification": true,
+      "notes": "The annual family income limit is INR 2,50,000. The guideline specifies that the income certificate is obtained at admission to Class IX and remains valid for Class X, subject to the stated conditions. A self-declaration or affidavit of self-assessed income is not accepted as a substitute for the required income certificate."
+    },
+    {
+      "document_id": "PMDOC005",
+      "document_name": "Disability Certificate",
+      "document_type": "disability_certificate",
+      "category": "conditional_documents",
+      "requirement_status": "required_if_applicable",
+      "mandatory": false,
+      "applicable_condition": "The student claims the additional disability allowance or another applicable disability-related provision.",
+      "applicable_to": [
+        "fresh_application",
+        "renewal_application"
+      ],
+      "purpose": "To support the claim for the applicable additional disability allowance.",
+      "accepted_format": [
+        "PDF",
+        "JPG",
+        "JPEG",
+        "PNG"
+      ],
+      "expected_information": [
+        "student_name",
+        "disability_or_medical_condition",
+        "certificate_number",
+        "issue_date",
+        "issuing_medical_authority",
+        "issuing_state_or_ut"
+      ],
+      "validation_level": "field_extraction_and_manual_verification",
+      "ai_checks": [
+        "document_type_classification",
+        "text_extraction",
+        "student_name_extraction",
+        "certificate_number_extraction",
+        "date_extraction",
+        "readability_check"
+      ],
+      "manual_verification": true,
+      "notes": "The certificate must be issued by the competent State or UT medical authority. The guideline also refers to provisions for leprosy-cured students and students with sickle cell anaemia or thalassemia with the necessary certificate. Absence of this document must not cause rejection of a student who is not claiming the conditional benefit."
+    },
+    {
+      "document_id": "PMDOC006",
+      "document_name": "Passport-size Photograph",
+      "document_type": "student_photograph",
+      "category": "central_guideline_documents",
+      "requirement_status": "listed_in_guideline",
+      "mandatory": true,
+      "applicable_to": [
+        "fresh_application",
+        "renewal_application"
+      ],
+      "purpose": "To provide the student's photograph for the application.",
+      "accepted_format": [
+        "JPG",
+        "JPEG",
+        "PNG"
+      ],
+      "expected_information": [
+        "photograph_image"
+      ],
+      "validation_level": "image_quality_validation",
+      "ai_checks": [
+        "image_presence_check",
+        "image_readability_check",
+        "basic_face_visibility_check"
+      ],
+      "manual_verification": true,
+      "notes": "The project may check whether a usable photograph is uploaded. It must not perform face recognition or biometric identity matching."
+    }
+  ],
+  "application_information_not_separate_central_document_requirements": [
+    {
+      "field_group": "student_academic_information",
+      "information": [
+        "current_class",
+        "school_name",
+        "school_recognition_status",
+        "academic_year",
+        "previous_class_result_for_renewal"
+      ],
+      "purpose": "To check class eligibility, institution details and renewal progression.",
+      "notes": "The portal or institution may request academic records or marksheets. Do not label a marksheet as a universally listed central Pre-Matric document unless the applicable portal or official instruction requires it."
+    },
+    {
+      "field_group": "bank_information",
+      "information": [
+        "bank_name",
+        "account_holder_name",
+        "account_type",
+        "account_active_status",
+        "aadhaar_linkage_status",
+        "mobile_linkage_status"
+      ],
+      "purpose": "To support the bank account and linkage conditions for payment.",
+      "notes": "These are application or verification fields. The cited central guideline's document list does not separately specify a bank passbook as one of its listed documents. A State or UT portal may request bank proof."
+    },
+    {
+      "field_group": "guardian_or_orphan_information",
+      "information": [
+        "orphan_status",
+        "guardian_name",
+        "guardian_relationship"
+      ],
+      "purpose": "To evaluate the special income-condition exception where applicable.",
+      "notes": "Supporting documents may be required by the applicable authority. Do not assume that every guardian-supported student qualifies for the orphan exception."
+    }
+  ],
+  "renewal_application_documents": {
+    "previous_application_reference": {
+      "required": true,
+      "purpose": "To link the Class X renewal with the previous Class IX application.",
+      "source": "Project workflow requirement."
+    },
+    "class_IX_result_or_promotion_evidence": {
+      "required": true,
+      "purpose": "To establish that the student passed Class IX and is eligible for renewal in Class X.",
+      "document_source": "School or institution academic record.",
+      "notes": "The exact document format may depend on the applicable portal or institution."
+    },
+    "updated_documents": {
+      "required": "when_information_changes_or_the_applicable_portal_requests_them",
+      "purpose": "To update changed student, domicile, bank or other relevant information.",
+      "notes": "Do not automatically require every document to be uploaded again if the applicable renewal process permits reuse of previously verified information."
+    }
+  },
+  "upload_policy": {
+    "maximum_file_size": "Configurable according to project requirements or applicable portal limits.",
+    "supported_formats": [
+      "PDF",
+      "JPG",
+      "JPEG",
+      "PNG"
+    ],
+    "file_size_limit_is_official": false,
+    "file_format_list_is_official": false,
+    "notes": "The formats and size limits above are proposed prototype settings, not claims about a universal MoTA portal specification."
+  }
+}

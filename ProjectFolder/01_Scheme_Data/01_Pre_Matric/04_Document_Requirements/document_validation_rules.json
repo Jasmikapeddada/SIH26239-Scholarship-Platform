@@ -1,0 +1,392 @@
+{
+  "schema_version": "1.0",
+  "scheme_id": "MOTA_PRE_MATRIC_ST",
+  "purpose": "Defines document-level validation, cross-document comparison and application completeness checks.",
+  "validation_policy": {
+    "automatic_rejection_allowed": false,
+    "human_officer_verification_required": true,
+    "ai_result_is_final_authentication": false,
+    "missing_document_result": "incomplete",
+    "unreadable_document_result": "resubmission_required",
+    "uncertain_extraction_result": "manual_review",
+    "mismatch_result": "manual_review",
+    "notes": "AI checks identify possible issues. They do not establish certificate genuineness, legal identity or final scholarship eligibility."
+  },
+  "result_statuses": [
+    "pass",
+    "fail",
+    "incomplete",
+    "manual_review",
+    "resubmission_required",
+    "not_applicable",
+    "not_evaluated"
+  ],
+  "validation_stages": [
+    {
+      "stage_id": "DV01",
+      "stage_name": "File Upload Validation",
+      "description": "Check whether the uploaded file can be accepted and processed.",
+      "checks": [
+        "file_exists",
+        "file_format_supported",
+        "file_size_within_configured_limit",
+        "file_not_corrupted",
+        "file_not_password_protected"
+      ],
+      "failure_action": "resubmission_required",
+      "notes": "Supported formats and file size limits are configurable prototype settings, not universal MoTA requirements."
+    },
+    {
+      "stage_id": "DV02",
+      "stage_name": "Document Image Quality Validation",
+      "description": "Check whether the document image is sufficiently clear for OCR.",
+      "technology": [
+        "OpenCV",
+        "Image processing"
+      ],
+      "checks": [
+        "image_not_blank",
+        "document_not_severely_blurred",
+        "text_region_visible",
+        "document_not_severely_cropped",
+        "document_orientation_acceptable",
+        "image_contrast_sufficient"
+      ],
+      "failure_action": "resubmission_required",
+      "notes": "OpenCV preprocessing may improve image quality, but it cannot recover information that is completely missing from the uploaded document."
+    },
+    {
+      "stage_id": "DV03",
+      "stage_name": "Document Type Classification",
+      "description": "Identify whether the uploaded file matches the document type selected by the student.",
+      "technology": [
+        "TF-IDF",
+        "Linear SVM",
+        "OCR text features"
+      ],
+      "checks": [
+        "predicted_document_type_matches_selected_type",
+        "document_type_confidence_is_sufficient"
+      ],
+      "failure_action": "manual_review",
+      "notes": "If the student uploads an income certificate in the ST certificate field, the system should identify the possible wrong document type and request correction."
+    },
+    {
+      "stage_id": "DV04",
+      "stage_name": "OCR and Field Extraction",
+      "description": "Extract relevant information from the uploaded document.",
+      "technology": [
+        "PaddleOCR",
+        "Regex",
+        "spaCy NER"
+      ],
+      "checks": [
+        "required_text_detected",
+        "important_fields_extracted",
+        "field_confidence_above_configured_threshold",
+        "date_values_parsed_correctly",
+        "numeric_values_parsed_correctly"
+      ],
+      "failure_action": "manual_review",
+      "notes": "If an important field cannot be extracted reliably, do not treat an empty OCR result as proof that the information is absent from the original certificate."
+    },
+    {
+      "stage_id": "DV05",
+      "stage_name": "Document Completeness Validation",
+      "description": "Check whether all applicable documents have been uploaded.",
+      "technology": [
+        "Rule-based validation"
+      ],
+      "checks": [
+        "all_required_documents_uploaded",
+        "conditional_documents_checked_only_when_applicable",
+        "renewal_evidence_checked_for_renewal_application"
+      ],
+      "failure_action": "incomplete",
+      "notes": "A disability certificate is conditional. It must not be marked missing for a student who is not claiming the relevant additional benefit."
+    },
+    {
+      "stage_id": "DV06",
+      "stage_name": "Individual Document Field Validation",
+      "description": "Check whether extracted fields have acceptable formats and values.",
+      "technology": [
+        "Regex",
+        "Date parsing",
+        "Rule-based validation"
+      ],
+      "checks": [
+        "certificate_number_format_if_defined",
+        "date_format_valid",
+        "income_value_is_numeric",
+        "required_name_field_not_empty",
+        "domicile_state_recognised_as_a_valid_state_or_ut_name"
+      ],
+      "failure_action": "manual_review",
+      "notes": "A format check does not prove that a certificate number or certificate is genuine."
+    },
+    {
+      "stage_id": "DV07",
+      "stage_name": "Cross-Document Comparison",
+      "description": "Compare information extracted from different documents and the student's application form.",
+      "technology": [
+        "Levenshtein Distance",
+        "Jaro-Winkler Similarity",
+        "Rule-based comparison"
+      ],
+      "checks": [
+        "student_name_consistency",
+        "parent_name_consistency_when_available",
+        "date_of_birth_consistency_when_available",
+        "domicile_state_consistency",
+        "tribe_declaration_consistency",
+        "income_declaration_consistency"
+      ],
+      "failure_action": "manual_review",
+      "notes": "Name similarity is an aid to detecting possible spelling variations. It must not be treated as proof that two identities are the same or different."
+    },
+    {
+      "stage_id": "DV08",
+      "stage_name": "Document Validity and Scheme Rule Checks",
+      "description": "Check document dates and extracted information against applicable scheme rules.",
+      "technology": [
+        "Rule-based validation"
+      ],
+      "checks": [
+        "income_certificate_timing",
+        "income_limit",
+        "domicile_requirement",
+        "tribe_and_domicile_relationship",
+        "renewal_academic_progression"
+      ],
+      "failure_action": "manual_review",
+      "notes": "Use the academic-year-specific central and State rules. Do not assume that an older guideline remains unchanged."
+    },
+    {
+      "stage_id": "DV09",
+      "stage_name": "Verification Report Generation",
+      "description": "Generate an explainable report for the student and authorised officers.",
+      "checks": [
+        "list_documents_received",
+        "list_documents_missing",
+        "list_extracted_fields",
+        "list_low_confidence_fields",
+        "list_possible_mismatches",
+        "list_validation_results",
+        "identify_manual_review_requirements"
+      ],
+      "output": "document_verification_report"
+    }
+  ],
+  "document_specific_rules": [
+    {
+      "rule_id": "DVR001",
+      "document_id": "PMDOC001",
+      "rule_name": "Aadhaar Document Readability",
+      "check": "The uploaded identity document must contain readable identity information.",
+      "expected_result": "Readable identity information is available for review.",
+      "failure_result": "resubmission_required",
+      "manual_review": true,
+      "privacy_note": "Do not expose full Aadhaar numbers in the verification report or AI training dataset."
+    },
+    {
+      "rule_id": "DVR002",
+      "document_id": "PMDOC002",
+      "rule_name": "Domicile State Extraction",
+      "check": "Extract the domicile State or UT and compare it with the State or UT declared in the application.",
+      "expected_result": "The extracted and declared domicile information is consistent.",
+      "failure_result": "manual_review",
+      "manual_review": true
+    },
+    {
+      "rule_id": "DVR003",
+      "document_id": "PMDOC003",
+      "rule_name": "ST Certificate Information",
+      "check": "Extract the student's name, tribe name, certificate number and issuing authority wherever available.",
+      "expected_result": "The extracted information is readable and consistent with the application.",
+      "failure_result": "manual_review",
+      "manual_review": true,
+      "notes": "The system cannot confirm the legal genuineness of the ST certificate using OCR alone."
+    },
+    {
+      "rule_id": "DVR004",
+      "document_id": "PMDOC004",
+      "rule_name": "Income Certificate Amount",
+      "check": "Extract the annual gross family income and compare it with the declared income and the applicable INR 2,50,000 limit.",
+      "expected_result": "The extracted income is readable and the applicable income condition is satisfied.",
+      "failure_result": "manual_review",
+      "manual_review": true,
+      "notes": "Check the applicable income calculation and orphan exception before determining the rule result."
+    },
+    {
+      "rule_id": "DVR005",
+      "document_id": "PMDOC004",
+      "rule_name": "Income Certificate Timing",
+      "check": "Check the issue date and income period against the Class IX admission-year requirement.",
+      "expected_result": "The certificate meets the guideline's timing and validity conditions.",
+      "failure_result": "manual_review",
+      "manual_review": true,
+      "notes": "The certificate obtained at admission to Class IX remains valid for Class X under the cited guideline."
+    },
+    {
+      "rule_id": "DVR006",
+      "document_id": "PMDOC005",
+      "rule_name": "Conditional Disability Certificate",
+      "check": "If the student claims the additional disability allowance, check whether the required certificate has been uploaded.",
+      "expected_result": "The certificate is present and its relevant details are available for officer verification.",
+      "failure_result": "incomplete",
+      "manual_review": true,
+      "applicability": "Only when the student claims the conditional benefit."
+    },
+    {
+      "rule_id": "DVR007",
+      "document_id": "PMDOC006",
+      "rule_name": "Photograph Quality",
+      "check": "Check whether a usable photograph has been uploaded.",
+      "expected_result": "A photograph is present and sufficiently clear.",
+      "failure_result": "resubmission_required",
+      "manual_review": true,
+      "notes": "Do not perform facial recognition or biometric matching."
+    }
+  ],
+  "cross_document_comparison_rules": [
+    {
+      "rule_id": "CDV001",
+      "field": "student_name",
+      "documents_to_compare": [
+        "application_form",
+        "identity_document",
+        "domicile_certificate",
+        "st_caste_certificate"
+      ],
+      "comparison_method": [
+        "normalised_exact_match",
+        "Levenshtein",
+        "Jaro-Winkler"
+      ],
+      "expected_result": "Names are consistent or differences are explainable spelling variations.",
+      "mismatch_action": "manual_review",
+      "notes": "Do not automatically reject minor spelling differences. The officer must review the original records."
+    },
+    {
+      "rule_id": "CDV002",
+      "field": "father_or_mother_name",
+      "documents_to_compare": [
+        "application_form",
+        "domicile_certificate",
+        "income_certificate"
+      ],
+      "comparison_method": [
+        "normalised_exact_match",
+        "Levenshtein",
+        "Jaro-Winkler"
+      ],
+      "expected_result": "Available parent-name information is consistent.",
+      "mismatch_action": "manual_review",
+      "notes": "A parent name may be absent from a particular document. Missing fields must not automatically be treated as mismatches."
+    },
+    {
+      "rule_id": "CDV003",
+      "field": "domicile_state",
+      "documents_to_compare": [
+        "application_form",
+        "domicile_certificate"
+      ],
+      "comparison_method": [
+        "normalised_exact_match",
+        "state_name_mapping"
+      ],
+      "expected_result": "The domicile State or UT is consistent.",
+      "mismatch_action": "manual_review"
+    },
+    {
+      "rule_id": "CDV004",
+      "field": "tribe_name",
+      "documents_to_compare": [
+        "application_form",
+        "st_caste_certificate"
+      ],
+      "comparison_method": [
+        "normalised_text_match",
+        "approved_alias_mapping"
+      ],
+      "expected_result": "The declared tribe is consistent with the certificate information.",
+      "mismatch_action": "manual_review",
+      "notes": "Use an officially verified State-specific tribe reference list. Do not create an unverified list of tribe aliases."
+    },
+    {
+      "rule_id": "CDV005",
+      "field": "annual_family_income",
+      "documents_to_compare": [
+        "application_form",
+        "income_certificate"
+      ],
+      "comparison_method": [
+        "numeric_comparison"
+      ],
+      "expected_result": "The declared and extracted income values are consistent, subject to the applicable income calculation.",
+      "mismatch_action": "manual_review"
+    }
+  ],
+  "document_completeness_logic": {
+    "fresh_application": {
+      "required_documents": [
+        "PMDOC001",
+        "PMDOC002",
+        "PMDOC003",
+        "PMDOC004",
+        "PMDOC006"
+      ],
+      "conditional_documents": [
+        "PMDOC005"
+      ],
+      "result_if_required_document_missing": "incomplete",
+      "result_if_required_document_unreadable": "resubmission_required"
+    },
+    "renewal_application": {
+      "required_documents": [
+        "previous_application_reference",
+        "class_IX_result_or_promotion_evidence"
+      ],
+      "conditional_documents": [
+        "PMDOC005"
+      ],
+      "reused_documents": [
+        "previously_verified_identity_information",
+        "previously_verified_domicile_information",
+        "previously_verified_st_certificate",
+        "previously_verified_income_certificate"
+      ],
+      "notes": "Reuse previously verified documents only when permitted by the applicable portal and scheme process. Request updated documents when information changes or an applicable rule requires them.",
+      "result_if_required_evidence_missing": "incomplete"
+    }
+  },
+  "verification_report_fields": [
+    "application_id",
+    "scheme_id",
+    "academic_year",
+    "application_type",
+    "document_id",
+    "document_name",
+    "upload_status",
+    "predicted_document_type",
+    "document_classification_confidence",
+    "ocr_status",
+    "extracted_fields",
+    "field_confidence_scores",
+    "image_quality_status",
+    "cross_document_comparison_results",
+    "validation_results",
+    "possible_mismatches",
+    "missing_documents",
+    "manual_review_required",
+    "officer_remarks",
+    "verification_timestamp"
+  ],
+  "final_decision_policy": {
+    "ai_document_status": "AI-assisted preliminary verification only.",
+    "officer_action": "The authorised officer reviews the uploaded documents, extracted fields, mismatch alerts and supporting evidence.",
+    "student_action": "The student may be asked to correct application information or upload a clearer document where permitted.",
+    "final_authority": "Authorised scheme officers.",
+    "payment": "The project prototype uses simulated payment status only. No actual scholarship funds are transferred."
+  }
+}
