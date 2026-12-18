@@ -1,0 +1,46 @@
+{
+  "scheme": "MoTA Pre-Matric Scholarship for ST Students",
+  "state": "Andhra Pradesh",
+  "covered_classes": [
+    "IX",
+    "X"
+  ],
+  "central_institution_conditions": [
+    "Government school",
+    "School recognized by Government",
+    "School recognized by Central or State Board"
+  ],
+  "checks": [
+    {
+      "id": "school_identity",
+      "method": "Match UDISE code and school name",
+      "source": "UDISE+"
+    },
+    {
+      "id": "management",
+      "method": "Check Government / local body / aided / private management category",
+      "source": "UDISE+ and AP School Education records"
+    },
+    {
+      "id": "recognition",
+      "method": "Verify current recognition/validity with competent AP authority or relevant board",
+      "source": "AP School Education / competent board"
+    },
+    {
+      "id": "class_offered",
+      "method": "Confirm school offers Class IX or X for relevant academic year",
+      "source": "UDISE+ and school/department record"
+    },
+    {
+      "id": "scheme_class",
+      "method": "Student must be in Class IX or X under this central scheme",
+      "source": "MoTA guideline"
+    }
+  ],
+  "outcomes": {
+    "verified": "All required institutional evidence available for the academic year",
+    "pending": "Directory match exists but recognition/status not confirmed",
+    "not_verified": "No reliable match or conflicting evidence; refer to officer"
+  },
+  "important": "A directory listing alone does not establish scholarship approval. Do not auto-reject based solely on missing search result."
+}
