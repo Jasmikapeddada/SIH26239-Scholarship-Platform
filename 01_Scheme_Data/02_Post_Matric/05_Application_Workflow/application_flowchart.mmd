@@ -1,0 +1,7 @@
+flowchart TD
+ A([Start]) --> B[Student Registration/Login] --> C[Select Post-Matric] --> D[Enter Domicile, Course and Institution] --> E[Fresh or Renewal] --> F[Upload Documents] --> G[File/Image Quality Check]
+ G -->|Unreadable| H[Request Re-upload] --> F
+ G -->|Readable| I[AI Document Classification] --> J[OCR and Extraction] --> K[Cross-Document Comparison] --> L[Completeness and Eligibility Rules] --> M[Explainable Report] --> N{Issues?}
+ N -->|Yes| O[Defective or Manual Review] --> P[Student Correction] --> F
+ N -->|No| Q[Institute Officer Level 1] --> R[District/State Officer Levels 2/3] --> S[Authorized State/UT Decision] --> T[Simulated Fee and Stipend] --> U[Student Dashboard] --> V([End])
+ R -->|Defect/Reject| O
