@@ -1,0 +1,1 @@
+Files: eligible_student_cases.json, ineligible_student_cases.json, document_mismatch_cases.json, incomplete_application_cases.json. All data synthetic. Tests are not official beneficiary determinations. A rule flag is not a final rejection; authorized officers decide.
