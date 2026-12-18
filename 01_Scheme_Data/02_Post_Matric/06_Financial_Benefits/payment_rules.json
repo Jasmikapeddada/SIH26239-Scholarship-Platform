@@ -1,0 +1,46 @@
+{
+  "fee": "Compulsory non-refundable fee fixed by State Fee Fixation Committee",
+  "private_institution_goi_annual_caps_inr": {
+    "engineering": 250000,
+    "mbbs_ms_md": 600000,
+    "other": 100000
+  },
+  "stipend_monthly": {
+    "I": {
+      "hosteller": 1200,
+      "day_scholar": 550
+    },
+    "II": {
+      "hosteller": 820,
+      "day_scholar": 530
+    },
+    "III": {
+      "hosteller": 570,
+      "day_scholar": 300
+    },
+    "IV": {
+      "hosteller": 380,
+      "day_scholar": 230
+    }
+  },
+  "stipend_max_months": 10,
+  "disability_monthly": {
+    "hosteller": 800,
+    "day_scholar": 600
+  },
+  "disability_max_months": 12,
+  "funding": {
+    "general": "75:25",
+    "NE_hilly": "90:10",
+    "specified_UT": "100% Centre"
+  },
+  "release_conditions": [
+    "UC submitted",
+    "Beneficiary expenditure reflected in PFMS",
+    "State share contributed",
+    "SOE submitted",
+    "Portal opened",
+    "Estimated expenditure submitted"
+  ],
+  "prototype": "SIMULATION_ONLY; no real transactions"
+}
