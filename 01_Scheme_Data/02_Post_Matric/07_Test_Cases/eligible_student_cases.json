@@ -1,0 +1,49 @@
+[
+  {
+    "id": "PME01",
+    "input": {
+      "st": true,
+      "income": 180000,
+      "recognized": true,
+      "passed": true,
+      "otherScholarship": false,
+      "group": "I"
+    },
+    "expected": "ELIGIBLE_FOR_OFFICER_REVIEW"
+  },
+  {
+    "id": "PME02",
+    "input": {
+      "st": true,
+      "income": 100000,
+      "recognized": true,
+      "passed": true,
+      "group": "IV"
+    },
+    "expected": "ELIGIBLE_FOR_OFFICER_REVIEW"
+  },
+  {
+    "id": "PME03",
+    "input": {
+      "st": true,
+      "orphanGuardian": true,
+      "income": null,
+      "recognized": true,
+      "passed": true
+    },
+    "expected": "ELIGIBLE_FOR_OFFICER_REVIEW",
+    "note": "Income criterion does not apply."
+  },
+  {
+    "id": "PME04",
+    "input": {
+      "st": true,
+      "domicile": "A",
+      "studyState": "B",
+      "governmentInstitution": true,
+      "income": 200000
+    },
+    "expected": "ELIGIBLE_FOR_OFFICER_REVIEW",
+    "note": "Domicile State awards."
+  }
+]
