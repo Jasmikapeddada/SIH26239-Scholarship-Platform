@@ -1,0 +1,32 @@
+{
+  "scheme_id": "MOTA_POST_MATRIC_ST",
+  "rules": [
+    "Applicant belongs to ST recognized in relation to domicile State/UT.",
+    "Passed Matriculation/Class X or higher recognized examination.",
+    "Recognized post-matric course and institution.",
+    "Gross family income <= ₹250000/year; apply family-income rules and orphan exception.",
+    "Active scheduled-bank account in student's name linked with Aadhaar and mobile.",
+    "Only one scholarship/stipend at a time; student may choose one and inform authority through Head of Institution.",
+    "Different-stream restriction applies as described in guideline section 3.2.1.",
+    "Top Class exclusion/transition requires academic-year-specific check.",
+    "Non-government institution must be empanelled by domicile State.",
+    "Domicile State awards scholarship even if student studies elsewhere."
+  ],
+  "income_method": [
+    "Both parents working: combine their gross incomes.",
+    "Exclude income of other earning family members.",
+    "If only one parent alive, count that parent's income only.",
+    "Orphan supported by guardian: income criterion does not apply.",
+    "Income certificate once at course admission, valid for course duration; self-declaration not accepted."
+  ],
+  "manual_review": [
+    "ST/domicile recognition",
+    "institution/course recognition",
+    "empanelment",
+    "Top Class transition",
+    "bank linkage",
+    "income exceptions",
+    "other scholarship option"
+  ],
+  "auto_reject": false
+}
