@@ -1,0 +1,44 @@
+{
+  "source": "MoTA guideline section 7, pp.13-14",
+  "rules": [
+    [
+      "Pass previous class and promoted",
+      "Renewal normally allowed subject to continuing eligibility"
+    ],
+    [
+      "Fail previous year",
+      "Pause until class cleared and promoted"
+    ],
+    [
+      "Illness/unforeseen event prevented exam",
+      "Possible exception with proof and Head of Institution certification"
+    ],
+    [
+      "University promotes despite pending junior exam",
+      "May qualify in promoted class if otherwise eligible"
+    ],
+    [
+      "Continuous course",
+      "Renewal stipend begins month after previous paid period"
+    ],
+    [
+      "Course/institution change without prior State approval",
+      "May lead to cancellation/recovery"
+    ],
+    [
+      "Course discontinued",
+      "Refund may be required at State discretion"
+    ],
+    [
+      "False statement",
+      "Cancellation and other consequences"
+    ],
+    [
+      "Remunerated internship/practical training",
+      "Stipend not payable for that period"
+    ]
+  ],
+  "stipend_max_months": 10,
+  "first_year_start": "1 April or admission month, whichever later",
+  "human_review": true
+}
