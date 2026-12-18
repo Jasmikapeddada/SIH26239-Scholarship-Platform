@@ -1,0 +1,28 @@
+{
+  "source": "MoTA guideline sections 10-11, pp.16-17",
+  "shares": {
+    "general": {
+      "centre": 75,
+      "state": 25
+    },
+    "north_east_hilly": {
+      "centre": 90,
+      "state": 10
+    },
+    "UT_without_legislature_own_grants": {
+      "centre": 100,
+      "state": 0
+    }
+  },
+  "release_conditions": [
+    "Previous-year utilization and UC",
+    "Disbursement reflected in PFMS",
+    "State matching share",
+    "SOE",
+    "Portal opened",
+    "Estimated expenditure"
+  ],
+  "dbt": "DBT to student account, preferably Aadhaar Enabled Payment System; operational path depends on State/NSP arrangement.",
+  "monitoring": "MoTA DBT portal includes data sharing, UC/SOE communication, grievance and dashboard modules.",
+  "prototype": "Illustrative split and simulated ledger only; no actual release totals."
+}
