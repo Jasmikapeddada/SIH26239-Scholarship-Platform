@@ -1,0 +1,50 @@
+{
+  "scheme_id": "MOTA_POST_MATRIC_ST",
+  "guideline_date": "2023-03-15",
+  "effective_from": "2022-04-01",
+  "coverage": "ST students in recognized post-matric courses in India, Class XI to PG",
+  "domicile_awarding_state": true,
+  "income_ceiling_inr": 250000,
+  "course_groups": {
+    "I": "Professional graduate/PG/MPhil/PhD",
+    "II": "Non-professional graduate/PG Arts/Science/Commerce",
+    "III": "Vocational/ITI/3-year Polytechnic",
+    "IV": "Post-matric non-degree Class X entry, e.g. XI-XII"
+  },
+  "stipend_monthly_inr": {
+    "I": {
+      "hosteller": 1200,
+      "day_scholar": 550
+    },
+    "II": {
+      "hosteller": 820,
+      "day_scholar": 530
+    },
+    "III": {
+      "hosteller": 570,
+      "day_scholar": 300
+    },
+    "IV": {
+      "hosteller": 380,
+      "day_scholar": 230
+    }
+  },
+  "stipend_months_max": 10,
+  "disability_allowance_monthly_inr": {
+    "hosteller": 800,
+    "day_scholar": 600
+  },
+  "disability_months_max": 12,
+  "private_fee_caps_inr": {
+    "engineering": 250000,
+    "mbbs_ms_md": 600000,
+    "other": 100000
+  },
+  "funding": {
+    "general": "75:25 Centre:State",
+    "NE_hilly": "90:10",
+    "UT_without_legislature_own_grants": "100% Centre"
+  },
+  "prototype": "Simulation only; no real DBT/PFMS/NSP/Aadhaar/bank integration",
+  "currentness": "Verify amendments and State/UT instructions for 2026-27."
+}
