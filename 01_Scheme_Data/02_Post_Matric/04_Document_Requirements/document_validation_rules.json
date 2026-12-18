@@ -1,0 +1,30 @@
+{
+  "stages": [
+    "File type/size/open validation",
+    "OpenCV orientation, deskew, denoise, contrast",
+    "Document classification vs named upload field",
+    "PaddleOCR and field extraction",
+    "Field format/date/amount checks",
+    "Cross-document name/domicile/tribe/qualification/income comparison",
+    "Completeness and scheme eligibility rules",
+    "Explainable report with evidence/confidence/reason"
+  ],
+  "actions": {
+    "wrong_type": "Defective/re-upload",
+    "unreadable": "Request clearer scan",
+    "low_confidence": "Manual review or re-upload",
+    "mismatch": "Officer review, not auto-reject",
+    "missing": "Incomplete/defective"
+  },
+  "privacy": [
+    "Synthetic data",
+    "Mask Aadhaar-like values",
+    "No real bank details",
+    "Role-based access and audit logs"
+  ],
+  "prohibited": [
+    "Claiming certificate authenticity",
+    "Biometric identity verification",
+    "AI final sanction/rejection"
+  ]
+}
