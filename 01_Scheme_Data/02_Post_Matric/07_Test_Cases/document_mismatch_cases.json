@@ -1,0 +1,42 @@
+[
+  {
+    "id": "PMM01",
+    "input": {
+      "formName": "Asha K",
+      "certificateName": "Asha Kumari"
+    },
+    "expected": "MANUAL_REVIEW_REQUIRED",
+    "reason": "Name variation is not automatic rejection."
+  },
+  {
+    "id": "PMM02",
+    "input": {
+      "formDomicile": "A",
+      "certificateDomicile": "B"
+    },
+    "expected": "MANUAL_REVIEW_REQUIRED"
+  },
+  {
+    "id": "PMM03",
+    "input": {
+      "certificateIncome": 180000,
+      "declaredIncome": 280000
+    },
+    "expected": "MANUAL_REVIEW_REQUIRED"
+  },
+  {
+    "id": "PMM04",
+    "input": {
+      "uploadField": "ST certificate",
+      "predictedType": "Income certificate"
+    },
+    "expected": "DEFECTIVE_REUPLOAD"
+  },
+  {
+    "id": "PMM05",
+    "input": {
+      "ocrConfidence": 0.54
+    },
+    "expected": "REUPLOAD_OR_MANUAL_REVIEW"
+  }
+]
