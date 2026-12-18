@@ -1,0 +1,48 @@
+[
+  {
+    "id": "PMIC01",
+    "missing": [
+      "ST certificate"
+    ],
+    "expected": "DEFECTIVE"
+  },
+  {
+    "id": "PMIC02",
+    "missing": [
+      "Income certificate"
+    ],
+    "expected": "DEFECTIVE"
+  },
+  {
+    "id": "PMIC03",
+    "missing": [
+      "Disability certificate"
+    ],
+    "claimingAllowance": true,
+    "expected": "CONDITIONAL_BENEFIT_INCOMPLETE"
+  },
+  {
+    "id": "PMIC04",
+    "missing": [
+      "Disability certificate"
+    ],
+    "claimingAllowance": false,
+    "expected": "ELIGIBLE_FOR_OFFICER_REVIEW_IF_OTHERWISE_COMPLETE"
+  },
+  {
+    "id": "PMIC05",
+    "missing": [
+      "Previous qualification certificates",
+      "Last qualified marks"
+    ],
+    "expected": "DEFECTIVE"
+  },
+  {
+    "id": "PMIC06",
+    "missing": [
+      "Bank details"
+    ],
+    "expected": "MANUAL_REVIEW_REQUIRED",
+    "note": "Synthetic structured bank fields only."
+  }
+]
