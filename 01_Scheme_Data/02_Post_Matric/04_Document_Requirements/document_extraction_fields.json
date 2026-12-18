@@ -1,0 +1,58 @@
+{
+  "fields": {
+    "domicile": [
+      "name",
+      "domicile_state",
+      "certificate_id",
+      "issue_date",
+      "issuer"
+    ],
+    "st_certificate": [
+      "name",
+      "tribe",
+      "state",
+      "certificate_id",
+      "issuer"
+    ],
+    "income": [
+      "parent_name",
+      "gross_annual_income",
+      "financial_year",
+      "issue_date",
+      "issuer"
+    ],
+    "marksheet": [
+      "name",
+      "board",
+      "qualification",
+      "year",
+      "marks",
+      "maximum_marks",
+      "CGPA/OGPA",
+      "equivalent_percentage"
+    ],
+    "disability": [
+      "name",
+      "condition",
+      "medical_authority",
+      "certificate_id"
+    ],
+    "aadhaar": [
+      "masked_identifier_or_test_token"
+    ]
+  },
+  "pipeline": [
+    "OpenCV preprocessing",
+    "PaddleOCR",
+    "Regex dates/amounts/certificate IDs",
+    "spaCy/custom NER",
+    "field normalization",
+    "cross-document comparison"
+  ],
+  "confidence": {
+    "high": ">=0.90",
+    "medium": "0.70-0.89",
+    "low": "<0.70"
+  },
+  "note": "Prototype thresholds; calibrate. OCR does not authenticate certificates."
+}
