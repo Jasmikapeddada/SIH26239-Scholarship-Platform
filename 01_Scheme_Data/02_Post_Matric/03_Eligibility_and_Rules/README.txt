@@ -1,0 +1,1 @@
+Files: eligibility_rules.json, renewal_rules.json, exceptions.md. Source: MoTA 2023 guideline sections 3.2-3.3 and 7. Confirm State/UT rules and amendments. Automated flags are advisory; authorized officers decide.
