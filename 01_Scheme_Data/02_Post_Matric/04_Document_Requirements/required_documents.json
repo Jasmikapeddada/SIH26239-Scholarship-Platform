@@ -1,0 +1,46 @@
+{
+  "source": "MoTA 2023 guideline section 6, pp.12-13",
+  "documents": [
+    [
+      "Aadhaar number",
+      true
+    ],
+    [
+      "Domicile certificate",
+      true
+    ],
+    [
+      "Certificates/diploma/degree for examinations passed",
+      true
+    ],
+    [
+      "Last qualified marks or equivalent CGPA/OGPA percentage",
+      true
+    ],
+    [
+      "ST certificate",
+      true
+    ],
+    [
+      "Family income certificate",
+      true
+    ],
+    [
+      "Disability certificate",
+      "Conditional for disability allowance"
+    ],
+    [
+      "Passport-size photograph",
+      true
+    ],
+    [
+      "Bank details",
+      "Required for DBT but not listed as universal scanned document in section 6"
+    ]
+  ],
+  "notes": [
+    "Self-declaration/affidavit of self-assessed income not acceptable.",
+    "State/NSP portal may specify additional documents and DigiLocker fetching.",
+    "Passbook scan, attendance certificate, hostel certificate and fee receipt are not universal central uploads unless State portal asks."
+  ]
+}
