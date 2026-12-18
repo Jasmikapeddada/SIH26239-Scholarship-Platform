@@ -1,0 +1,8 @@
+role,level,responsibility,actions,reason_required
+Student,Applicant,Submit and track,edit upload correction view status,correction response
+Institute Nodal Officer,First,Verify form and documents; maintain supporting copies,verify defect reject,reason for defect/rejection
+District Nodal Officer,Second,Verify correctness and monitor pendency,verify defect reject,reason for defect/rejection
+State Nodal Officer,Third,Verify correctness and monitor scheme,verify defect reject,reason for defect/rejection
+State/UT Authority,Administration,Empanelment sanction portal and DBT arrangements,configure sanction administer,authorization record
+MoTA,Central monitoring,Guidelines monitoring PFMS configuration and IT platform,monitor configure,official instruction
+Prototype Admin,Demo,Manage synthetic users and configuration,manage demo users configure,audit log
