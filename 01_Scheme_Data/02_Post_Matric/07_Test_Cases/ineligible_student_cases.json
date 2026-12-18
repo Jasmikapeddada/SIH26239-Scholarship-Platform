@@ -1,0 +1,51 @@
+[
+  {
+    "id": "PMI01",
+    "input": {
+      "st": false
+    },
+    "expected": "NOT_ELIGIBLE_RULE_FLAG",
+    "reason": "ST condition not met."
+  },
+  {
+    "id": "PMI02",
+    "input": {
+      "income": 275000
+    },
+    "expected": "NOT_ELIGIBLE_RULE_FLAG",
+    "reason": "Income above ₹2.5 lakh."
+  },
+  {
+    "id": "PMI03",
+    "input": {
+      "passed": false
+    },
+    "expected": "NOT_ELIGIBLE_RULE_FLAG",
+    "reason": "Prior qualification not passed."
+  },
+  {
+    "id": "PMI04",
+    "input": {
+      "otherScholarship": true
+    },
+    "expected": "MANUAL_REVIEW_REQUIRED",
+    "reason": "Student may opt for one scholarship."
+  },
+  {
+    "id": "PMI05",
+    "input": {
+      "privateInstitution": true,
+      "empanelled": false
+    },
+    "expected": "MANUAL_REVIEW_REQUIRED",
+    "reason": "Verify domicile-State empanelment."
+  },
+  {
+    "id": "PMI06",
+    "input": {
+      "topClass": true
+    },
+    "expected": "MANUAL_REVIEW_REQUIRED",
+    "reason": "Check year-specific exclusion/transition."
+  }
+]
