@@ -1,0 +1,65 @@
+{
+  "scheme": "MoTA Post-Matric Scholarship for ST Students",
+  "state": "Andhra Pradesh",
+  "checks": [
+    {
+      "id": "institution_identity",
+      "method": "Match institution name, AISHE/institute code and address",
+      "sources": [
+        "AISHE",
+        "APSCHE",
+        "JnanaBhumi"
+      ]
+    },
+    {
+      "id": "institution_type",
+      "method": "Identify Government / Government-aided / private / university / standalone institution",
+      "sources": [
+        "AISHE",
+        "APSCHE",
+        "State records"
+      ]
+    },
+    {
+      "id": "recognition",
+      "method": "Verify recognition by competent authority for institution type",
+      "sources": [
+        "UGC",
+        "AICTE",
+        "relevant statutory regulator",
+        "affiliating university/board"
+      ]
+    },
+    {
+      "id": "course_identity",
+      "method": "Match exact course, level, mode, campus and academic year",
+      "sources": [
+        "APSCHE",
+        "regulator",
+        "university"
+      ]
+    },
+    {
+      "id": "course_approval",
+      "method": "Verify course approval/affiliation where legally required",
+      "sources": [
+        "AICTE or relevant regulator",
+        "affiliating university"
+      ]
+    },
+    {
+      "id": "state_empanelment",
+      "method": "For non-government institution, verify AP domicile-State empanelment and exact course on current list",
+      "sources": [
+        "AP Tribal Welfare",
+        "JnanaBhumi / official State empanelment data"
+      ]
+    }
+  ],
+  "outcomes": {
+    "verified": "Recognition and required AP empanelment/course evidence confirmed for academic year",
+    "pending": "General directory match exists but AP empanelment/course evidence missing",
+    "not_verified": "Official evidence conflicts or approval is invalid for academic year"
+  },
+  "important": "Do not mark a private institution as scholarship-eligible from AISHE/APSCHE/UGC/AICTE listing alone. Do not auto-reject an applicant solely because a public list could not be found."
+}
