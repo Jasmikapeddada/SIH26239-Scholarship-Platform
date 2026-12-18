@@ -1,0 +1,1 @@
+Files: fresh_application.md, renewal_process.md, officer_responsibilities.csv, application_flowchart.mmd. Based on guideline sections 4-5 and 7. Prototype officers are fictional; State/UT officials retain authority. Sanction and DBT are simulated.
