@@ -1,0 +1,423 @@
+{
+  "schema_version": "1.0",
+  "scheme_id": "MOTA_NFST_ST",
+  "scheme_name": "National Fellowship for Higher Education of ST Students (NFST)",
+  "document_policy": {
+    "primary_guideline": "MoTA Revised Guidelines of National Fellowship Scheme for Higher Education of Scheduled Tribe Students (applicable from selection year 2026-27)",
+    "guideline_coverage": "Selection year 2026-27 onwards",
+    "official_reference": "01_Official_Documents/Revised_Scheme_Guidelines_NFST.pdf",
+    "important_note": "Based on the Revised NFST Guidelines (selection year 2026-27 onwards; rates from 1 April 2026). Check later circulars. Where the fellowship portal differs (55% PG marks, date-of-birth cut-off), confirm with MoTA.",
+    "document_verification_is_final": false,
+    "human_officer_verification_required": true,
+    "ai_role": "AI classifies, extracts, checks readability and flags mismatches. It cannot authenticate certificates.",
+    "missing_document_policy": "Mark incomplete and name the missing document.",
+    "state_portal_policy": "Keep any university-specific extra documents separate."
+  },
+  "document_categories": {
+    "central_guideline_documents": "Listed in guideline/portal.",
+    "conditional_documents": "Only when a condition applies.",
+    "application_information": "Needed for processing, not a separate upload.",
+    "renewal_documents": "Continuation and progress evidence."
+  },
+  "fresh_application_documents": [
+    {
+      "document_id": "NFDOC001",
+      "document_name": "Aadhaar Details",
+      "document_type": "identity_document",
+      "category": "central_guideline_documents",
+      "requirement_status": "listed_in_guideline",
+      "mandatory": true,
+      "applicable_to": [
+        "fresh_application"
+      ],
+      "purpose": "To verify details from the Aadhaar Details.",
+      "accepted_format": [
+        "PDF"
+      ],
+      "expected_information": [
+        "student_name",
+        "aadhaar_number_or_masked_identifier",
+        "date_of_birth"
+      ],
+      "validation_level": "basic_document_and_field_validation",
+      "ai_checks": [
+        "document_type_classification",
+        "readability_check",
+        "text_extraction",
+        "name_extraction"
+      ],
+      "manual_verification": true,
+      "privacy_note": "Use masked or synthetic Aadhaar values; no real Aadhaar authentication."
+    },
+    {
+      "document_id": "NFDOC002",
+      "document_name": "Class 10 / Birth Certificate",
+      "document_type": "date_of_birth_proof",
+      "category": "central_guideline_documents",
+      "requirement_status": "listed_in_guideline",
+      "mandatory": true,
+      "applicable_to": [
+        "fresh_application"
+      ],
+      "purpose": "To verify details from the Class 10 / Birth Certificate.",
+      "accepted_format": [
+        "PDF"
+      ],
+      "expected_information": [
+        "student_name",
+        "date_of_birth",
+        "parent_names"
+      ],
+      "validation_level": "basic_document_and_field_validation",
+      "ai_checks": [
+        "document_type_classification",
+        "readability_check",
+        "text_extraction",
+        "name_extraction"
+      ],
+      "manual_verification": true
+    },
+    {
+      "document_id": "NFDOC003",
+      "document_name": "ST Certificate",
+      "document_type": "st_caste_certificate",
+      "category": "central_guideline_documents",
+      "requirement_status": "listed_in_guideline",
+      "mandatory": true,
+      "applicable_to": [
+        "fresh_application"
+      ],
+      "purpose": "To verify details from the ST Certificate.",
+      "accepted_format": [
+        "PDF"
+      ],
+      "expected_information": [
+        "student_name",
+        "tribe_name",
+        "certificate_number",
+        "issuing_authority"
+      ],
+      "validation_level": "basic_document_and_field_validation",
+      "ai_checks": [
+        "document_type_classification",
+        "readability_check",
+        "text_extraction",
+        "name_extraction"
+      ],
+      "manual_verification": true
+    },
+    {
+      "document_id": "NFDOC004",
+      "document_name": "Post-Graduation / Graduation Marksheet",
+      "document_type": "pg_marksheet",
+      "category": "central_guideline_documents",
+      "requirement_status": "listed_in_guideline",
+      "mandatory": true,
+      "applicable_to": [
+        "fresh_application"
+      ],
+      "purpose": "To verify details from the Post-Graduation / Graduation Marksheet.",
+      "accepted_format": [
+        "PDF"
+      ],
+      "expected_information": [
+        "student_name",
+        "university_name",
+        "percentage_or_cgpa",
+        "passing_year"
+      ],
+      "validation_level": "basic_document_and_field_validation",
+      "ai_checks": [
+        "document_type_classification",
+        "readability_check",
+        "text_extraction",
+        "name_extraction"
+      ],
+      "manual_verification": true
+    },
+    {
+      "document_id": "NFDOC005",
+      "document_name": "Admission/Joining and Bonafide Certificate",
+      "document_type": "admission_certificate",
+      "category": "central_guideline_documents",
+      "requirement_status": "listed_in_guideline",
+      "mandatory": true,
+      "applicable_to": [
+        "fresh_application"
+      ],
+      "purpose": "To verify details from the Admission/Joining and Bonafide Certificate.",
+      "accepted_format": [
+        "PDF"
+      ],
+      "expected_information": [
+        "student_name",
+        "institution_name",
+        "course",
+        "admission_date"
+      ],
+      "validation_level": "basic_document_and_field_validation",
+      "ai_checks": [
+        "document_type_classification",
+        "readability_check",
+        "text_extraction",
+        "name_extraction"
+      ],
+      "manual_verification": true
+    },
+    {
+      "document_id": "NFDOC006",
+      "document_name": "Qualifying Examination Marksheet and Certificate",
+      "document_type": "qualifying_test_certificate",
+      "category": "central_guideline_documents",
+      "requirement_status": "listed_in_guideline",
+      "mandatory": true,
+      "applicable_to": [
+        "fresh_application"
+      ],
+      "purpose": "To verify details from the Qualifying Examination Marksheet and Certificate.",
+      "accepted_format": [
+        "PDF"
+      ],
+      "expected_information": [
+        "student_name",
+        "test_name",
+        "roll_number",
+        "examination_cycle",
+        "marks_obtained",
+        "qualification_category"
+      ],
+      "validation_level": "basic_document_and_field_validation",
+      "ai_checks": [
+        "document_type_classification",
+        "readability_check",
+        "text_extraction",
+        "name_extraction"
+      ],
+      "manual_verification": true
+    },
+    {
+      "document_id": "NFDOC007",
+      "document_name": "Profile Photograph",
+      "document_type": "photograph",
+      "category": "central_guideline_documents",
+      "requirement_status": "listed_in_guideline",
+      "mandatory": true,
+      "applicable_to": [
+        "fresh_application"
+      ],
+      "purpose": "To verify details from the Profile Photograph.",
+      "accepted_format": [
+        "JPG",
+        "JPEG"
+      ],
+      "expected_information": [
+        "face_present"
+      ],
+      "validation_level": "basic_document_and_field_validation",
+      "ai_checks": [
+        "document_type_classification",
+        "readability_check"
+      ],
+      "manual_verification": true
+    },
+    {
+      "document_id": "NFDOC008",
+      "document_name": "Disability Certificate",
+      "document_type": "disability_certificate",
+      "category": "conditional_documents",
+      "requirement_status": "conditional",
+      "mandatory": false,
+      "applicable_to": [
+        "fresh_application"
+      ],
+      "purpose": "To verify details from the Disability Certificate.",
+      "accepted_format": [
+        "PDF"
+      ],
+      "expected_information": [
+        "student_name",
+        "disability_percentage",
+        "issuing_authority"
+      ],
+      "validation_level": "basic_document_and_field_validation",
+      "ai_checks": [
+        "document_type_classification",
+        "readability_check",
+        "text_extraction",
+        "name_extraction"
+      ],
+      "manual_verification": true,
+      "applicable_condition": "Applicant claims Divyangjan."
+    },
+    {
+      "document_id": "NFDOC009",
+      "document_name": "PVTG Certificate",
+      "document_type": "pvtg_certificate",
+      "category": "conditional_documents",
+      "requirement_status": "conditional",
+      "mandatory": false,
+      "applicable_to": [
+        "fresh_application"
+      ],
+      "purpose": "To verify details from the PVTG Certificate.",
+      "accepted_format": [
+        "PDF"
+      ],
+      "expected_information": [
+        "student_name",
+        "pvtg_community"
+      ],
+      "validation_level": "basic_document_and_field_validation",
+      "ai_checks": [
+        "document_type_classification",
+        "readability_check",
+        "text_extraction",
+        "name_extraction"
+      ],
+      "manual_verification": true,
+      "applicable_condition": "Applicant claims PVTG."
+    },
+    {
+      "document_id": "NFDOC010",
+      "document_name": "CGPA Conversion Certificate",
+      "document_type": "grade_conversion_certificate",
+      "category": "conditional_documents",
+      "requirement_status": "conditional",
+      "mandatory": false,
+      "applicable_to": [
+        "fresh_application"
+      ],
+      "purpose": "To verify details from the CGPA Conversion Certificate.",
+      "accepted_format": [
+        "PDF"
+      ],
+      "expected_information": [
+        "conversion_formula",
+        "university_name"
+      ],
+      "validation_level": "basic_document_and_field_validation",
+      "ai_checks": [
+        "document_type_classification",
+        "readability_check",
+        "text_extraction",
+        "name_extraction"
+      ],
+      "manual_verification": true,
+      "applicable_condition": "Marks reported as CGPA/grade."
+    },
+    {
+      "document_id": "NFDOC011",
+      "document_name": "NSP One Time Registration",
+      "document_type": "nsp_otr",
+      "category": "central_guideline_documents",
+      "requirement_status": "listed_in_guideline",
+      "mandatory": true,
+      "applicable_to": [
+        "fresh_application"
+      ],
+      "purpose": "To verify details from the NSP One Time Registration.",
+      "accepted_format": [
+        "PDF"
+      ],
+      "expected_information": [
+        "student_name",
+        "otr_reference"
+      ],
+      "validation_level": "basic_document_and_field_validation",
+      "ai_checks": [
+        "document_type_classification",
+        "readability_check",
+        "text_extraction",
+        "name_extraction"
+      ],
+      "manual_verification": true
+    }
+  ],
+  "application_information_not_separate_central_document_requirements": [
+    {
+      "field_group": "student_academic_information",
+      "information": [
+        "course",
+        "institution_name",
+        "admission_date",
+        "subject_stream",
+        "academic_year"
+      ],
+      "purpose": "Course, institution and contingency stream checks.",
+      "notes": "Portal form fields."
+    },
+    {
+      "field_group": "bank_information",
+      "information": [
+        "bank_name",
+        "ifsc",
+        "masked_account_number"
+      ],
+      "purpose": "DBT payment.",
+      "notes": "Synthetic values only."
+    },
+    {
+      "field_group": "accommodation_information",
+      "information": [
+        "hostel_or_own",
+        "city_category"
+      ],
+      "purpose": "HRA calculation.",
+      "notes": "Post-selection."
+    }
+  ],
+  "renewal_application_documents": {
+    "previous_application_reference": {
+      "required": true,
+      "purpose": "Link to the award.",
+      "source": "Project workflow requirement."
+    },
+    "joining_report": {
+      "required": "one_time",
+      "purpose": "Annexure II.",
+      "document_source": "University."
+    },
+    "undertaking": {
+      "required": "one_time",
+      "purpose": "Annexure III: other benefits declaration.",
+      "document_source": "Scholar."
+    },
+    "continuation_certificate": {
+      "required": true,
+      "purpose": "Annexure IV, quarterly.",
+      "document_source": "University.",
+      "notes": "Upload by 10 Jul, 10 Oct, 10 Jan, 10 Apr."
+    },
+    "hra_certificate": {
+      "required": "when_hra_is_claimed",
+      "purpose": "Annexure V.",
+      "document_source": "University."
+    },
+    "contingency_claim": {
+      "required": "when_contingency_is_claimed",
+      "purpose": "Annexure VI with bills.",
+      "document_source": "Scholar and HoD."
+    },
+    "progress_report": {
+      "required": "yearly",
+      "purpose": "Annexure VII.",
+      "document_source": "Scholar and supervisor."
+    },
+    "completion_details": {
+      "required": "at_completion",
+      "purpose": "Annexure VIII/IX and thesis upload.",
+      "document_source": "Scholar and University."
+    }
+  },
+  "upload_policy": {
+    "maximum_file_size": "Configurable; confirm on portal.",
+    "supported_formats": [
+      "PDF",
+      "JPG",
+      "JPEG"
+    ],
+    "file_size_limit_is_official": false,
+    "file_format_list_is_official": false,
+    "notes": "Prototype settings; confirm on portal."
+  }
+}

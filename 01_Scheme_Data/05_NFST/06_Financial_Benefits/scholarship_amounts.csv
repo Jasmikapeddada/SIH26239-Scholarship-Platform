@@ -1,0 +1,9 @@
+scheme_id,scheme_name,benefit_component,student_category,rate_per_month,number_of_months,annual_amount_inr,applicability,source_section,notes
+MOTA_NFST_ST,NFST,Fellowship,JRF,37000,12,444000,First 2 years,3.6,From 1 April 2026
+MOTA_NFST_ST,NFST,Fellowship,SRF,42000,12,504000,Remaining tenure,3.6,From 1 April 2026
+MOTA_NFST_ST,NFST,Contingency,JRF Humanities/Social Sciences,0,1,10000,First 2 years,3.6,UGC reference amount
+MOTA_NFST_ST,NFST,Contingency,SRF Humanities/Social Sciences,0,1,20500,Remaining tenure,3.6,UGC reference amount
+MOTA_NFST_ST,NFST,Contingency,JRF Science/Engg/Tech,0,1,12000,First 2 years,3.6,UGC reference amount
+MOTA_NFST_ST,NFST,Contingency,SRF Science/Engg/Tech,0,1,25000,Remaining tenure,3.6,UGC reference amount
+MOTA_NFST_ST,NFST,Escort/Reader Assistance,Divyangjan,2000,12,24000,Eligible certified scholars,3.6,Conditional
+MOTA_NFST_ST,NFST,HRA,10/20/30 percent by city,,12,,Per city category,3.6,Percent of fellowship

@@ -1,0 +1,225 @@
+{
+  "scheme_id": "MOTA_NFST_ST",
+  "scheme_name": "National Fellowship for Higher Education of ST Students (NFST)",
+  "short_name": "NFST",
+  "ministry": "Ministry of Tribal Affairs, Government of India",
+  "implementing_authority": "Ministry of Tribal Affairs, Government of India",
+  "scheme_type": "Central Sector Scheme",
+  "beneficiary_category": "Scheduled Tribe (ST)",
+  "study_level": "Ph.D; M.Phil as per UGC norms",
+  "eligible_classes": [
+    "Ph.D",
+    "M.Phil (as per UGC norms/decisions)"
+  ],
+  "geographical_scope": "Higher education in India",
+  "objective": "Enable ST students to pursue higher education and research.",
+  "guideline": {
+    "title": "MoTA Revised Guidelines of National Fellowship Scheme for Higher Education of Scheduled Tribe Students (applicable from selection year 2026-27)",
+    "issuing_authority": "Ministry of Tribal Affairs",
+    "document_date": null,
+    "stated_scheme_period": "Selection year 2026-27 onwards",
+    "source_file": "01_Official_Documents/Revised_Scheme_Guidelines_NFST.pdf",
+    "source_pages": "PDF pages 1-11; Annexures 12-78"
+  },
+  "academic_year_applicability": {
+    "last_year_explicitly_covered_in_guideline": null,
+    "status_for_2026_27": "Covered by the revised guidelines.",
+    "note": "Based on the Revised NFST Guidelines (selection year 2026-27 onwards; rates from 1 April 2026). Check later circulars. Where the fellowship portal differs (55% PG marks, date-of-birth cut-off), confirm with MoTA."
+  },
+  "application_types": [
+    "Fresh",
+    "Renewal"
+  ],
+  "eligibility_summary": {
+    "student_category": "Scheduled Tribe.",
+    "academic": "Post-Graduation/Graduation with admission to Ph.D/M.Phil. The revised guidelines state no minimum percentage.",
+    "qualifying_examinations": [
+      "UGC NET (any category)",
+      "Joint CSIR-UGC NET",
+      "GATE",
+      "ICAR NET (ASRB)",
+      "Other exam notified by MoTA, such as GPAT"
+    ],
+    "age_limit_years": 36,
+    "age_reference_date": "1 August of the year applications are called",
+    "institution": "UGC 2(f)/12(B), eligible deemed university, government-grant institution or Institute of National Importance.",
+    "family_income_limit_inr_per_annum": null,
+    "income_definition": "No income criterion is stated.",
+    "other_scholarship": "No other Union or State fellowship/scholarship for the same study."
+  },
+  "income_calculation": {
+    "applicable": false,
+    "note": "The revised guidelines state no family income ceiling."
+  },
+  "documents_explicitly_listed_in_main_guideline": [
+    {
+      "document": "Latest coloured passport-size photograph",
+      "condition": "Mandatory."
+    },
+    {
+      "document": "ST/PVTG certificate",
+      "condition": "Community name must match the notified list."
+    },
+    {
+      "document": "Class 10 / Matriculation / Birth certificate",
+      "condition": "Date of birth proof."
+    },
+    {
+      "document": "Divyangjan certificate",
+      "condition": "If applicable; at least 40% disability."
+    },
+    {
+      "document": "Post-graduation / Graduation marksheet",
+      "condition": "Aggregate percentage; Graduation marksheet for direct Ph.D after graduation."
+    },
+    {
+      "document": "CGPA/OGPA conversion formula or certificate",
+      "condition": "If marks are in CGPA/OGPA."
+    },
+    {
+      "document": "Qualifying Examination marksheet and certificate",
+      "condition": "UGC-NET / CSIR NET / GATE / ICAR NET / other notified exam."
+    },
+    {
+      "document": "Admission/Joining certificate and Bonafide certificate",
+      "condition": "From the University."
+    },
+    {
+      "document": "National Scholarship Portal One Time Registration (OTR)",
+      "condition": "Mandatory."
+    },
+    {
+      "document": "Aadhaar proof or authentication",
+      "condition": "Per 2017 notification; handle securely."
+    }
+  ],
+  "financial_benefits": {
+    "fellowship_months_per_year": 12,
+    "payment_frequency": "monthly",
+    "rates_effective_from": "2026-04-01",
+    "fellowship_monthly_inr": {
+      "mphil": 37000,
+      "phd_first_two_years": 37000,
+      "phd_remaining_three_years": 42000
+    },
+    "hra": {
+      "rates_percent_by_city": [
+        10,
+        20,
+        30
+      ],
+      "hostel_rule": "Hostel fee or eligible HRA, whichever is less; mess, electricity and water within the HRA ceiling from 1 April 2026."
+    },
+    "contingency": {
+      "basis": "As per UGC rates (amounts not printed in the guidelines)",
+      "reference_amounts_inr": {
+        "humanities_social_sciences": {
+          "first_two_years": 10000,
+          "remaining": 20500
+        },
+        "science_engineering_technology": {
+          "first_two_years": 12000,
+          "remaining": 25000
+        }
+      },
+      "reference_source": "https://tribal.nic.in/DivisionsFiles/aboutSchemes/NFS.pdf"
+    },
+    "escort_reader_assistance_monthly_inr": 2000,
+    "rate_source": "Revised guidelines, PDF pages 3-4"
+  },
+  "renewal": {
+    "condition": "Quarterly continuation certificates, yearly progress report, milestones.",
+    "maximum_tenure_years": {
+      "phd": 5,
+      "mphil": 2
+    },
+    "scholarship_duration": "Ends at dissertation submission if earlier."
+  },
+  "slots": {
+    "fresh_per_year": 750,
+    "by_examination": {
+      "UGC_NET": 525,
+      "CSIR_NET": 150,
+      "GATE": 30,
+      "ICAR_NET": 30,
+      "OTHER": 15
+    },
+    "divyangjan": 38,
+    "pvtg": 25,
+    "female": 225,
+    "others": 462,
+    "waiting_list": 100
+  },
+  "verification_roles": [
+    {
+      "role": "University Nodal Officer / Verifying Officer",
+      "level": "First level",
+      "responsibilities": [
+        "Verify physical documents against uploads.",
+        "Link scholar details (Maker/Checker).",
+        "Upload continuation certificates."
+      ]
+    },
+    {
+      "role": "Ministry of Tribal Affairs",
+      "level": "Second level",
+      "responsibilities": [
+        "Prepare merit and waiting lists.",
+        "Approve linking and certificates.",
+        "Release fellowship."
+      ]
+    },
+    {
+      "role": "Selection Committee (chaired by Secretary, MoTA)",
+      "level": "Selection",
+      "responsibilities": [
+        "Select research scholars."
+      ]
+    },
+    {
+      "role": "PFMS / designated bank portal",
+      "level": "Payment",
+      "responsibilities": [
+        "DBT to Aadhaar-linked account."
+      ]
+    }
+  ],
+  "suggested_timeline_from_guideline": {
+    "application": "Once a year; dates in the advertisement",
+    "linking_and_joining_report": "Within 30 days of the Provisional Award Letter",
+    "continuation_certificates": [
+      "10 July",
+      "10 October",
+      "10 January",
+      "10 April"
+    ],
+    "scholar_submission_to_university": "By the 5th of the month after the quarter",
+    "claim_time_limit_years": 2,
+    "qualification": "Application dates come from the yearly notice."
+  },
+  "funding_pattern": {
+    "central_share_percent": 100,
+    "state_share_percent": 0
+  },
+  "application_and_payment": {
+    "application_platform": "Dedicated MoTA portal or NSP, as advertised",
+    "payment_mode": "Monthly DBT through PFMS to Aadhaar-linked bank account.",
+    "domicile_rule": "No State or University ceiling on slots.",
+    "student_action": "Keep the same mobile and email, submit certificates and claims on time."
+  },
+  "data_quality_and_cautions": [
+    "Based on the Revised NFST Guidelines (selection year 2026-27 onwards; rates from 1 April 2026). Check later circulars. Where the fellowship portal differs (55% PG marks, date-of-birth cut-off), confirm with MoTA.",
+    "Portal/PIB mention 55% PG marks; the revised guidelines do not.",
+    "Portal states date of birth on or after 1 July 1990; guidelines state maximum 36 as on 1 August.",
+    "Annexure numbering differs between the body text and the annexure headings.",
+    "Contingency figures are reference amounts, not printed in the revised guidelines.",
+    "Never store real Aadhaar, bank or certificate data in the repository."
+  ],
+  "sources": [
+    "01_Official_Documents/Revised_Scheme_Guidelines_NFST.pdf",
+    "https://fellowship.tribal.gov.in/StudentsRegistrationForm.aspx",
+    "https://tribal.nic.in/DivisionsFiles/aboutSchemes/NFS.pdf",
+    "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2237627&reg=3&lang=1"
+  ],
+  "record_status": "Extracted from the revised guidelines supplied by the project team."
+}

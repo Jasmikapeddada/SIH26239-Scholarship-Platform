@@ -1,0 +1,158 @@
+{
+  "dataset_version": "1.0",
+  "scheme_id": "MOTA_NFST_ST",
+  "dataset_type": "document_mismatch_cases",
+  "description": "Synthetic extraction and comparison cases.",
+  "comparison_policy": {
+    "minor_name_variation": "Flag for review.",
+    "major_identity_mismatch": "Officer verification.",
+    "certificate_validity_uncertainty": "Manual review.",
+    "ocr_low_confidence": "Clearer upload or manual review.",
+    "ai_authentication_limit": "AI cannot establish genuineness."
+  },
+  "test_cases": [
+    {
+      "case_id": "NF_MIS_001",
+      "application_id": "SIM-NF-2026-201",
+      "mismatch_type": "name_mismatch",
+      "application_data": {
+        "student_name": "Ravi Murmu"
+      },
+      "document_data": {
+        "document_type": "st_certificate",
+        "extracted_student_name": "Ravi Kumar Murmu",
+        "ocr_confidence": 0.96
+      },
+      "expected_result": {
+        "comparison_status": "possible_mismatch",
+        "manual_review_required": true,
+        "reason": "Extra middle name."
+      }
+    },
+    {
+      "case_id": "NF_MIS_002",
+      "application_id": "SIM-NF-2026-202",
+      "mismatch_type": "date_of_birth_mismatch",
+      "application_data": {
+        "date_of_birth": "1998-05-14"
+      },
+      "document_data": {
+        "document_type": "dob_proof",
+        "extracted_date_of_birth": "1998-06-14",
+        "ocr_confidence": 0.95
+      },
+      "expected_result": {
+        "comparison_status": "mismatch_detected",
+        "manual_review_required": true,
+        "reason": "Dates differ."
+      }
+    },
+    {
+      "case_id": "NF_MIS_003",
+      "application_id": "SIM-NF-2026-203",
+      "mismatch_type": "marks_mismatch",
+      "application_data": {
+        "pg_percentage": 58
+      },
+      "document_data": {
+        "document_type": "pg_marksheet",
+        "extracted_percentage": 54.8,
+        "ocr_confidence": 0.94
+      },
+      "expected_result": {
+        "comparison_status": "mismatch_detected",
+        "manual_review_required": true,
+        "reason": "Marksheet is below the declared value."
+      }
+    },
+    {
+      "case_id": "NF_MIS_004",
+      "application_id": "SIM-NF-2026-204",
+      "mismatch_type": "tribe_name_mismatch",
+      "application_data": {
+        "tribe_name": "Gond"
+      },
+      "document_data": {
+        "document_type": "st_certificate",
+        "extracted_tribe_name": "Gowari",
+        "ocr_confidence": 0.93
+      },
+      "expected_result": {
+        "comparison_status": "mismatch_detected",
+        "manual_review_required": true,
+        "reason": "Tribe names differ."
+      }
+    },
+    {
+      "case_id": "NF_MIS_005",
+      "application_id": "SIM-NF-2026-205",
+      "mismatch_type": "institution_mismatch",
+      "application_data": {
+        "institution_name": "Sample University A"
+      },
+      "document_data": {
+        "document_type": "admission_certificate",
+        "extracted_institution_name": "Sample University B",
+        "ocr_confidence": 0.95
+      },
+      "expected_result": {
+        "comparison_status": "mismatch_detected",
+        "manual_review_required": true,
+        "reason": "Institutions differ."
+      }
+    },
+    {
+      "case_id": "NF_MIS_006",
+      "application_id": "SIM-NF-2026-206",
+      "mismatch_type": "wrong_document_type",
+      "application_data": {
+        "selected_document_type": "st_certificate"
+      },
+      "document_data": {
+        "document_type": "income_certificate",
+        "ocr_confidence": 0.92
+      },
+      "expected_result": {
+        "comparison_status": "wrong_document",
+        "manual_review_required": true,
+        "reason": "Income certificate in ST field."
+      }
+    },
+    {
+      "case_id": "NF_MIS_007",
+      "application_id": "SIM-NF-2026-207",
+      "mismatch_type": "low_ocr_confidence",
+      "application_data": {
+        "date_of_birth": "1997-01-02"
+      },
+      "document_data": {
+        "document_type": "dob_proof",
+        "extracted_date_of_birth": "1997-01-07",
+        "ocr_confidence": 0.52
+      },
+      "expected_result": {
+        "comparison_status": "uncertain",
+        "manual_review_required": true,
+        "reason": "Low confidence."
+      }
+    },
+    {
+      "case_id": "NF_MIS_008",
+      "application_id": "SIM-NF-2026-208",
+      "mismatch_type": "admission_date_mismatch",
+      "application_data": {
+        "admission_date": "2021-04-02"
+      },
+      "document_data": {
+        "document_type": "admission_certificate",
+        "extracted_admission_date": "2021-03-02",
+        "ocr_confidence": 0.91
+      },
+      "expected_result": {
+        "comparison_status": "mismatch_detected",
+        "manual_review_required": true,
+        "reason": "Affects the remaining tenure."
+      }
+    }
+  ]
+}

@@ -1,0 +1,156 @@
+{
+  "schema_version": "1.0",
+  "scheme_id": "MOTA_NFST_ST",
+  "scheme_name": "National Fellowship for Higher Education of ST Students (NFST)",
+  "renewal_type": "Quarterly/annual continuation; JRF to SRF",
+  "rule_basis": {
+    "primary_guideline": "MoTA Revised Guidelines of National Fellowship Scheme for Higher Education of Scheduled Tribe Students (applicable from selection year 2026-27)",
+    "guideline_coverage": "Selection year 2026-27 onwards",
+    "official_reference": "01_Official_Documents/Revised_Scheme_Guidelines_NFST.pdf",
+    "currency_warning": "Based on the Revised NFST Guidelines (selection year 2026-27 onwards; rates from 1 April 2026). Check later circulars. Where the fellowship portal differs (55% PG marks, date-of-birth cut-off), confirm with MoTA."
+  },
+  "renewal_policy": {
+    "renewal_is_automatic": false,
+    "human_officer_verification_required": true,
+    "renewal_target_class": "Next fellowship quarter/year",
+    "previous_class": "Previous fellowship quarter/year",
+    "final_decision_authority": "Authorised scheme officers",
+    "missing_information_policy": "Mark incomplete or manual review; do not auto-reject."
+  },
+  "rules": [
+    {
+      "rule_id": "NFR001",
+      "rule_name": "Previous Award Record",
+      "category": "renewal_history",
+      "field": "student.award_record_exists",
+      "operator": "equals",
+      "expected_value": true,
+      "severity": "mandatory",
+      "failure_result": "manual_review",
+      "failure_message": "Renewal must link to an existing NFST award.",
+      "notes": "Project rule derived from guideline continuation requirements."
+    },
+    {
+      "rule_id": "NFR002",
+      "rule_name": "Continuing Full-Time",
+      "category": "academic",
+      "field": "academic.full_time_continuing",
+      "operator": "equals",
+      "expected_value": true,
+      "severity": "mandatory",
+      "failure_result": "manual_review",
+      "failure_message": "Scholar must continue full time.",
+      "notes": "Project rule derived from guideline continuation requirements."
+    },
+    {
+      "rule_id": "NFR003",
+      "rule_name": "Quarterly Continuation Certificate",
+      "category": "compliance",
+      "field": "documents.continuation_certificate",
+      "operator": "equals",
+      "expected_value": "verified",
+      "severity": "mandatory",
+      "failure_result": "manual_review",
+      "failure_message": "Continuation certificate is pending.",
+      "notes": "Project rule derived from guideline continuation requirements."
+    },
+    {
+      "rule_id": "NFR004",
+      "rule_name": "Within Maximum Tenure",
+      "category": "tenure",
+      "field": "fellowship.years_completed",
+      "operator": "less_than",
+      "expected_value": 5,
+      "severity": "mandatory",
+      "failure_result": "fail",
+      "failure_message": "Maximum tenure completed (2 years for M.Phil).",
+      "notes": "Project rule derived from guideline continuation requirements."
+    },
+    {
+      "rule_id": "NFR005",
+      "rule_name": "Annual Progress Report",
+      "category": "academic_progress",
+      "field": "documents.progress_report",
+      "operator": "equals",
+      "expected_value": "submitted",
+      "severity": "mandatory",
+      "failure_result": "manual_review",
+      "failure_message": "Yearly progress report is required.",
+      "notes": "Project rule derived from guideline continuation requirements."
+    },
+    {
+      "rule_id": "NFR006",
+      "rule_name": "JRF to SRF Upgradation",
+      "category": "tenure",
+      "field": "fellowship.srf_upgradation",
+      "operator": "equals",
+      "expected_value": "completed",
+      "severity": "mandatory",
+      "failure_result": "manual_review",
+      "failure_message": "The higher rate applies for the remaining 3 years; upgradation is a tracked milestone.",
+      "notes": "Project rule derived from guideline continuation requirements."
+    },
+    {
+      "rule_id": "NFR007",
+      "rule_name": "No Other Fellowship",
+      "category": "other_benefit",
+      "field": "student.receiving_other_fellowship",
+      "operator": "equals",
+      "expected_value": false,
+      "severity": "mandatory",
+      "failure_result": "manual_review",
+      "failure_message": "Concurrent fellowship is not allowed.",
+      "notes": "Project rule derived from guideline continuation requirements."
+    },
+    {
+      "rule_id": "NFR008",
+      "rule_name": "Thesis Not Yet Submitted",
+      "category": "tenure",
+      "field": "academic.thesis_submitted",
+      "operator": "equals",
+      "expected_value": false,
+      "severity": "mandatory",
+      "failure_result": "fail",
+      "failure_message": "Fellowship ends at thesis submission.",
+      "notes": "Project rule derived from guideline continuation requirements."
+    },
+    {
+      "rule_id": "NFR009",
+      "rule_name": "Leave Within Limits",
+      "category": "leave",
+      "field": "fellowship.leave_days_in_year",
+      "operator": "less_than_or_equal",
+      "expected_value": 30,
+      "severity": "mandatory",
+      "failure_result": "manual_review",
+      "failure_message": "Leave beyond limits needs review.",
+      "notes": "Project rule derived from guideline continuation requirements."
+    },
+    {
+      "rule_id": "NFR010",
+      "rule_name": "Claim Within Time Limit",
+      "category": "claims",
+      "field": "claim.age_years",
+      "operator": "less_than_or_equal",
+      "expected_value": 2,
+      "severity": "mandatory",
+      "failure_result": "fail",
+      "failure_message": "Claims older than 2 years are not admissible.",
+      "notes": "Project rule derived from guideline continuation requirements."
+    }
+  ],
+  "renewal_workflow": [
+    "Scholar submits the continuation certificate by the 5th.",
+    "University uploads it by the 10th.",
+    "Ministry verifies.",
+    "Monthly payments continue.",
+    "Two consecutive missed certificates withhold the Student ID."
+  ],
+  "decision_logic": {
+    "all_renewal_conditions_pass": "Provisionally eligible for officer review.",
+    "tenure_completed": "Close the fellowship after officer confirmation.",
+    "progress_unclear": "Manual review.",
+    "certificate_missing": "Hold payment until submitted.",
+    "final_decision_authority": "Authorised scheme officers, not the AI system."
+  }
+}

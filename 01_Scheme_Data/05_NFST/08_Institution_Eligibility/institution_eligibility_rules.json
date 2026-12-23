@@ -1,0 +1,47 @@
+{
+  "scheme": "National Fellowship for Higher Education of ST Students (NFST)",
+  "state": "All India",
+  "covered_classes": [
+    "Ph.D",
+    "M.Phil (as per UGC norms)"
+  ],
+  "central_institution_conditions": [
+    "UGC section 2(f) or 12(B)",
+    "Deemed university under section 3 eligible for UGC grant-in-aid",
+    "Government-funded institution",
+    "Institute of National Importance"
+  ],
+  "checks": [
+    {
+      "id": "institution_identity",
+      "method": "Match AISHE code and name",
+      "source": "AISHE"
+    },
+    {
+      "id": "recognition",
+      "method": "Verify UGC/deemed/INI status",
+      "source": "UGC / Ministry of Education"
+    },
+    {
+      "id": "programme",
+      "method": "Confirm full-time programme",
+      "source": "Institution record"
+    },
+    {
+      "id": "portal_mapping",
+      "method": "Confirm institution can be selected and has a nodal officer",
+      "source": "NFST portal"
+    },
+    {
+      "id": "scheme_course",
+      "method": "Course is covered",
+      "source": "Portal eligibility"
+    }
+  ],
+  "outcomes": {
+    "verified": "All evidence available for the year",
+    "pending": "Match exists but status unconfirmed",
+    "not_verified": "No reliable match; refer to officer"
+  },
+  "important": "Do not auto-reject only because a search finds nothing."
+}

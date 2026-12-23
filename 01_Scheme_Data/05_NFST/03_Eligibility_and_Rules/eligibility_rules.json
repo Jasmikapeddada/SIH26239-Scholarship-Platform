@@ -1,0 +1,327 @@
+{
+  "schema_version": "1.0",
+  "scheme_id": "MOTA_NFST_ST",
+  "scheme_name": "National Fellowship for Higher Education of ST Students (NFST)",
+  "scheme_category": "National Fellowship",
+  "administering_ministry": "Ministry of Tribal Affairs, Government of India",
+  "rule_basis": {
+    "primary_guideline": "MoTA Revised Guidelines of National Fellowship Scheme for Higher Education of Scheduled Tribe Students (applicable from selection year 2026-27)",
+    "guideline_date": null,
+    "guideline_coverage": "Selection year 2026-27 onwards",
+    "official_reference": "01_Official_Documents/Revised_Scheme_Guidelines_NFST.pdf",
+    "currency_warning": "Based on the Revised NFST Guidelines (selection year 2026-27 onwards; rates from 1 April 2026). Check later circulars. Where the fellowship portal differs (55% PG marks, date-of-birth cut-off), confirm with MoTA."
+  },
+  "evaluation_policy": {
+    "system_result_is_final_sanction": false,
+    "human_officer_final_verification_required": true,
+    "possible_rule_results": [
+      "pass",
+      "fail",
+      "manual_review",
+      "not_applicable",
+      "not_evaluated"
+    ],
+    "missing_information_policy": "Return incomplete or manual_review. Missing data is not proof of ineligibility.",
+    "conflicting_information_policy": "Flag for officer review; do not auto-reject on AI extraction differences.",
+    "rule_versioning": "Store academic year and guideline version with every evaluation.",
+    "state_rule_separation": "NFST is central; no State-specific eligibility rules."
+  },
+  "rules": [
+    {
+      "rule_id": "NF001",
+      "rule_name": "Scheduled Tribe Category",
+      "category": "social_category",
+      "field": "student.category",
+      "operator": "equals",
+      "expected_value": "ST",
+      "severity": "mandatory",
+      "failure_result": "manual_review",
+      "failure_message": "ST status must be verified from the competent authority's certificate.",
+      "source": {
+        "document": "MoTA Revised Guidelines of National Fellowship Scheme for Higher Education of Scheduled Tribe Students (applicable from selection year 2026-27)",
+        "section": "3.2 - Eligibility conditions",
+        "pdf_page": 2
+      }
+    },
+    {
+      "rule_id": "NF002",
+      "rule_name": "Community in Notified ST List",
+      "category": "social_category",
+      "field": "student.tribe_listed",
+      "operator": "equals",
+      "expected_value": true,
+      "severity": "mandatory",
+      "failure_result": "manual_review",
+      "failure_message": "Community name must match the notified list.",
+      "source": {
+        "document": "MoTA Revised Guidelines of National Fellowship Scheme for Higher Education of Scheduled Tribe Students (applicable from selection year 2026-27)",
+        "section": "4.3(ii) and Annexure A",
+        "pdf_page": 4
+      }
+    },
+    {
+      "rule_id": "NF003",
+      "rule_name": "Post-Graduation Marks (Portal Condition)",
+      "category": "academic",
+      "field": "academic.pg_percentage",
+      "operator": "greater_than_or_equal",
+      "expected_value": 55,
+      "unit": "percent",
+      "severity": "conditional",
+      "failure_result": "manual_review",
+      "failure_message": "The portal states 55%, but the revised guidelines do not. Officer must confirm.",
+      "source": {
+        "document": "National Tribal Fellowship Portal, 2026-27 registration",
+        "section": "Eligibility Criteria",
+        "pdf_page": null
+      }
+    },
+    {
+      "rule_id": "NF004",
+      "rule_name": "Qualifying Examination",
+      "category": "academic",
+      "field": "academic.qualifying_test",
+      "operator": "in",
+      "expected_value": [
+        "UGC_NET",
+        "CSIR_UGC_NET",
+        "GATE",
+        "ICAR_ASRB_NET",
+        "GPAT"
+      ],
+      "severity": "mandatory",
+      "failure_result": "fail",
+      "failure_message": "A listed qualifying examination is required.",
+      "source": {
+        "document": "MoTA Revised Guidelines of National Fellowship Scheme for Higher Education of Scheduled Tribe Students (applicable from selection year 2026-27)",
+        "section": "3.2 - Eligibility conditions",
+        "pdf_page": 2
+      }
+    },
+    {
+      "rule_id": "NF005",
+      "rule_name": "Age Limit",
+      "category": "age",
+      "field": "student.age_on_1_august",
+      "operator": "less_than_or_equal",
+      "expected_value": 36,
+      "unit": "years",
+      "severity": "mandatory",
+      "failure_result": "manual_review",
+      "failure_message": "Maximum age is 36 as on 1 August of the application year.",
+      "source": {
+        "document": "MoTA Revised Guidelines of National Fellowship Scheme for Higher Education of Scheduled Tribe Students (applicable from selection year 2026-27)",
+        "section": "3.3 - Age limit",
+        "pdf_page": 2
+      }
+    },
+    {
+      "rule_id": "NF006",
+      "rule_name": "Eligible Course",
+      "category": "academic",
+      "field": "academic.course",
+      "operator": "in",
+      "expected_value": [
+        "PHD",
+        "MPHIL"
+      ],
+      "severity": "mandatory",
+      "failure_result": "fail",
+      "failure_message": "Only Ph.D / M.Phil (as per UGC norms) is covered.",
+      "source": {
+        "document": "MoTA Revised Guidelines of National Fellowship Scheme for Higher Education of Scheduled Tribe Students (applicable from selection year 2026-27)",
+        "section": "3 - Salient features",
+        "pdf_page": 1
+      }
+    },
+    {
+      "rule_id": "NF007",
+      "rule_name": "Regular Full-Time Study",
+      "category": "academic",
+      "field": "academic.study_mode",
+      "operator": "equals",
+      "expected_value": "regular_full_time",
+      "severity": "mandatory",
+      "failure_result": "fail",
+      "failure_message": "Only regular full-time courses are covered.",
+      "source": {
+        "document": "MoTA Revised Guidelines of National Fellowship Scheme for Higher Education of Scheduled Tribe Students (applicable from selection year 2026-27)",
+        "section": "3.4",
+        "pdf_page": 2
+      }
+    },
+    {
+      "rule_id": "NF008",
+      "rule_name": "Eligible Institution",
+      "category": "institution",
+      "field": "institution.recognition_status",
+      "operator": "in",
+      "expected_value": [
+        "ugc_2f",
+        "ugc_12b",
+        "deemed_section_3",
+        "government_funded",
+        "institute_of_national_importance"
+      ],
+      "severity": "mandatory",
+      "failure_result": "manual_review",
+      "failure_message": "Institution status must be verified.",
+      "source": {
+        "document": "MoTA Revised Guidelines of National Fellowship Scheme for Higher Education of Scheduled Tribe Students (applicable from selection year 2026-27)",
+        "section": "3.4",
+        "pdf_page": 2
+      }
+    },
+    {
+      "rule_id": "NF009",
+      "rule_name": "Remaining Course Tenure",
+      "category": "tenure",
+      "field": "academic.years_since_admission",
+      "operator": "less_than",
+      "expected_value": 5,
+      "unit": "years",
+      "severity": "mandatory",
+      "failure_result": "fail",
+      "failure_message": "No tenure remains after 5 years from admission.",
+      "source": {
+        "document": "MoTA Revised Guidelines of National Fellowship Scheme for Higher Education of Scheduled Tribe Students (applicable from selection year 2026-27)",
+        "section": "5.2 and 6.4",
+        "pdf_page": 9
+      }
+    },
+    {
+      "rule_id": "NF010",
+      "rule_name": "Qualifying Exam Marksheet Valid",
+      "category": "academic",
+      "field": "documents.qualifying_marksheet",
+      "operator": "equals",
+      "expected_value": "valid",
+      "severity": "mandatory",
+      "failure_result": "manual_review",
+      "failure_message": "A valid marksheet and certificate are required.",
+      "source": {
+        "document": "MoTA Revised Guidelines of National Fellowship Scheme for Higher Education of Scheduled Tribe Students (applicable from selection year 2026-27)",
+        "section": "3.2 - Eligibility conditions",
+        "pdf_page": 2
+      }
+    },
+    {
+      "rule_id": "NF011",
+      "rule_name": "No Other Fellowship",
+      "category": "other_benefit",
+      "field": "student.receiving_other_fellowship",
+      "operator": "equals",
+      "expected_value": false,
+      "severity": "mandatory",
+      "failure_result": "manual_review",
+      "failure_message": "Another fellowship for the same study is not allowed; scheme transfer (6.7) is possible once.",
+      "source": {
+        "document": "MoTA Revised Guidelines of National Fellowship Scheme for Higher Education of Scheduled Tribe Students (applicable from selection year 2026-27)",
+        "section": "3.6.1 Note 1 and 6.7",
+        "pdf_page": 4
+      }
+    },
+    {
+      "rule_id": "NF012",
+      "rule_name": "Aadhaar Proof or Authentication",
+      "category": "identity",
+      "field": "student.aadhaar_consent",
+      "operator": "equals",
+      "expected_value": true,
+      "severity": "mandatory",
+      "failure_result": "manual_review",
+      "failure_message": "Aadhaar proof or authentication is required.",
+      "source": {
+        "document": "MoTA Revised Guidelines of National Fellowship Scheme for Higher Education of Scheduled Tribe Students (applicable from selection year 2026-27)",
+        "section": "4.2 Note",
+        "pdf_page": 4
+      }
+    },
+    {
+      "rule_id": "NF013",
+      "rule_name": "Bank Account Linked with Aadhaar",
+      "category": "bank",
+      "field": "student.bank_aadhaar_linked",
+      "operator": "equals",
+      "expected_value": true,
+      "severity": "mandatory",
+      "failure_result": "manual_review",
+      "failure_message": "DBT needs an Aadhaar-linked active account.",
+      "source": {
+        "document": "MoTA Revised Guidelines of National Fellowship Scheme for Higher Education of Scheduled Tribe Students (applicable from selection year 2026-27)",
+        "section": "5.1",
+        "pdf_page": 8
+      }
+    },
+    {
+      "rule_id": "NF014",
+      "rule_name": "NSP One Time Registration",
+      "category": "documents",
+      "field": "application.nsp_otr_done",
+      "operator": "equals",
+      "expected_value": true,
+      "severity": "mandatory",
+      "failure_result": "manual_review",
+      "failure_message": "OTR on the National Scholarship Portal is mandatory.",
+      "source": {
+        "document": "MoTA Revised Guidelines of National Fellowship Scheme for Higher Education of Scheduled Tribe Students (applicable from selection year 2026-27)",
+        "section": "4.3(ix)",
+        "pdf_page": 5
+      }
+    },
+    {
+      "rule_id": "NF015",
+      "rule_name": "Divyangjan Disability Percentage",
+      "category": "disability",
+      "field": "student.disability_percentage",
+      "operator": "greater_than_or_equal",
+      "expected_value": 40,
+      "unit": "percent",
+      "severity": "conditional",
+      "failure_result": "manual_review",
+      "failure_message": "Divyangjan claim needs at least 40% disability.",
+      "source": {
+        "document": "MoTA Revised Guidelines of National Fellowship Scheme for Higher Education of Scheduled Tribe Students (applicable from selection year 2026-27)",
+        "section": "3.2(ii)",
+        "pdf_page": 2
+      }
+    },
+    {
+      "rule_id": "NF016",
+      "rule_name": "No Income Ceiling",
+      "category": "income",
+      "field": "family.annual_income",
+      "operator": "not_evaluated",
+      "expected_value": null,
+      "severity": "conditional",
+      "failure_result": "not_applicable",
+      "failure_message": "The guidelines state no income criterion.",
+      "source": {
+        "document": "MoTA Revised Guidelines of National Fellowship Scheme for Higher Education of Scheduled Tribe Students (applicable from selection year 2026-27)",
+        "section": "3.2",
+        "pdf_page": 2
+      }
+    }
+  ],
+  "conditional_benefits": [
+    {
+      "benefit_id": "NFB001",
+      "name": "Escort/Reader Assistance",
+      "condition": "Eligible Divyangjan scholar with certificate.",
+      "system_action": "Flag for the additional INR 2,000 per month.",
+      "notes": "Conditional benefit, not an eligibility rule.",
+      "source": {
+        "document": "MoTA Revised Guidelines of National Fellowship Scheme for Higher Education of Scheduled Tribe Students (applicable from selection year 2026-27)",
+        "section": "Value of fellowship",
+        "pdf_page": 8
+      }
+    }
+  ],
+  "decision_logic": {
+    "all_mandatory_rules_pass": "Provisionally eligible; merit selection still applies.",
+    "mandatory_rule_fail": "Mark failed condition and send to officer.",
+    "manual_review_required": "Keep pending for officer.",
+    "missing_data": "Mark incomplete or not_evaluated.",
+    "final_decision_authority": "Authorised scheme officers, not the AI system."
+  }
+}

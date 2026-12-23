@@ -1,0 +1,5 @@
+source_id,source_name,authority,coverage,what_it_can_verify,url,limitations,status
+NFSTI01,UGC,University Grants Commission,Universities and colleges,2(f)/12(B) and deemed status,https://www.ugc.gov.in/,Check current list,Not checked for this package
+NFSTI02,AISHE,Ministry of Education,Higher education directory,AISHE code and identity,https://aishe.gov.in/,Listing is not approval,Not checked for this package
+NFSTI03,Ministry of Education,Government of India,Institutes of National Importance,INI status,https://www.education.gov.in/,Check current notification,Not checked for this package
+NFSTI04,NFST portal,Ministry of Tribal Affairs,NFST applications,Institution mapping and notices,https://fellowship.tribal.gov.in/StudentsRegistrationForm.aspx,Login needed for some data,Official source identified

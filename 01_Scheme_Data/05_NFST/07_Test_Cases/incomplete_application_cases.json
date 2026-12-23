@@ -1,0 +1,177 @@
+{
+  "dataset_version": "1.0",
+  "scheme_id": "MOTA_NFST_ST",
+  "dataset_type": "incomplete_application_cases",
+  "description": "Synthetic missing or unreadable documents.",
+  "test_cases": [
+    {
+      "case_id": "NF_INC_001",
+      "application_id": "SIM-NF-2026-301",
+      "application_type": "fresh",
+      "student": {
+        "name": "Nisha Munda",
+        "category": "ST",
+        "course": "PHD"
+      },
+      "documents": {
+        "aadhaar_details": "available",
+        "dob_proof": "valid",
+        "st_certificate": "missing",
+        "pg_marksheet": "valid",
+        "admission_certificate": "valid",
+        "test_certificate": "valid",
+        "photograph": "available"
+      },
+      "expected_result": {
+        "application_completeness": "incomplete",
+        "missing_documents": [
+          "st_certificate"
+        ],
+        "correction_required": true,
+        "eligibility": "not_evaluated",
+        "reason": "st_certificate is missing."
+      }
+    },
+    {
+      "case_id": "NF_INC_002",
+      "application_id": "SIM-NF-2026-302",
+      "application_type": "fresh",
+      "student": {
+        "name": "Om Oraon",
+        "category": "ST",
+        "course": "PHD"
+      },
+      "documents": {
+        "aadhaar_details": "available",
+        "dob_proof": "valid",
+        "st_certificate": "valid",
+        "pg_marksheet": "missing",
+        "admission_certificate": "valid",
+        "test_certificate": "valid",
+        "photograph": "available"
+      },
+      "expected_result": {
+        "application_completeness": "incomplete",
+        "missing_documents": [
+          "pg_marksheet"
+        ],
+        "correction_required": true,
+        "eligibility": "not_evaluated",
+        "reason": "pg_marksheet is missing."
+      }
+    },
+    {
+      "case_id": "NF_INC_003",
+      "application_id": "SIM-NF-2026-303",
+      "application_type": "fresh",
+      "student": {
+        "name": "Priya Gond",
+        "category": "ST",
+        "course": "PHD"
+      },
+      "documents": {
+        "aadhaar_details": "available",
+        "dob_proof": "valid",
+        "st_certificate": "valid",
+        "pg_marksheet": "valid",
+        "admission_certificate": "missing",
+        "test_certificate": "valid",
+        "photograph": "available"
+      },
+      "expected_result": {
+        "application_completeness": "incomplete",
+        "missing_documents": [
+          "admission_certificate"
+        ],
+        "correction_required": true,
+        "eligibility": "not_evaluated",
+        "reason": "admission_certificate is missing."
+      }
+    },
+    {
+      "case_id": "NF_INC_004",
+      "application_id": "SIM-NF-2026-304",
+      "application_type": "fresh",
+      "student": {
+        "name": "Ravi Bhil",
+        "category": "ST",
+        "course": "PHD"
+      },
+      "documents": {
+        "aadhaar_details": "available",
+        "dob_proof": "valid",
+        "st_certificate": "valid",
+        "pg_marksheet": "valid",
+        "admission_certificate": "valid",
+        "test_certificate": "missing",
+        "photograph": "available"
+      },
+      "expected_result": {
+        "application_completeness": "incomplete",
+        "missing_documents": [
+          "test_certificate"
+        ],
+        "correction_required": true,
+        "eligibility": "not_evaluated",
+        "reason": "test_certificate is missing."
+      }
+    },
+    {
+      "case_id": "NF_INC_005",
+      "application_id": "SIM-NF-2026-305",
+      "application_type": "fresh",
+      "student": {
+        "name": "Sita Toppo",
+        "category": "ST",
+        "course": "PHD"
+      },
+      "documents": {
+        "aadhaar_details": "available",
+        "dob_proof": "unreadable",
+        "st_certificate": "valid",
+        "pg_marksheet": "valid",
+        "admission_certificate": "valid",
+        "test_certificate": "valid",
+        "photograph": "available"
+      },
+      "expected_result": {
+        "application_completeness": "incomplete",
+        "missing_documents": [
+          "dob_proof"
+        ],
+        "correction_required": true,
+        "eligibility": "not_evaluated",
+        "reason": "dob_proof is unreadable."
+      }
+    },
+    {
+      "case_id": "NF_INC_006",
+      "application_id": "SIM-NF-2026-306",
+      "application_type": "fresh",
+      "student": {
+        "name": "Tarun Soren",
+        "category": "ST",
+        "course": "PHD"
+      },
+      "documents": {
+        "aadhaar_details": "available",
+        "dob_proof": "valid",
+        "st_certificate": "valid",
+        "pg_marksheet": "valid",
+        "admission_certificate": "valid",
+        "test_certificate": "valid",
+        "photograph": "available",
+        "disability_certificate": "missing"
+      },
+      "expected_result": {
+        "application_completeness": "incomplete",
+        "missing_documents": [
+          "disability_certificate"
+        ],
+        "correction_required": true,
+        "eligibility": "not_evaluated",
+        "reason": "disability_certificate is missing."
+      }
+    }
+  ]
+}

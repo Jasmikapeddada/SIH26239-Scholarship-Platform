@@ -1,0 +1,227 @@
+{
+  "dataset_version": "1.0",
+  "scheme_id": "MOTA_NFST_ST",
+  "dataset_type": "eligible_student_cases",
+  "description": "Synthetic eligible applications (eligibility is not selection).",
+  "test_cases": [
+    {
+      "case_id": "NF_ELG_001",
+      "application_id": "SIM-NF-2026-001",
+      "application_type": "fresh",
+      "student": {
+        "name": "Aarav Munda",
+        "category": "ST",
+        "tribe_listed": true,
+        "date_of_birth": "1998-03-12",
+        "pg_percentage": 64,
+        "qualifying_test": "UGC_NET",
+        "course": "PHD",
+        "study_mode": "regular_full_time",
+        "institution_type": "ugc_12b",
+        "admission_date": "2025-08-01",
+        "receiving_other_fellowship": false,
+        "stream": "hss"
+      },
+      "documents": {
+        "aadhaar_details": "available",
+        "dob_proof": "valid",
+        "st_certificate": "valid",
+        "pg_marksheet": "valid",
+        "admission_certificate": "valid",
+        "test_certificate": "valid",
+        "photograph": "available"
+      },
+      "expected_result": {
+        "eligibility": "eligible",
+        "document_completeness": "complete",
+        "manual_review_required": false,
+        "selection": "subject_to_merit",
+        "expected_first_year_benefit_excluding_hra_inr": 454000,
+        "reason": "Meets all listed conditions."
+      }
+    },
+    {
+      "case_id": "NF_ELG_002",
+      "application_id": "SIM-NF-2026-002",
+      "application_type": "fresh",
+      "student": {
+        "name": "Bhavani Bai",
+        "category": "ST",
+        "tribe_listed": true,
+        "date_of_birth": "1998-03-12",
+        "pg_percentage": 64,
+        "qualifying_test": "UGC_NET",
+        "course": "PHD",
+        "study_mode": "regular_full_time",
+        "institution_type": "ugc_12b",
+        "admission_date": "2025-08-01",
+        "receiving_other_fellowship": false,
+        "stream": "hss",
+        "admitted_after_graduation": true
+      },
+      "documents": {
+        "aadhaar_details": "available",
+        "dob_proof": "valid",
+        "st_certificate": "valid",
+        "pg_marksheet": "valid",
+        "admission_certificate": "valid",
+        "test_certificate": "valid",
+        "photograph": "available"
+      },
+      "expected_result": {
+        "eligibility": "eligible",
+        "document_completeness": "complete",
+        "manual_review_required": false,
+        "selection": "subject_to_merit",
+        "expected_first_year_benefit_excluding_hra_inr": 454000,
+        "reason": "Direct Ph.D after Graduation is allowed."
+      }
+    },
+    {
+      "case_id": "NF_ELG_003",
+      "application_id": "SIM-NF-2026-003",
+      "application_type": "fresh",
+      "student": {
+        "name": "Chetan Oraon",
+        "category": "ST",
+        "tribe_listed": true,
+        "date_of_birth": "1990-08-01",
+        "pg_percentage": 64,
+        "qualifying_test": "UGC_NET",
+        "course": "PHD",
+        "study_mode": "regular_full_time",
+        "institution_type": "ugc_12b",
+        "admission_date": "2025-08-01",
+        "receiving_other_fellowship": false,
+        "stream": "hss"
+      },
+      "documents": {
+        "aadhaar_details": "available",
+        "dob_proof": "valid",
+        "st_certificate": "valid",
+        "pg_marksheet": "valid",
+        "admission_certificate": "valid",
+        "test_certificate": "valid",
+        "photograph": "available"
+      },
+      "expected_result": {
+        "eligibility": "eligible",
+        "document_completeness": "complete",
+        "manual_review_required": false,
+        "selection": "subject_to_merit",
+        "expected_first_year_benefit_excluding_hra_inr": 454000,
+        "reason": "Aged 36 on 1 August 2026."
+      }
+    },
+    {
+      "case_id": "NF_ELG_004",
+      "application_id": "SIM-NF-2026-004",
+      "application_type": "fresh",
+      "student": {
+        "name": "Deepa Gond",
+        "category": "ST",
+        "tribe_listed": true,
+        "date_of_birth": "1998-03-12",
+        "pg_percentage": 64,
+        "qualifying_test": "GATE",
+        "course": "PHD",
+        "study_mode": "regular_full_time",
+        "institution_type": "ugc_12b",
+        "admission_date": "2025-08-01",
+        "receiving_other_fellowship": false,
+        "stream": "sci"
+      },
+      "documents": {
+        "aadhaar_details": "available",
+        "dob_proof": "valid",
+        "st_certificate": "valid",
+        "pg_marksheet": "valid",
+        "admission_certificate": "valid",
+        "test_certificate": "valid",
+        "photograph": "available"
+      },
+      "expected_result": {
+        "eligibility": "eligible",
+        "document_completeness": "complete",
+        "manual_review_required": false,
+        "selection": "subject_to_merit",
+        "expected_first_year_benefit_excluding_hra_inr": 456000,
+        "reason": "GATE is a listed test."
+      }
+    },
+    {
+      "case_id": "NF_ELG_005",
+      "application_id": "SIM-NF-2026-005",
+      "application_type": "fresh",
+      "student": {
+        "name": "Ekta Toppo",
+        "category": "ST",
+        "tribe_listed": true,
+        "date_of_birth": "1998-03-12",
+        "pg_percentage": 64,
+        "qualifying_test": "UGC_NET",
+        "course": "PHD",
+        "study_mode": "regular_full_time",
+        "institution_type": "ugc_12b",
+        "admission_date": "2025-08-01",
+        "receiving_other_fellowship": false,
+        "stream": "sci",
+        "disability_percentage": 45
+      },
+      "documents": {
+        "aadhaar_details": "available",
+        "dob_proof": "valid",
+        "st_certificate": "valid",
+        "pg_marksheet": "valid",
+        "admission_certificate": "valid",
+        "test_certificate": "valid",
+        "photograph": "available",
+        "disability_certificate": "valid"
+      },
+      "expected_result": {
+        "eligibility": "eligible",
+        "document_completeness": "complete",
+        "manual_review_required": false,
+        "selection": "subject_to_merit",
+        "expected_first_year_benefit_excluding_hra_inr": 480000,
+        "reason": "Divyangjan with 45% disability."
+      }
+    },
+    {
+      "case_id": "NF_ELG_006",
+      "application_id": "SIM-NF-2026-006",
+      "application_type": "fresh",
+      "student": {
+        "name": "Firoz Bhil",
+        "category": "ST",
+        "tribe_listed": true,
+        "date_of_birth": "1998-03-12",
+        "pg_percentage": 64,
+        "qualifying_test": "UGC_NET",
+        "course": "MPHIL",
+        "study_mode": "regular_full_time",
+        "institution_type": "ugc_12b",
+        "admission_date": "2025-08-01",
+        "receiving_other_fellowship": false,
+        "stream": "hss"
+      },
+      "documents": {
+        "aadhaar_details": "available",
+        "dob_proof": "valid",
+        "st_certificate": "valid",
+        "pg_marksheet": "valid",
+        "admission_certificate": "valid",
+        "test_certificate": "valid",
+        "photograph": "available"
+      },
+      "expected_result": {
+        "eligibility": "eligible",
+        "document_completeness": "complete",
+        "manual_review_required": false,
+        "selection": "subject_to_merit",
+        "expected_first_year_benefit_excluding_hra_inr": 454000,
+        "reason": "M.Phil is covered where UGC norms allow."
+      }
+    }
+  ]
+}

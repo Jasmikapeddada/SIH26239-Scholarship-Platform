@@ -1,0 +1,38 @@
+flowchart TD
+    A([Scholar opens portal]) --> B[Register / log in and link DigiLocker]
+    B --> C[Complete profile]
+    C --> D[Select NFST]
+    D --> E{Application type?}
+    E -->|Fresh| F[Enter PG, test and admission details]
+    E -->|Renewal| G[Open award record]
+    F --> H[Upload required documents]
+    G --> I[Upload continuation certificate and progress report]
+    I --> J[Run upload and file-quality checks]
+    H --> J
+    J --> K{Required files present and readable?}
+    K -->|No| L[Show missing or unreadable items]
+    L --> M[Scholar corrects and re-uploads]
+    M --> J
+    K -->|Yes| N[AI document processing]
+    N --> N1[Image preprocessing with OpenCV]
+    N1 --> N2[Document-type classification]
+    N2 --> N3[OCR and text extraction]
+    N3 --> N4[Field extraction and cross-document comparison]
+    N4 --> O[Completeness and eligibility rules]
+    O --> P[Explainable verification report]
+    P --> Q[University Nodal Officer review]
+    Q --> R{Institute decision}
+    R -->|Correction required| L
+    R -->|Reject with reason| X([Application rejected])
+    R -->|Forward| S[MoTA scrutiny]
+    S --> S1[Merit list and Selection Committee - fresh only]
+    S1 --> T{Selected / approved?}
+    T -->|Correction required| L
+    T -->|Not selected| X
+    T -->|Yes| U[Provisional award; joining report and linking in 30 days]
+    U --> V[Calculate fellowship, contingency, HRA, escort]
+    V --> W[Create simulated monthly payment]
+    W --> Y[Update application and payment statuses]
+    Y --> Z([Scholar views status])
+    AA[AI findings are advisory; officers decide] -.-> Q
+    AB[Prototype only: no real PFMS or bank transfer] -.-> W

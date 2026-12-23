@@ -1,0 +1,190 @@
+{
+  "dataset_version": "1.0",
+  "scheme_id": "MOTA_NFST_ST",
+  "dataset_type": "ineligible_student_cases",
+  "description": "Synthetic applications failing a rule.",
+  "test_cases": [
+    {
+      "case_id": "NF_INELG_001",
+      "application_id": "SIM-NF-2026-101",
+      "application_type": "fresh",
+      "student": {
+        "name": "Gopal Rao",
+        "category": "OBC",
+        "tribe_listed": true,
+        "date_of_birth": "1998-03-12",
+        "pg_percentage": 64,
+        "qualifying_test": "UGC_NET",
+        "course": "PHD",
+        "study_mode": "regular_full_time",
+        "institution_type": "ugc_12b",
+        "admission_date": "2025-08-01",
+        "receiving_other_fellowship": false,
+        "stream": "hss"
+      },
+      "expected_result": {
+        "eligibility": "ineligible",
+        "failed_rules": [
+          "NF001"
+        ],
+        "reason": "Not ST."
+      }
+    },
+    {
+      "case_id": "NF_INELG_002",
+      "application_id": "SIM-NF-2026-102",
+      "application_type": "fresh",
+      "student": {
+        "name": "Harini Devi",
+        "category": "ST",
+        "tribe_listed": true,
+        "date_of_birth": "1998-03-12",
+        "pg_percentage": 64,
+        "qualifying_test": "STATE_SET",
+        "course": "PHD",
+        "study_mode": "regular_full_time",
+        "institution_type": "ugc_12b",
+        "admission_date": "2025-08-01",
+        "receiving_other_fellowship": false,
+        "stream": "hss"
+      },
+      "expected_result": {
+        "eligibility": "ineligible",
+        "failed_rules": [
+          "NF004"
+        ],
+        "reason": "State SET is not a listed exam."
+      }
+    },
+    {
+      "case_id": "NF_INELG_003",
+      "application_id": "SIM-NF-2026-103",
+      "application_type": "fresh",
+      "student": {
+        "name": "Imran Naik",
+        "category": "ST",
+        "tribe_listed": true,
+        "date_of_birth": "1998-03-12",
+        "pg_percentage": 64,
+        "qualifying_test": null,
+        "course": "PHD",
+        "study_mode": "regular_full_time",
+        "institution_type": "ugc_12b",
+        "admission_date": "2025-08-01",
+        "receiving_other_fellowship": false,
+        "stream": "hss"
+      },
+      "expected_result": {
+        "eligibility": "ineligible",
+        "failed_rules": [
+          "NF004"
+        ],
+        "reason": "No qualifying test."
+      }
+    },
+    {
+      "case_id": "NF_INELG_004",
+      "application_id": "SIM-NF-2026-104",
+      "application_type": "fresh",
+      "student": {
+        "name": "Jaya Soren",
+        "category": "ST",
+        "tribe_listed": true,
+        "date_of_birth": "1989-07-31",
+        "pg_percentage": 64,
+        "qualifying_test": "UGC_NET",
+        "course": "PHD",
+        "study_mode": "regular_full_time",
+        "institution_type": "ugc_12b",
+        "admission_date": "2025-08-01",
+        "receiving_other_fellowship": false,
+        "stream": "hss"
+      },
+      "expected_result": {
+        "eligibility": "ineligible",
+        "failed_rules": [
+          "NF005"
+        ],
+        "reason": "Older than 36 on 1 August 2026."
+      }
+    },
+    {
+      "case_id": "NF_INELG_005",
+      "application_id": "SIM-NF-2026-105",
+      "application_type": "fresh",
+      "student": {
+        "name": "Kiran Meena",
+        "category": "ST",
+        "tribe_listed": true,
+        "date_of_birth": "1998-03-12",
+        "pg_percentage": 64,
+        "qualifying_test": "UGC_NET",
+        "course": "MSC",
+        "study_mode": "regular_full_time",
+        "institution_type": "ugc_12b",
+        "admission_date": "2025-08-01",
+        "receiving_other_fellowship": false,
+        "stream": "hss"
+      },
+      "expected_result": {
+        "eligibility": "ineligible",
+        "failed_rules": [
+          "NF006"
+        ],
+        "reason": "Course not covered."
+      }
+    },
+    {
+      "case_id": "NF_INELG_006",
+      "application_id": "SIM-NF-2026-106",
+      "application_type": "fresh",
+      "student": {
+        "name": "Lata Kora",
+        "category": "ST",
+        "tribe_listed": true,
+        "date_of_birth": "1998-03-12",
+        "pg_percentage": 64,
+        "qualifying_test": "UGC_NET",
+        "course": "PHD",
+        "study_mode": "part_time",
+        "institution_type": "ugc_12b",
+        "admission_date": "2025-08-01",
+        "receiving_other_fellowship": false,
+        "stream": "hss"
+      },
+      "expected_result": {
+        "eligibility": "ineligible",
+        "failed_rules": [
+          "NF007"
+        ],
+        "reason": "Not full-time."
+      }
+    },
+    {
+      "case_id": "NF_INELG_007",
+      "application_id": "SIM-NF-2026-107",
+      "application_type": "fresh",
+      "student": {
+        "name": "Mohan Hembram",
+        "category": "ST",
+        "tribe_listed": true,
+        "date_of_birth": "1998-03-12",
+        "pg_percentage": 64,
+        "qualifying_test": "UGC_NET",
+        "course": "PHD",
+        "study_mode": "regular_full_time",
+        "institution_type": "ugc_12b",
+        "admission_date": "2021-03-31",
+        "receiving_other_fellowship": false,
+        "stream": "hss"
+      },
+      "expected_result": {
+        "eligibility": "ineligible",
+        "failed_rules": [
+          "NF009"
+        ],
+        "reason": "No tenure left by 1 April 2026."
+      }
+    }
+  ]
+}

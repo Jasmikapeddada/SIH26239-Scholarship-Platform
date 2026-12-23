@@ -1,0 +1,328 @@
+{
+  "schema_version": "1.0",
+  "scheme_id": "MOTA_NFST_ST",
+  "purpose": "Document validation, cross-document comparison and completeness checks.",
+  "validation_policy": {
+    "automatic_rejection_allowed": false,
+    "human_officer_verification_required": true,
+    "ai_result_is_final_authentication": false,
+    "missing_document_result": "incomplete",
+    "unreadable_document_result": "resubmission_required",
+    "uncertain_extraction_result": "manual_review",
+    "mismatch_result": "manual_review",
+    "notes": "AI checks do not establish genuineness or eligibility."
+  },
+  "result_statuses": [
+    "pass",
+    "fail",
+    "incomplete",
+    "manual_review",
+    "resubmission_required",
+    "not_applicable",
+    "not_evaluated"
+  ],
+  "validation_stages": [
+    {
+      "stage_id": "DV01",
+      "stage_name": "File Upload Validation",
+      "description": "File Upload Validation for uploaded NFST documents.",
+      "checks": [
+        "file_exists",
+        "file_format_supported",
+        "file_size_within_configured_limit",
+        "file_not_corrupted",
+        "file_not_password_protected"
+      ],
+      "failure_action": "resubmission_required",
+      "notes": "AI result is advisory."
+    },
+    {
+      "stage_id": "DV02",
+      "stage_name": "Document Image Quality Validation",
+      "description": "Document Image Quality Validation for uploaded NFST documents.",
+      "checks": [
+        "image_not_blank",
+        "document_not_severely_blurred",
+        "text_region_visible",
+        "document_not_severely_cropped"
+      ],
+      "failure_action": "resubmission_required",
+      "notes": "AI result is advisory."
+    },
+    {
+      "stage_id": "DV03",
+      "stage_name": "Document Type Classification",
+      "description": "Document Type Classification for uploaded NFST documents.",
+      "checks": [
+        "predicted_type_matches_selected_type",
+        "confidence_sufficient"
+      ],
+      "failure_action": "manual_review",
+      "notes": "AI result is advisory."
+    },
+    {
+      "stage_id": "DV04",
+      "stage_name": "OCR and Field Extraction",
+      "description": "OCR and Field Extraction for uploaded NFST documents.",
+      "checks": [
+        "required_fields_extracted",
+        "confidence_recorded"
+      ],
+      "failure_action": "manual_review",
+      "notes": "AI result is advisory."
+    },
+    {
+      "stage_id": "DV05",
+      "stage_name": "Field Format Validation",
+      "description": "Field Format Validation for uploaded NFST documents.",
+      "checks": [
+        "dates_valid",
+        "percentage_in_range"
+      ],
+      "failure_action": "manual_review",
+      "notes": "AI result is advisory."
+    },
+    {
+      "stage_id": "DV06",
+      "stage_name": "Cross-Document Comparison",
+      "description": "Cross-Document Comparison for uploaded NFST documents.",
+      "checks": [
+        "names_consistent",
+        "dob_consistent",
+        "institution_consistent"
+      ],
+      "failure_action": "manual_review",
+      "notes": "AI result is advisory."
+    },
+    {
+      "stage_id": "DV07",
+      "stage_name": "Completeness Check",
+      "description": "Completeness Check for uploaded NFST documents.",
+      "checks": [
+        "all_mandatory_documents_present",
+        "conditional_documents_present"
+      ],
+      "failure_action": "incomplete",
+      "notes": "AI result is advisory."
+    },
+    {
+      "stage_id": "DV08",
+      "stage_name": "Eligibility Rule Evaluation",
+      "description": "Eligibility Rule Evaluation for uploaded NFST documents.",
+      "checks": [
+        "eligibility_rules_json_applied"
+      ],
+      "failure_action": "manual_review",
+      "notes": "AI result is advisory."
+    },
+    {
+      "stage_id": "DV09",
+      "stage_name": "Verification Report",
+      "description": "Verification Report for uploaded NFST documents.",
+      "checks": [
+        "explainable_report_generated"
+      ],
+      "failure_action": "manual_review",
+      "notes": "AI result is advisory."
+    }
+  ],
+  "document_specific_rules": [
+    {
+      "rule_id": "DVR001",
+      "document_id": "NFDOC001",
+      "rule_name": "Aadhaar Readability",
+      "check": "Readable identity fields.",
+      "expected_result": "Readable identity fields.",
+      "failure_result": "manual_review",
+      "manual_review": true
+    },
+    {
+      "rule_id": "DVR002",
+      "document_id": "NFDOC002",
+      "rule_name": "DOB Proof Check",
+      "check": "DOB and names are present; age checked as on 1 August.",
+      "expected_result": "DOB and names are present; age checked as on 1 August.",
+      "failure_result": "manual_review",
+      "manual_review": true
+    },
+    {
+      "rule_id": "DVR003",
+      "document_id": "NFDOC003",
+      "rule_name": "ST Certificate Check",
+      "check": "Tribe name matches ST list; authority visible.",
+      "expected_result": "Tribe name matches ST list; authority visible.",
+      "failure_result": "manual_review",
+      "manual_review": true
+    },
+    {
+      "rule_id": "DVR004",
+      "document_id": "NFDOC004",
+      "rule_name": "PG Marks Check",
+      "check": "Aggregate percentage or official CGPA conversion present.",
+      "expected_result": "Aggregate percentage or official CGPA conversion present.",
+      "failure_result": "manual_review",
+      "manual_review": true
+    },
+    {
+      "rule_id": "DVR005",
+      "document_id": "NFDOC005",
+      "rule_name": "Admission Check",
+      "check": "Full-time course, institution and admission date present.",
+      "expected_result": "Full-time course, institution and admission date present.",
+      "failure_result": "manual_review",
+      "manual_review": true
+    },
+    {
+      "rule_id": "DVR006",
+      "document_id": "NFDOC006",
+      "rule_name": "Qualifying Test Check",
+      "check": "A listed exam is shown as qualified.",
+      "expected_result": "A listed exam is shown as qualified.",
+      "failure_result": "manual_review",
+      "manual_review": true
+    },
+    {
+      "rule_id": "DVR007",
+      "document_id": "NFDOC008",
+      "rule_name": "Disability Certificate Check",
+      "check": "At least 40% when claimed.",
+      "expected_result": "At least 40% when claimed.",
+      "failure_result": "manual_review",
+      "manual_review": true
+    }
+  ],
+  "cross_document_comparison_rules": [
+    {
+      "rule_id": "CDV001",
+      "field": "student_name",
+      "documents_to_compare": [
+        "application_form",
+        "identity_document",
+        "st_caste_certificate",
+        "pg_marksheet",
+        "admission_certificate"
+      ],
+      "comparison_method": [
+        "normalised_exact_match",
+        "Levenshtein",
+        "Jaro-Winkler"
+      ],
+      "expected_result": "Consistent or explainable.",
+      "mismatch_action": "manual_review",
+      "notes": "No automatic rejection."
+    },
+    {
+      "rule_id": "CDV002",
+      "field": "date_of_birth",
+      "documents_to_compare": [
+        "application_form",
+        "identity_document",
+        "date_of_birth_proof"
+      ],
+      "comparison_method": [
+        "exact_date_match"
+      ],
+      "expected_result": "Consistent or explainable.",
+      "mismatch_action": "manual_review",
+      "notes": "No automatic rejection."
+    },
+    {
+      "rule_id": "CDV003",
+      "field": "institution_name",
+      "documents_to_compare": [
+        "application_form",
+        "admission_certificate"
+      ],
+      "comparison_method": [
+        "normalised_exact_match",
+        "Jaro-Winkler"
+      ],
+      "expected_result": "Consistent or explainable.",
+      "mismatch_action": "manual_review",
+      "notes": "No automatic rejection."
+    },
+    {
+      "rule_id": "CDV004",
+      "field": "pg_percentage",
+      "documents_to_compare": [
+        "application_form",
+        "pg_marksheet"
+      ],
+      "comparison_method": [
+        "numeric_tolerance_0.01"
+      ],
+      "expected_result": "Consistent or explainable.",
+      "mismatch_action": "manual_review",
+      "notes": "No automatic rejection."
+    },
+    {
+      "rule_id": "CDV005",
+      "field": "tribe_name",
+      "documents_to_compare": [
+        "application_form",
+        "st_caste_certificate"
+      ],
+      "comparison_method": [
+        "normalised_exact_match"
+      ],
+      "expected_result": "Consistent or explainable.",
+      "mismatch_action": "manual_review",
+      "notes": "No automatic rejection."
+    }
+  ],
+  "document_completeness_logic": {
+    "fresh_application": {
+      "required_documents": [
+        "NFDOC001",
+        "NFDOC002",
+        "NFDOC003",
+        "NFDOC004",
+        "NFDOC005",
+        "NFDOC006",
+        "NFDOC007",
+        "NFDOC011"
+      ],
+      "conditional_documents": [
+        "NFDOC008",
+        "NFDOC009",
+        "NFDOC010"
+      ],
+      "result_if_required_document_missing": "incomplete",
+      "result_if_required_document_unreadable": "resubmission_required"
+    },
+    "renewal_application": {
+      "required_documents": [
+        "previous_application_reference",
+        "continuation_certificate",
+        "progress_report"
+      ],
+      "conditional_documents": [
+        "hra_certificate"
+      ],
+      "reused_documents": [
+        "identity",
+        "st_certificate",
+        "pg_marksheet"
+      ],
+      "notes": "Reuse verified documents where permitted.",
+      "result_if_required_evidence_missing": "incomplete"
+    }
+  },
+  "verification_report_fields": [
+    "application_id",
+    "scheme_id",
+    "academic_year",
+    "application_type",
+    "document_results",
+    "mismatches",
+    "rule_results",
+    "officer_remarks"
+  ],
+  "final_decision_policy": {
+    "ai_document_status": "Preliminary only.",
+    "officer_action": "Officer reviews documents and report.",
+    "student_action": "May be asked to correct.",
+    "final_authority": "Authorised scheme officers.",
+    "payment": "Simulated in the prototype."
+  }
+}

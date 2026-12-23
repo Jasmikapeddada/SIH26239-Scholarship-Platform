@@ -1,0 +1,57 @@
+{
+  "schema_version": "1.0",
+  "scheme_id": "MOTA_NFST_ST",
+  "scheme_name": "National Fellowship for Higher Education of ST Students (NFST)",
+  "funding_type": "Central Sector Scheme",
+  "rule_basis": {
+    "guideline_date": null,
+    "guideline_coverage": "Selection year 2026-27 onwards",
+    "official_reference": "01_Official_Documents/Revised_Scheme_Guidelines_NFST.pdf",
+    "currency_note": "Based on the Revised NFST Guidelines (selection year 2026-27 onwards; rates from 1 April 2026). Check later circulars. Where the fellowship portal differs (55% PG marks, date-of-birth cut-off), confirm with MoTA."
+  },
+  "funding_sharing": [
+    {
+      "category": "All States and UTs",
+      "central_government_share_percent": 100,
+      "state_government_share_percent": 0,
+      "total_percent": 100
+    }
+  ],
+  "fund_release_conditions": [
+    "Joining report submitted.",
+    "Bank account linked.",
+    "Continuation certificate submitted.",
+    "Documents uploaded by the University.",
+    "Availability of funds under the budget head."
+  ],
+  "funding_responsibilities": {
+    "central_government": [
+      "Provides 100% funding.",
+      "Releases fellowship by DBT.",
+      "Monitors expenditure."
+    ],
+    "state_government_or_ut_administration": []
+  },
+  "prototype_configuration": {
+    "funding_pattern_storage": true,
+    "automatic_fund_release": false,
+    "government_account_integration": false,
+    "real_fund_transfer": false,
+    "funding_share_calculation": "Central share = 100%.",
+    "sample_data_only": true,
+    "note": "Demonstration only."
+  },
+  "sample_calculation": {
+    "description": "Illustrative; not an actual release.",
+    "sample_total_scheme_expenditure_inr": 1000000,
+    "central_government_share_percent": 100,
+    "state_government_share_percent": 0,
+    "calculated_central_share_inr": 1000000,
+    "calculated_state_share_inr": 0
+  },
+  "important_distinction": [
+    "Budget figures are not individual entitlements.",
+    "Entitlement is calculated from fellowship rates.",
+    "The prototype releases no funds."
+  ]
+}

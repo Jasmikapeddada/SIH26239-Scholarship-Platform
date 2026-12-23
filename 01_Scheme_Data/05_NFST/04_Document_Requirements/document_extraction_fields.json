@@ -1,0 +1,549 @@
+{
+  "schema_version": "1.0",
+  "scheme_id": "MOTA_NFST_ST",
+  "purpose": "Fields to extract from NFST application documents.",
+  "extraction_policy": {
+    "ocr_engine": "PaddleOCR",
+    "preprocessing": "OpenCV",
+    "information_extraction": [
+      "Regex",
+      "spaCy NER",
+      "Rule-based field extraction"
+    ],
+    "classification": "TF-IDF and Linear SVM or equivalent",
+    "confidence_policy": {
+      "high_confidence": "May be used for automated comparison.",
+      "medium_confidence": "Review if it affects eligibility.",
+      "low_confidence": "Request clearer document."
+    },
+    "confidence_thresholds": {
+      "high": 0.9,
+      "medium": 0.7,
+      "low": 0.7
+    },
+    "threshold_note": "Prototype thresholds, not official.",
+    "human_verification_required": true,
+    "raw_document_storage": "Access-controlled with retention policy.",
+    "sensitive_data_policy": "Synthetic or masked Aadhaar and bank data only."
+  },
+  "common_fields": [
+    {
+      "field_id": "EXT001",
+      "field_name": "student_name",
+      "data_type": "string",
+      "extraction_methods": [
+        "OCR",
+        "Regex",
+        "label_based_extraction"
+      ],
+      "normalization": "Trim whitespace; keep original value.",
+      "required": true
+    },
+    {
+      "field_id": "EXT002",
+      "field_name": "father_or_mother_name",
+      "data_type": "string",
+      "extraction_methods": [
+        "OCR",
+        "Regex",
+        "label_based_extraction"
+      ],
+      "normalization": "Trim whitespace; keep original value.",
+      "required": false
+    },
+    {
+      "field_id": "EXT003",
+      "field_name": "date_of_birth",
+      "data_type": "date",
+      "extraction_methods": [
+        "OCR",
+        "Regex",
+        "label_based_extraction"
+      ],
+      "normalization": "Trim whitespace; keep original value.",
+      "required": true,
+      "accepted_formats": [
+        "DD-MM-YYYY",
+        "DD/MM/YYYY",
+        "YYYY-MM-DD"
+      ]
+    },
+    {
+      "field_id": "EXT004",
+      "field_name": "certificate_number",
+      "data_type": "string",
+      "extraction_methods": [
+        "OCR",
+        "Regex",
+        "label_based_extraction"
+      ],
+      "normalization": "Trim whitespace; keep original value.",
+      "required": false
+    },
+    {
+      "field_id": "EXT005",
+      "field_name": "issue_date",
+      "data_type": "date",
+      "extraction_methods": [
+        "OCR",
+        "Regex",
+        "label_based_extraction"
+      ],
+      "normalization": "Trim whitespace; keep original value.",
+      "required": false,
+      "accepted_formats": [
+        "DD-MM-YYYY",
+        "DD/MM/YYYY",
+        "YYYY-MM-DD"
+      ]
+    },
+    {
+      "field_id": "EXT006",
+      "field_name": "issuing_authority",
+      "data_type": "string",
+      "extraction_methods": [
+        "OCR",
+        "Regex",
+        "label_based_extraction"
+      ],
+      "normalization": "Trim whitespace; keep original value.",
+      "required": false
+    },
+    {
+      "field_id": "EXT007",
+      "field_name": "institution_name",
+      "data_type": "string",
+      "extraction_methods": [
+        "OCR",
+        "Regex",
+        "label_based_extraction"
+      ],
+      "normalization": "Trim whitespace; keep original value.",
+      "required": true
+    }
+  ],
+  "document_fields": [
+    {
+      "document_id": "NFDOC001",
+      "document_type": "identity_document",
+      "fields": [
+        {
+          "field_name": "student_name",
+          "data_type": "string",
+          "required": true,
+          "comparison_targets": [
+            "application.student_name"
+          ]
+        },
+        {
+          "field_name": "aadhaar_number_or_masked_identifier",
+          "data_type": "string",
+          "required": true,
+          "comparison_targets": [
+            "application.aadhaar_number_or_masked_identifier"
+          ],
+          "sensitive": true,
+          "privacy_rule": "Mask; never log full value."
+        },
+        {
+          "field_name": "date_of_birth",
+          "data_type": "date",
+          "required": true,
+          "comparison_targets": [
+            "application.date_of_birth"
+          ]
+        }
+      ]
+    },
+    {
+      "document_id": "NFDOC002",
+      "document_type": "date_of_birth_proof",
+      "fields": [
+        {
+          "field_name": "student_name",
+          "data_type": "string",
+          "required": true,
+          "comparison_targets": [
+            "application.student_name"
+          ]
+        },
+        {
+          "field_name": "date_of_birth",
+          "data_type": "date",
+          "required": true,
+          "comparison_targets": [
+            "application.date_of_birth"
+          ]
+        },
+        {
+          "field_name": "parent_names",
+          "data_type": "string",
+          "required": true,
+          "comparison_targets": [
+            "application.parent_names"
+          ]
+        }
+      ]
+    },
+    {
+      "document_id": "NFDOC003",
+      "document_type": "st_caste_certificate",
+      "fields": [
+        {
+          "field_name": "student_name",
+          "data_type": "string",
+          "required": true,
+          "comparison_targets": [
+            "application.student_name"
+          ]
+        },
+        {
+          "field_name": "tribe_name",
+          "data_type": "string",
+          "required": true,
+          "comparison_targets": [
+            "application.tribe_name"
+          ]
+        },
+        {
+          "field_name": "certificate_number",
+          "data_type": "string",
+          "required": true,
+          "comparison_targets": [
+            "application.certificate_number"
+          ]
+        },
+        {
+          "field_name": "issuing_authority",
+          "data_type": "string",
+          "required": true,
+          "comparison_targets": [
+            "application.issuing_authority"
+          ]
+        }
+      ]
+    },
+    {
+      "document_id": "NFDOC004",
+      "document_type": "pg_marksheet",
+      "fields": [
+        {
+          "field_name": "student_name",
+          "data_type": "string",
+          "required": true,
+          "comparison_targets": [
+            "application.student_name"
+          ]
+        },
+        {
+          "field_name": "university_name",
+          "data_type": "string",
+          "required": true,
+          "comparison_targets": [
+            "application.university_name"
+          ]
+        },
+        {
+          "field_name": "percentage_or_cgpa",
+          "data_type": "number",
+          "required": true,
+          "comparison_targets": [
+            "application.percentage_or_cgpa"
+          ]
+        },
+        {
+          "field_name": "passing_year",
+          "data_type": "string",
+          "required": true,
+          "comparison_targets": [
+            "application.passing_year"
+          ]
+        }
+      ]
+    },
+    {
+      "document_id": "NFDOC005",
+      "document_type": "admission_certificate",
+      "fields": [
+        {
+          "field_name": "student_name",
+          "data_type": "string",
+          "required": true,
+          "comparison_targets": [
+            "application.student_name"
+          ]
+        },
+        {
+          "field_name": "institution_name",
+          "data_type": "string",
+          "required": true,
+          "comparison_targets": [
+            "application.institution_name"
+          ]
+        },
+        {
+          "field_name": "course",
+          "data_type": "string",
+          "required": true,
+          "comparison_targets": [
+            "application.course"
+          ]
+        },
+        {
+          "field_name": "admission_date",
+          "data_type": "date",
+          "required": true,
+          "comparison_targets": [
+            "application.admission_date"
+          ]
+        }
+      ]
+    },
+    {
+      "document_id": "NFDOC006",
+      "document_type": "qualifying_test_certificate",
+      "fields": [
+        {
+          "field_name": "student_name",
+          "data_type": "string",
+          "required": true,
+          "comparison_targets": [
+            "application.student_name"
+          ]
+        },
+        {
+          "field_name": "test_name",
+          "data_type": "string",
+          "required": true,
+          "comparison_targets": [
+            "application.test_name"
+          ]
+        },
+        {
+          "field_name": "roll_number",
+          "data_type": "string",
+          "required": true,
+          "comparison_targets": [
+            "application.roll_number"
+          ]
+        },
+        {
+          "field_name": "examination_cycle",
+          "data_type": "string",
+          "required": true,
+          "comparison_targets": [
+            "application.examination_cycle"
+          ]
+        },
+        {
+          "field_name": "marks_obtained",
+          "data_type": "string",
+          "required": true,
+          "comparison_targets": [
+            "application.marks_obtained"
+          ]
+        },
+        {
+          "field_name": "qualification_category",
+          "data_type": "string",
+          "required": true,
+          "comparison_targets": [
+            "application.qualification_category"
+          ]
+        }
+      ]
+    },
+    {
+      "document_id": "NFDOC007",
+      "document_type": "photograph",
+      "fields": [
+        {
+          "field_name": "face_present",
+          "data_type": "string",
+          "required": true,
+          "comparison_targets": [
+            "application.face_present"
+          ]
+        }
+      ]
+    },
+    {
+      "document_id": "NFDOC008",
+      "document_type": "disability_certificate",
+      "fields": [
+        {
+          "field_name": "student_name",
+          "data_type": "string",
+          "required": true,
+          "comparison_targets": [
+            "application.student_name"
+          ]
+        },
+        {
+          "field_name": "disability_percentage",
+          "data_type": "number",
+          "required": true,
+          "comparison_targets": [
+            "application.disability_percentage"
+          ]
+        },
+        {
+          "field_name": "issuing_authority",
+          "data_type": "string",
+          "required": true,
+          "comparison_targets": [
+            "application.issuing_authority"
+          ]
+        }
+      ]
+    },
+    {
+      "document_id": "NFDOC009",
+      "document_type": "pvtg_certificate",
+      "fields": [
+        {
+          "field_name": "student_name",
+          "data_type": "string",
+          "required": true,
+          "comparison_targets": [
+            "application.student_name"
+          ]
+        },
+        {
+          "field_name": "pvtg_community",
+          "data_type": "string",
+          "required": true,
+          "comparison_targets": [
+            "application.pvtg_community"
+          ]
+        }
+      ]
+    },
+    {
+      "document_id": "NFDOC010",
+      "document_type": "grade_conversion_certificate",
+      "fields": [
+        {
+          "field_name": "conversion_formula",
+          "data_type": "string",
+          "required": true,
+          "comparison_targets": [
+            "application.conversion_formula"
+          ]
+        },
+        {
+          "field_name": "university_name",
+          "data_type": "string",
+          "required": true,
+          "comparison_targets": [
+            "application.university_name"
+          ]
+        }
+      ]
+    },
+    {
+      "document_id": "NFDOC011",
+      "document_type": "nsp_otr",
+      "fields": [
+        {
+          "field_name": "student_name",
+          "data_type": "string",
+          "required": true,
+          "comparison_targets": [
+            "application.student_name"
+          ]
+        },
+        {
+          "field_name": "otr_reference",
+          "data_type": "string",
+          "required": true,
+          "comparison_targets": [
+            "application.otr_reference"
+          ]
+        }
+      ]
+    }
+  ],
+  "renewal_extraction_fields": [
+    {
+      "document_type": "continuation_certificate",
+      "status": "portal_or_institution_dependent",
+      "fields": [
+        {
+          "field_name": "student_name",
+          "data_type": "string",
+          "required": true
+        },
+        {
+          "field_name": "institution_name",
+          "data_type": "string",
+          "required": true
+        },
+        {
+          "field_name": "quarter",
+          "data_type": "string",
+          "required": true
+        },
+        {
+          "field_name": "academic_year",
+          "data_type": "string",
+          "required": true
+        }
+      ],
+      "notes": "Supports continuation verification."
+    },
+    {
+      "document_type": "progress_report",
+      "status": "portal_or_institution_dependent",
+      "fields": [
+        {
+          "field_name": "student_name",
+          "data_type": "string",
+          "required": true
+        },
+        {
+          "field_name": "research_topic",
+          "data_type": "string",
+          "required": true
+        },
+        {
+          "field_name": "progress_status",
+          "data_type": "string",
+          "required": true
+        },
+        {
+          "field_name": "supervisor_name",
+          "data_type": "string",
+          "required": true
+        }
+      ],
+      "notes": "Supports continuation verification."
+    }
+  ],
+  "extraction_output_format": {
+    "document_id": "NFDOC003",
+    "document_type": "st_caste_certificate",
+    "file_name": "sample_st_certificate.pdf",
+    "extraction_status": "completed",
+    "fields": {
+      "student_name": {
+        "value": "Sample Scholar",
+        "confidence": 0.96
+      },
+      "tribe_name": {
+        "value": "Sample Tribe",
+        "confidence": 0.91
+      },
+      "certificate_number": {
+        "value": "SAMPLE-12345",
+        "confidence": 0.94
+      },
+      "issue_date": {
+        "value": "2025-06-15",
+        "confidence": 0.93
+      }
+    },
+    "requires_manual_review": false,
+    "note": "Synthetic illustration."
+  }
+}

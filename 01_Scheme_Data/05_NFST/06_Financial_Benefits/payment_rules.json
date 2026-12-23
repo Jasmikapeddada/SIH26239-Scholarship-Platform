@@ -1,0 +1,207 @@
+{
+  "schema_version": "1.0",
+  "scheme_id": "MOTA_NFST_ST",
+  "scheme_name": "National Fellowship for Higher Education of ST Students (NFST)",
+  "rule_basis": {
+    "guideline_title": "MoTA Revised Guidelines of National Fellowship Scheme for Higher Education of Scheduled Tribe Students (applicable from selection year 2026-27)",
+    "guideline_date": null,
+    "guideline_coverage": "Selection year 2026-27 onwards",
+    "official_reference": "01_Official_Documents/Revised_Scheme_Guidelines_NFST.pdf",
+    "currency_note": "Based on the Revised NFST Guidelines (selection year 2026-27 onwards; rates from 1 April 2026). Check later circulars. Where the fellowship portal differs (55% PG marks, date-of-birth cut-off), confirm with MoTA."
+  },
+  "currency": "INR",
+  "benefit_period": {
+    "fellowship_months_per_year": 12,
+    "maximum_tenure_years": 5,
+    "payment_frequency": "monthly",
+    "rates_effective_from": "2026-04-01",
+    "academic_year_based": false
+  },
+  "eligibility_prerequisites": {
+    "application_must_be_complete": true,
+    "scheme_eligibility_rules_must_pass": true,
+    "ai_document_report_must_be_available": true,
+    "required_officer_approvals_must_be_completed": true,
+    "final_sanction_required": true,
+    "notes": [
+      "AI verification is not sanction.",
+      "Two consecutive missed certificates withhold payment."
+    ]
+  },
+  "benefit_components": {
+    "fellowship": {
+      "jrf": {
+        "monthly_rate": 37000,
+        "months": 24,
+        "annual_amount": 444000
+      },
+      "srf": {
+        "monthly_rate": 42000,
+        "months": 36,
+        "annual_amount": 504000
+      },
+      "rate_verification_status": "Revised guidelines, PDF page 3"
+    },
+    "contingency": {
+      "humanities_social_sciences": {
+        "jrf_annual": 10000,
+        "srf_annual": 20500
+      },
+      "science_engineering_technology": {
+        "jrf_annual": 12000,
+        "srf_annual": 25000
+      },
+      "basis": "As per UGC rates; figures are reference amounts",
+      "claim": "Actual bills or ceiling, whichever is lower"
+    },
+    "hra": {
+      "rates_percent_by_city": [
+        10,
+        20,
+        30
+      ],
+      "hostel_resident": "min(hostel_fee, eligible_hra)",
+      "requires_certificate": true,
+      "claim_time_limit_years": 2
+    },
+    "escort_reader_assistance": {
+      "monthly_rate": 2000,
+      "months": 12,
+      "annual_amount": 24000,
+      "conditional": true,
+      "requires_valid_certificate": true
+    }
+  },
+  "calculation_rules": {
+    "stream_required": true,
+    "allowed_streams": [
+      "hss",
+      "sci"
+    ],
+    "fellowship_calculation": "monthly_rate * eligible_months",
+    "hra_calculation": "fellowship * configured city percent; 10, 20 or 30 by city; hostel: lower of fee or HRA",
+    "total_benefit_calculation": "fellowship + contingency + HRA + escort",
+    "do_not_add_escort_without_eligibility": true,
+    "do_not_exceed_configured_scheme_amounts": true
+  },
+  "example_calculations": [
+    {
+      "case_id": "NF_JRF_HSS_001",
+      "stage": "JRF",
+      "stream": "hss",
+      "escort_assistance": false,
+      "annual_fellowship": 444000,
+      "contingency": 10000,
+      "escort_amount": 0,
+      "hra_amount": null,
+      "total_annual_benefit_excluding_hra": 454000
+    },
+    {
+      "case_id": "NF_SRF_HSS_001",
+      "stage": "SRF",
+      "stream": "hss",
+      "escort_assistance": false,
+      "annual_fellowship": 504000,
+      "contingency": 20500,
+      "escort_amount": 0,
+      "hra_amount": null,
+      "total_annual_benefit_excluding_hra": 524500
+    },
+    {
+      "case_id": "NF_JRF_SCI_001",
+      "stage": "JRF",
+      "stream": "sci",
+      "escort_assistance": false,
+      "annual_fellowship": 444000,
+      "contingency": 12000,
+      "escort_amount": 0,
+      "hra_amount": null,
+      "total_annual_benefit_excluding_hra": 456000
+    },
+    {
+      "case_id": "NF_SRF_SCI_001",
+      "stage": "SRF",
+      "stream": "sci",
+      "escort_assistance": false,
+      "annual_fellowship": 504000,
+      "contingency": 25000,
+      "escort_amount": 0,
+      "hra_amount": null,
+      "total_annual_benefit_excluding_hra": 529000
+    },
+    {
+      "case_id": "NF_JRF_SCI_DIS_001",
+      "stage": "JRF",
+      "stream": "sci",
+      "escort_assistance": true,
+      "annual_fellowship": 444000,
+      "contingency": 12000,
+      "escort_amount": 24000,
+      "hra_amount": null,
+      "total_annual_benefit_excluding_hra": 480000
+    },
+    {
+      "case_id": "NF_SRF_HSS_DIS_001",
+      "stage": "SRF",
+      "stream": "hss",
+      "escort_assistance": true,
+      "annual_fellowship": 504000,
+      "contingency": 20500,
+      "escort_amount": 24000,
+      "hra_amount": null,
+      "total_annual_benefit_excluding_hra": 548500
+    }
+  ],
+  "payment_simulation": {
+    "enabled": true,
+    "real_money_transfer": false,
+    "real_bank_integration": false,
+    "pfms_integration": false,
+    "treasury_integration": false,
+    "payment_trigger": "After linking approval; continuation certificates each quarter.",
+    "processing_steps": [
+      "Read the approved award.",
+      "Confirm JRF/SRF stage and stream.",
+      "Check HRA and escort eligibility.",
+      "Calculate monthly amount.",
+      "Create simulated record.",
+      "Log the action."
+    ],
+    "payment_status_values": [
+      "not_eligible",
+      "awaiting_approval",
+      "approved_for_simulation",
+      "simulation_processing",
+      "simulated_success",
+      "simulated_failed",
+      "on_hold"
+    ],
+    "sample_transaction_id_format": "SIM-NF-YYYY-APPLICATIONID-MM",
+    "sensitive_data_policy": "Synthetic and masked data only."
+  },
+  "separate_status_tracking": {
+    "application_status": [
+      "draft",
+      "submitted",
+      "under_verification",
+      "correction_required",
+      "approved",
+      "rejected"
+    ],
+    "payment_status": [
+      "not_eligible",
+      "awaiting_approval",
+      "approved_for_simulation",
+      "simulation_processing",
+      "simulated_success",
+      "simulated_failed",
+      "on_hold"
+    ],
+    "rule": "Keep application and payment status separate."
+  },
+  "human_review_requirements": [
+    "Only authorised officers approve or reject.",
+    "AI cannot sanction.",
+    "Log all simulated payment actions."
+  ]
+}
