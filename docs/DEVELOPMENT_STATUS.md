@@ -1,6 +1,6 @@
 # SIH26239 — Development Status
 
-> **Last updated:** 27 December 2026 (end of Phase 0).
+> **Last updated:** 27 December 2026 (end of Phase 2).
 > **How to use:** Update this file at the end of every working session. It is the short status snapshot; session memory and instructions live in `docs/PROJECT_MASTER_CONTEXT.md`.
 
 ---
@@ -9,12 +9,12 @@
 
 | Field | Value |
 |---|---|
-| Current phase | **Phase 1 — System design and architecture: COMPLETE (27 Dec 2026)** |
-| Next phase | **Phase 2 — Repository and development foundation** |
-| Application code written | **None** (by design) |
-| Repo branch / state | `main`, local clone had clean tree before Phase 0 docs; Phase 0 added `docs/` only |
-| Schema migrations | None |
-| Tests | None |
+| Current phase | **Phase 2 — Repository and development foundation: COMPLETE (27 Dec 2026)** |
+| Next phase | **Phase 3 — Database and authentication** |
+| Application code written | **Backend scaffold + frontend scaffold** (no DB models/migrations yet) |
+| Repo branch / state | `main`; Phase 0/1 docs pushed (`2b04983`, `108f215`); Phase 2 scaffold committed after verification |
+| Schema migrations | None (Alembic arrives in Phase 3) |
+| Tests | Backend 16 pytest tests passing; frontend 6 Vitest tests passing |
 | AI models trained | None |
 | Datasets in repo | None (NFST pilot exists only in `C:\Users\jasmi\Downloads\…`) |
 
@@ -26,8 +26,8 @@
 |---|---|---|---|
 | 0 | Project knowledge ingestion | ✅ Complete | 11 documents in `docs/` |
 | 1 | System design and architecture | ✅ Complete | 10 design files under `docs/design/`; OQ-21 resolved (research-pending catalogue entries); stack locked (OQ-17) |
-| 2 | Repository and development foundation | ⬜ Next | Scaffold backend/frontend, tooling, Docker, CI |
-| 3 | Database and authentication | ⬜ Pending | |
+| 2 | Repository and development foundation | ✅ Complete | Backend/frontend scaffolds, base UI kit, Docker Compose verified (`db`/`api`/`frontend`), CI workflow, README run instructions |
+| 3 | Database and authentication | ⬜ Next | SQLAlchemy models, Alembic, seed, auth endpoints, login/register UI |
 | 4 | Scholarship scheme management | ⬜ Pending | |
 | 5 | Application management | ⬜ Pending | |
 | 6 | Document management | ⬜ Pending | |
@@ -43,7 +43,15 @@ Detailed tasks and exit criteria: `docs/DEVELOPMENT_ROADMAP.md`.
 
 ---
 
-## 3. What Phase 1 produced (27 Dec 2026)
+## 3. What Phase 2 produced (27 Dec 2026)
+
+- **Root:** `.gitignore`, `.editorconfig`, `.env.example`, `docker-compose.yml` (`db` PostgreSQL 16 + `api` + `frontend` nginx), `.github/workflows/ci.yml`, README platform section (original research content preserved), `scripts/README.md`.
+- **Backend (`backend/`):** `requirements*.txt`, `pyproject.toml` (ruff + pytest), `Dockerfile`, `app/main.py` app factory (request-ID/security-headers middleware, CORS, exception handlers, versioning), `app/core/{config,enums,errors,logging}.py`, `app/db/session.py`, `app/api/v1/{health,router}.py`, tests (`test_health`, `test_errors`, `test_settings`). `GET /health` liveness and `GET /api/v1/health` readiness (database + storage). Controlled-vocabulary enums from design 02.
+- **Frontend (`frontend/`):** Vite + React 18 + TS + Tailwind 3 config with design tokens, ESLint/Vitest setup, `Dockerfile` + nginx config, typed API client (`src/api/client.ts`), `PublicLayout`, `AppShell`, `HomePage` (honest Phase 2 foundation page with live readiness readout), `NotFoundPage`, base UI kit (`Button`, `Input`, `Textarea`, `Card`, `Badge`/`SimulatedBadge`, `Callout`, `DataTable`, `EmptyState`, `Modal`, `Stepper`), component tests.
+- **Verified locally:** backend `ruff` clean, `pytest` 16 passed; frontend `eslint` clean, `vitest` 6 passed, `tsc --noEmit && vite build` succeeded. **Docker Compose verified** on the development machine: `docker compose up --build -d`, `db` healthy, `http://localhost:8000/health` and `/api/v1/health` returned `ok` (`database: ok`, `storage: ok`), nginx at `http://localhost:8080` served the SPA and proxied `/api/v1/health`; missing API route returned the standard `NOT_FOUND` envelope with `request_id`. Containers were stopped after verification.
+- **Not yet verified on GitHub:** the CI workflow has not run remotely until the Phase 2 commit is pushed.
+
+## 3a. What Phase 1 produced (27 Dec 2026)
 
 `docs/design/` (index `README.md`):
 - `01-system-architecture.md` — modular monolith (api + worker + PostgreSQL), final repo layout, data flows.
@@ -116,6 +124,6 @@ Full list: `docs/OPEN_QUESTIONS.md`.
 ## 5. Next session starting point
 
 1. Read `docs/PROJECT_MASTER_CONTEXT.md` first, then this file and `docs/OPEN_QUESTIONS.md`.
-2. Begin **Phase 2** per `docs/DEVELOPMENT_ROADMAP.md`: scaffold `backend/`, `frontend/`, `scripts/`, root tooling (`docker-compose.yml`, `.env.example`, `.gitignore`, README update) following `docs/design/01-system-architecture.md` and `docs/design/09-security-design.md`. Phases 1 design is complete; no confirmation is blocking Phase 2.
-3. Verify Docker Compose on the team machine (PostgreSQL + api + worker + frontend) as the Phase 2 exit check.
-4. After Phase 2 verification, commit and push to GitHub `main`; mirror changed docs to `ProjectFolder`.
+2. Begin **Phase 3 — Database and authentication** per `docs/DEVELOPMENT_ROADMAP.md`, implementing `docs/design/02-database-design.md`, `03-api-contract.md` (auth endpoints), `09-security-design.md` and ADR-014. Phase 2 foundation is complete and verified.
+3. Before writing auth code, check the Phase 3 deliverables: SQLAlchemy models + Alembic initial migration, seed (roles/permissions, admin from env, synthetic demo institution/officers), auth endpoints, RBAC/ownership helpers, audit log, login/register frontend and tests (AUTH-01…10, IDOR, expiry, rate limits).
+4. After verification, commit and push to GitHub `main`; mirror changed docs to `ProjectFolder`.

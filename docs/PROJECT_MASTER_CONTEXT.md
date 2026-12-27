@@ -51,12 +51,13 @@
 
 ---
 
-## 4. Current state (end of Phase 1, 27 Dec 2026)
+## 4. Current state (end of Phase 2, 27 Dec 2026)
 
-- **Done:** Phase 0 docs in `docs/`; Phase 1 design set in `docs/design/` (10 files); stack locked (React+TS+Vite+Tailwind, FastAPI, PostgreSQL, SQLAlchemy+Alembic, Docker Compose) and user confirmed PostgreSQL + Docker environments available; Top Class/NOS handling confirmed as catalogue entries marked `research_pending`/not open for applications (OQ-21 option a).
-- **Not done:** Phase 2+ — no application code, database migrations, seed scripts, frontend, tests, datasets in repo or trained models yet.
+- **Done:** Phase 0 docs in `docs/`; Phase 1 design set in `docs/design/` (10 files); **Phase 2 development foundation** — `backend/` FastAPI scaffold (app factory, settings, logging, error envelope, CORS, security headers, security headers, `/health` and `/api/v1/health`), `frontend/` Vite+React+TS+Tailwind scaffold (tokens, public layout, app shell, base UI kit, typed API client, honest foundation home page), `scripts/README.md`, root `.gitignore`/`.editorconfig`/`.env.example`/`docker-compose.yml` (`db`+`api`+`frontend`), `.github/workflows/ci.yml`, README platform section appended (original content preserved).
+- **Verified:** backend ruff clean + 16 pytest passed; frontend eslint clean + 6 vitest passed + `tsc --noEmit && vite build`; `docker compose up --build -d` succeeded with `db` healthy, API `/health` and `/api/v1/health` `ok` (database + storage), nginx frontend on :8080 serving the SPA and proxying `/api/v1/health`, error envelope confirmed for a missing API route. Docker daemon (Docker Desktop) had to be started; Compose was brought down after verification. GitHub CI run not yet observed (will run on push).
+- **Not done:** database models/migrations/seed, auth endpoints/pages, scheme data, synthetic generator, AI models, workflow, payments UI, E2E tests.
 - **Top risks:** OQ-03 Top Class official research missing (priority scheme, research pending); OQ-05 NFST PG%/age conflict; OQ-12 Post-Matric rules need normalisation to machine rules before Phase 4 seeding; OQ-08 AP officer designations; OQ-15 NFST pilot “ineligible” cohort defect (fix designed in `docs/design/07-synthetic-data-design.md`, implemented in Phase 7); OQ-18 OCR engine availability (Phase 8 spike).
-- **Next phase:** Phase 2 — repository and development foundation (see `docs/DEVELOPMENT_ROADMAP.md`).
+- **Next phase:** Phase 3 — database and authentication (see `docs/DEVELOPMENT_ROADMAP.md`).
 
 ## 4a. Key design outputs to follow (Phase 1)
 
@@ -71,8 +72,9 @@
 
 ## 5. Working conventions (Phase 2+)
 
-- Repository layout: `backend/` (FastAPI app, tests, alembic), `frontend/` (Vite React app, tests), `ai_service/` or `backend/app/ai/` (AI pipeline modules + scripts), `dataset_tools/` or `scripts/`, `docs/`, `docker-compose.yml`, `.env.example`, `01_Scheme_Data/` (research, preserved), `data/` (synthetic outputs, git-ignored if large).
-- Branching: small focused changes on `main` or short-lived branches; commit messages like `phase-3: db schema and auth foundation`; never commit `.env`, secrets, datasets with real data, model binaries or large artefacts.
+- Repository layout (implemented in Phase 2): `backend/` (FastAPI app in `app/`, `alembic/` from Phase 3, `tests/`, `requirements*.txt`, `pyproject.toml`, `Dockerfile`), `frontend/` (Vite React app: `src/{app,api,components,features,lib,pages,test}`, `Dockerfile`, `nginx.conf`), `scripts/` (+ `synthetic/` later), `docs/` + `docs/design/`, root `docker-compose.yml`, `.env.example`, `.github/workflows/ci.yml`, `01_Scheme_Data/` (research preserved), `data/` (git-ignored runtime/generated outputs).
+- Local verification commands: backend `.\.venv\Scripts\python.exe -m ruff check app tests` and `-m pytest -q` from `backend/`; frontend `npm run lint`, `npm run test`, `npm run build` from `frontend/`; Compose `docker compose up --build -d` (Docker Desktop must be running) and `docker compose down` afterwards.
+- Branching: small focused changes on `main` or short-lived branches; commit messages like `phase-3: db schema and auth foundation`; never commit `.env`, `.venv/`, `node_modules/`, `dist/`, datasets with real data, model binaries or large artefacts.
 - Tests: pytest (backend), Vitest + RTL (frontend), Playwright (E2E); every requirement ID in `docs/REQUIREMENTS.md` traceable to a test.
 - Docs: update `DEVELOPMENT_STATUS.md` and `CHANGELOG.md` at end of every session; record decisions in `TECHNICAL_DECISIONS.md`; update `OPEN_QUESTIONS.md` when an item is resolved.
 

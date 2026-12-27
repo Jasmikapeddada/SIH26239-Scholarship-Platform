@@ -69,3 +69,89 @@ Use synthetic student records and dummy documents for development and testing. C
 ## Project identifier
 
 SIH26239 – Ministry of Tribal Affairs (MoTA)
+
+---
+
+## Application platform (academic prototype)
+
+> **Prototype only.** This is not a Government of India portal. Use synthetic/fictional data only. AI findings are advisory and authorised human officers make every decision. Payments are simulated; no real scholarship sanction or money transfer occurs.
+
+The sections above describe the original research/dataset repository. The application is being built incrementally under `backend/` and `frontend/` following `docs/DEVELOPMENT_ROADMAP.md`; the existing `01_Scheme_Data/` research is kept untouched.
+
+### Current status — Phase 2: repository and development foundation
+
+| Path | Purpose |
+|---|---|
+| `backend/` | FastAPI + SQLAlchemy 2 + Alembic API (`/api/v1`); Phase 2 contains the app factory, settings, logging, error envelope, security headers, CORS and health probes. Database models and migrations arrive in Phase 3. |
+| `frontend/` | React + TypeScript + Vite + Tailwind SPA; Phase 2 contains the design tokens, public layout, accessible base components and a typed API client. |
+| `scripts/` | Placeholder for Phase 4 seed and Phase 7 synthetic-data generator. |
+| `docs/` | Phase 0 knowledge baseline and Phase 1 design set (`docs/design/`). |
+| `docker-compose.yml` | `db` (PostgreSQL 16), `api` and `frontend` (nginx) services. |
+
+### Run locally (without Docker)
+
+Prerequisites: Python 3.11+, Node 20+.
+
+```powershell
+# Backend (terminal 1)
+cd backend
+python -m venv .venv
+.\.venv\Scripts\python.exe -m pip install -r requirements-dev.txt
+.\.venv\Scripts\python.exe -m uvicorn app.main:app --reload --port 8000
+```
+
+```powershell
+# Frontend (terminal 2)
+cd frontend
+npm install
+npm run dev
+```
+
+Open http://localhost:5173. The Vite dev server proxies `/api` and `/health` to `http://localhost:8000`.
+
+- Liveness: http://localhost:8000/health
+- Readiness (database + storage): http://localhost:8000/api/v1/health
+- OpenAPI docs (development only): http://localhost:8000/docs
+
+### Run with Docker Compose
+
+Prerequisites: Docker Engine/Desktop with Compose v2 running.
+
+```powershell
+Copy-Item .env.example .env   # optional; adjust secrets/local ports
+docker compose up --build
+```
+
+- Frontend (nginx): http://localhost:8080
+- API: http://localhost:8000/health and http://localhost:8000/api/v1/health
+- PostgreSQL 16: `localhost:5432` (credentials from `.env`)
+
+Stop with `docker compose down` (add `-v` to remove local database/storage volumes).
+
+### Tests and lint
+
+```powershell
+cd backend
+.\.venv\Scripts\python.exe -m ruff check app tests
+.\.venv\Scripts\python.exe -m pytest -q
+
+cd ..\frontend
+npm run lint
+npm run test
+npm run build
+```
+
+CI (`.github/workflows/ci.yml`) runs the same checks on push/PR to `main`.
+
+### Configuration
+
+Copy `.env.example` to `.env` and edit values. Never commit `.env`. Production (`ENV=production`) refuses to start with the default or a short `JWT_SECRET`. All settings are documented in `.env.example` and `backend/app/core/config.py`.
+
+### Documentation
+
+- `docs/README.md` — documentation index
+- `docs/PROJECT_MASTER_CONTEXT.md` — current state and next steps
+- `docs/DEVELOPMENT_ROADMAP.md` — 14-phase plan
+- `docs/design/01-system-architecture.md` — architecture and layout
+- `docs/design/03-api-contract.md` — API contract (implemented progressively from Phase 3)
+- `docs/OPEN_QUESTIONS.md` — pending policy verifications and accepted limitations

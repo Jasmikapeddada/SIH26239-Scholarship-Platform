@@ -25,16 +25,16 @@ Design docs: `docs/design/` (10 files: index + 9 documents).
 - [x] Architecture Decision Records updated: ADR-001/002/003/004/013/014/016/018 Accepted; new ADR-019 (PG job queue), ADR-020 (AI never creates student corrections directly), ADR-021 (reference-only benefits excluded from simulated totals).
 - **Exit:** design docs in `docs/design/`; self-review against `REQUIREMENTS.md` — no open design blockers for Phase 2. Policy gaps (OQ-01…10, OQ-12) affect Phase 4 seeding, not scaffolding; OQ-18 (OCR engine) is a Phase 8 spike; OQ-15 fix is specified in design doc 07.
 
-## Phase 2 — Repository and development foundation (next)
-- [ ] Confirm environment availability (PostgreSQL, Docker, Python/Node package installs) — resolves OQ-17.
-- [ ] Final repository layout; `.gitignore`, `.editorconfig`, lint/format config; `.env.example`.
-- [ ] Backend scaffold: FastAPI app factory, settings, logging, health endpoint, versioned router, error handling, CORS, security headers.
-- [ ] Frontend scaffold: Vite + React + TS + Tailwind, routing, API client, layout shell, design tokens, base components (Button, Input, Card, Badge, Table, Modal, EmptyState, Stepper).
-- [ ] Docker Compose (app + db) if environment allows; run instructions in README.
-- [ ] CI (lint + tests) if GitHub Actions can be used.
-- **Exit:** `docker compose up` (or documented local commands) serves backend `/api/v1/health` and frontend; lint passes; README setup verified on a clean checkout.
+## Phase 2 - Repository and development foundation ✅ (27 Dec 2026)
+- [x] Confirm environment availability (PostgreSQL, Docker, Python/Node package installs) - resolves OQ-17.
+- [x] Final repository layout; `.gitignore`, `.editorconfig`, lint/format config; `.env.example`.
+- [x] Backend scaffold: FastAPI app factory, settings, logging, health endpoint, versioned router, error handling, CORS, security headers.
+- [x] Frontend scaffold: Vite + React + TS + Tailwind, routing, API client, layout shell, design tokens, base components (Button, Input, Card, Badge, Callout, Table, Modal, EmptyState, Stepper).
+- [x] Docker Compose (`db` + `api` + `frontend`) verified locally (`docker compose up --build -d`, health endpoints through API and nginx proxy, SPA served); run instructions in README.
+- [x] CI (`.github/workflows/ci.yml`: backend ruff + pytest; frontend eslint + vitest + build). Not yet observed running on GitHub until pushed.
+- **Exit met:** `docker compose up` serves backend `/api/v1/health` (`database: ok`, `storage: ok`) and frontend; lint and tests pass locally; README setup verified on the development machine (clean-checkout re-verification is covered by the CI workflow on push).
 
-## Phase 3 — Database and authentication
+## Phase 3 - Database and authentication (next)
 - [ ] SQLAlchemy models + Alembic initial migration for identity/access, profiles, institutions, assignments, schemes config and core application tables (implemented incrementally; no speculative tables without use).
 - [ ] Seed data: roles/permissions, admin user from env, demo synthetic institution/officers.
 - [ ] Auth endpoints: register student, login, refresh, logout, change password, password reset placeholder-free flow; password hashing; JWT handling.

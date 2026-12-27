@@ -15,6 +15,8 @@
 | `TECHNICAL_DECISIONS.md` | ADR log of accepted/proposed architecture decisions |
 | `CHANGELOG.md` | History of documentation/code changes |
 | **`design/`** | **Phase 1 design set** — start at `design/README.md` (architecture, database, API, rules engine, workflow/routing, documents/AI pipeline, synthetic data, UI/UX, security) |
+| **Application code** | `backend/` (FastAPI scaffold), `frontend/` (Vite React scaffold) — Phase 2 |
+| **Run instructions** | Root `README.md` → “Application platform (academic prototype)”; `docker-compose.yml`, `.env.example` |
 
 **Label legend used throughout:** `[Official]`, `[Decision]`, `[Proposed]`, `[Pending verification]`, `[Observed]`.
 

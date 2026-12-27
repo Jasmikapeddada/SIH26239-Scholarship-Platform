@@ -5,6 +5,29 @@ Format: `[Phase] - YYYY-MM-DD - summary` (newest first).
 
 ---
 
+## [Phase 2] - 2026-12-27 — Repository and development foundation
+
+### Added
+- Root: `.gitignore`, `.editorconfig`, `.env.example`, `docker-compose.yml` (PostgreSQL 16 `db`, `api`, nginx `frontend`), `.github/workflows/ci.yml` (backend ruff/pytest; frontend eslint/vitest/build), `scripts/README.md`.
+- Backend: `requirements.txt`, `requirements-dev.txt`, `pyproject.toml`, `Dockerfile`, `.dockerignore`; `app/main.py` app factory; `app/core/{config,enums,errors,logging}.py`; `app/db/session.py`; `app/api/v1/{health,router}.py`; `app/api/v1/health.py` liveness `GET /health` and readiness `GET /api/v1/health`; tests `test_health.py`, `test_errors.py`, `test_settings.py`.
+- Frontend: Vite + React + TypeScript + Tailwind config with design tokens; ESLint/Vitest config; `Dockerfile`, `nginx.conf` (SPA fallback + `/api/` proxy + security headers); `src/api/client.ts` typed API client with error envelope; `PublicLayout`, `AppShell`, `HomePage` foundation landing page with live readiness readout, `NotFoundPage`; base UI kit `Button`, `Input`/`Textarea`, `Card`, `Badge`/`SimulatedBadge`, `Callout`, `DataTable`, `EmptyState`, `Modal`, `Stepper`; `App.test.tsx`.
+- README: appended “Application platform (academic prototype)” section; original research/dataset content preserved.
+
+### Verified
+- Backend: `ruff check app tests` clean; `pytest` 16 passed.
+- Frontend: `eslint` clean; `vitest` 6 passed; `tsc --noEmit && vite build` succeeded.
+- Docker Compose: `docker compose up --build -d` — `db` healthy, `api` `/health` and `/api/v1/health` returned `ok` with `database: ok`, `storage: ok`; nginx frontend served on `:8080` and proxied `/api/v1/health`; missing API route returned `{"error":{"code":"NOT_FOUND",...}}` with `request_id`. Stack stopped with `docker compose down` after checks.
+
+### Changed
+- `docs/DEVELOPMENT_ROADMAP.md` (Phase 2 checked complete), `docs/DEVELOPMENT_STATUS.md`, `docs/PROJECT_MASTER_CONTEXT.md`, `docs/CHANGELOG.md`, `docs/README.md`.
+- `docs/TECHNICAL_DECISIONS.md` ADR-016 updated from “app folders created in Phase 2” to actual layout (no `ai_service/`; AI modules live in `backend/app/ai/`).
+
+### Not changed / notes
+- No database models, migrations or seed yet (Phase 3). No scheme rates/rules added. `01_Scheme_Data/` untouched.
+- GitHub Actions CI has not been observed running remotely yet; it runs on the next push. Local venv (`backend/.venv`) and `node_modules`/`dist` are git-ignored.
+
+---
+
 ## [Phase 1] - 2026-12-27 — System design and architecture
 
 ### Added (`docs/design/`)

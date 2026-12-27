@@ -87,7 +87,7 @@
 - **Consequences:** Seed data and admin editing flows must create versions rather than mutating in place where historical applications exist.
 
 ## ADR-016 — Repository layout and docs set
-- **Status:** `[Accepted]` (27 Dec 2026) — final layout `backend/` (FastAPI app incl. `app/ai/`, `app/engines/`, `app/workers/`, `alembic/`, `tests/`), `frontend/` (Vite React), `scripts/` (seed + `synthetic/` dataset generator), `docs/` + `docs/design/`, `01_Scheme_Data/` (research untouched), root `docker-compose.yml`, `.env.example`, `.gitignore`, `README.md`; app folders created in Phase 2
+- **Status:** `[Accepted]` (27 Dec 2026) — final layout `backend/` (FastAPI app incl. `app/ai/`, `app/engines/`, `app/workers/`, `alembic/`, `tests/`), `frontend/` (Vite React), `scripts/` (seed + `synthetic/` dataset generator), `docs/` + `docs/design/`, `01_Scheme_Data/` (research untouched), root `docker-compose.yml`, `.env.example`, `.gitignore`, `README.md`; app folders created in Phase 2 (implemented: `backend/app/{core,db,api/v1}`, `backend/tests`, `frontend/src/{api,app,components,features,lib,pages,test}`, `scripts/`; `backend/alembic` arrives in Phase 3)
 - **Decision:** Keep existing `01_Scheme_Data/` research untouched. AI pipeline lives inside the backend Python package (`app/ai/`) as pure modules with the worker as a separate process entry point. Synthetic-data generator lives in `scripts/synthetic/` and imports the backend engines for expected-outcome generation.
 - **Consequences:** README should later be updated to describe real layout (with user confirmation), while preserving the research directories.
 

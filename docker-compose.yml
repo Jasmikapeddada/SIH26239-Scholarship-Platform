@@ -1,0 +1,55 @@
+# SIH26239 Scholarship Platform — Phase 2 development foundation
+# Prototype only: synthetic data, simulated payments, no live integrations.
+# Usage: copy .env.example to .env (optional), then `docker compose up --build`.
+# Frontend: http://localhost:8080  ·  API: http://localhost:8000/health  ·  readiness: /api/v1/health
+
+services:
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:-scholarship}
+      POSTGRES_USER: ${POSTGRES_USER:-scholarship}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-scholarship_dev_password}
+    ports:
+      - "${POSTGRES_PORT:-5432}:5432"
+    volumes:
+      - db_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-scholarship} -d ${POSTGRES_DB:-scholarship}"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  api:
+    build:
+      context: ./backend
+    environment:
+      ENV: ${ENV:-development}
+      DATABASE_URL: postgresql+psycopg://${POSTGRES_USER:-scholarship}:${POSTGRES_PASSWORD:-scholarship_dev_password}@db:5432/${POSTGRES_DB:-scholarship}
+      JWT_SECRET: ${JWT_SECRET:-dev-only-change-me-please-32-chars-minimum}
+      ACCESS_TOKEN_TTL_MIN: ${ACCESS_TOKEN_TTL_MIN:-20}
+      REFRESH_TOKEN_TTL_DAYS: ${REFRESH_TOKEN_TTL_DAYS:-7}
+      COOKIE_SECURE: ${COOKIE_SECURE:-false}
+      CORS_ORIGINS: ${CORS_ORIGINS:-http://localhost:5173,http://localhost:8080}
+      STORAGE_ROOT: /data/storage
+      MAX_UPLOAD_MB: ${MAX_UPLOAD_MB:-10}
+      DOCS_ENABLED: ${DOCS_ENABLED:-true}
+    ports:
+      - "8000:8000"
+    volumes:
+      - storage_data:/data/storage
+    depends_on:
+      db:
+        condition: service_healthy
+
+  frontend:
+    build:
+      context: ./frontend
+    ports:
+      - "${FRONTEND_PORT:-8080}:80"
+    depends_on:
+      - api
+
+volumes:
+  db_data:
+  storage_data:
