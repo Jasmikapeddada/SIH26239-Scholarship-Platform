@@ -5,6 +5,33 @@ Format: `[Phase] - YYYY-MM-DD - summary` (newest first).
 
 ---
 
+## [Phase 1] - 2026-12-27 — System design and architecture
+
+### Added (`docs/design/`)
+- `README.md` — design index and requirement-group mapping.
+- `01-system-architecture.md` — modular monolith, final repo layout, dependency rules, Docker topology, request flows, background jobs, cross-cutting behaviour.
+- `02-database-design.md` — controlled vocabularies, all tables/columns/constraints, migration order, invariants.
+- `03-api-contract.md` — conventions, error envelope, complete `/api/v1` endpoint inventory, payload examples.
+- `04-rules-engine-design.md` — evaluation context, derived facts, operators, `applies_when` DSL, aggregation, completeness evaluator, fixture format, seeding expectations.
+- `05-workflow-routing-design.md` — lifecycle state machine, transitions/actions, provisional scheme chains, routing/scoping, correction loop, sanction/payment hook.
+- `06-document-ai-pipeline-design.md` — storage/upload validation, job lifecycle, AI module interfaces, report schema, comparison fields, evaluation plan, integration seams.
+- `07-synthetic-data-design.md` — generator architecture, scenario catalogue (fixes OQ-15 by design), augmentations, splits, ground-truth outputs, validator.
+- `08-ui-ux-design.md` — route maps, proposed tokens, component inventory, wireframes, accessibility.
+- `09-security-design.md` — threat model, auth flows, RBAC matrix, audit events, security test checklist.
+
+### Changed
+- `TECHNICAL_DECISIONS.md` — ADR-001/002/003/004/013/014/016/018 marked Accepted; added ADR-019 (PostgreSQL job queue), ADR-020 (AI never creates student corrections directly), ADR-021 (reference-only benefit components excluded from simulated totals).
+- `OPEN_QUESTIONS.md` — OQ-17 resolved (stack locked; PostgreSQL + Docker available), OQ-21 resolved (option a: Top Class/NOS as research-pending catalogue entries), OQ-13 resolved by fixture format in design doc 04.
+- `DEVELOPMENT_ROADMAP.md` — Phase 1 checked complete; Phase 2 marked next.
+- `DEVELOPMENT_STATUS.md`, `PROJECT_MASTER_CONTEXT.md`, `docs/README.md` — updated status/next steps/index.
+- Phase 0 docs committed and pushed to GitHub `main` (`2b04983`), mirrored to `ProjectFolder/docs/`.
+
+### Not changed
+- No existing research files modified; no application code written.
+- Top Class and NOS remain without invented rules.
+
+---
+
 ## [Phase 0] - 2026-12-27 — Knowledge ingestion complete
 
 ### Added (`docs/` in `SIH26239-Scholarship-Platform`, mirrored to `ProjectFolder/docs/`)

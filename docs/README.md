@@ -14,6 +14,7 @@
 | `OPEN_QUESTIONS.md` | Unresolved policy/data/environment/design items with interim handling and owners |
 | `TECHNICAL_DECISIONS.md` | ADR log of accepted/proposed architecture decisions |
 | `CHANGELOG.md` | History of documentation/code changes |
+| **`design/`** | **Phase 1 design set** — start at `design/README.md` (architecture, database, API, rules engine, workflow/routing, documents/AI pipeline, synthetic data, UI/UX, security) |
 
 **Label legend used throughout:** `[Official]`, `[Decision]`, `[Proposed]`, `[Pending verification]`, `[Observed]`.
 

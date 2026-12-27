@@ -71,3 +71,4 @@
 | Canonical repo copy | GitHub clone is ahead of `ProjectFolder` staging copy. | File comparison. |
 | Stack & environment (OQ-17) | React + TS + Vite + Tailwind, FastAPI, PostgreSQL, SQLAlchemy + Alembic, Docker Compose. User confirmed PostgreSQL + Docker available. | User confirmation 27 Dec 2026; master instruction. |
 | Top Class / NOS handling (OQ-21) | Phase 1 generic design; catalogue entries marked research pending; not selectable for applications until official rules sourced. Priority build: Post-Matric + NFST (Pre-Matric already researched). | User confirmation 27 Dec 2026. |
+| Canonical test-fixture / rule schema (OQ-13) | Resolved by `docs/design/04-rules-engine-design.md` §10; existing legacy test cases adapted without changing expected meaning. | Phase 1 design 27 Dec 2026. |

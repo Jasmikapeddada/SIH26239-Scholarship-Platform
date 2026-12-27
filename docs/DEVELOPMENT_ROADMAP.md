@@ -11,20 +11,21 @@
 - [x] Write Phase 0 docs and decision log.
 - **Exit:** docs exist; gaps registered in `OPEN_QUESTIONS.md`.
 
-## Phase 1 — System design and architecture (next)
-- [ ] High-level design document (components, boundaries, data flow, deployment topology) refined from `PROJECT_OVERVIEW.md` §13.
-- [ ] Database design: ER diagram + table/column draft for all entities in `REQUIREMENTS.md` §4; enum/status tables; audit and versioning approach.
-- [ ] API contract: endpoint inventory by module (auth, profile, schemes, eligibility, applications, documents, AI jobs/reports, reviews, payments, notifications, admin, reports), request/response shapes, error model, pagination.
-- [ ] Rules-engine design: rule schema, operator registry, evaluation context, outcome aggregation, versioning, exceptions, decision logic, fixture format (resolves OQ-13).
-- [ ] Workflow/routing design: stage catalogue, transition matrix, role permissions per scheme, assignment model, correction loop, SLA/tracking metadata.
-- [ ] Document management and AI pipeline design: storage interface, job lifecycle, module interfaces, report schema, versioning.
-- [ ] Synthetic data design: generator architecture, scenario catalogue, defect encoding, augmentation and splitting policy (resolves OQ-15/OQ-16 direction).
-- [ ] UI/UX design: information architecture, page inventory per portal, design tokens (colour/typography), wireframes for 10–12 key screens.
-- [ ] Security design: threat notes, auth flows, RBAC matrix, upload safety, secrets, rate-limiting, audit events list.
-- [ ] Architecture Decision Records written in `TECHNICAL_DECISIONS.md`.
-- **Exit:** design docs in `docs/design/`; self-review against `REQUIREMENTS.md`; no open design blockers for Phase 2.
+## Phase 1 — System design and architecture ✅ (27 Dec 2026)
+Design docs: `docs/design/` (10 files: index + 9 documents).
+- [x] High-level design document (components, boundaries, data flow, deployment topology) refined from `PROJECT_OVERVIEW.md` §13 → `01-system-architecture.md`.
+- [x] Database design: ER model/tables/columns/enums/indexes/versioning rules → `02-database-design.md`.
+- [x] API contract: complete endpoint inventory, error envelope, pagination, payload examples → `03-api-contract.md`.
+- [x] Rules-engine design: rule schema, operators, condition DSL, derived facts, outcome aggregation, exceptions, fixture format (resolves OQ-13), persistence → `04-rules-engine-design.md`.
+- [x] Workflow/routing design: lifecycle state machine, transition/action vocabulary, correction loop, routing/scoping, provisional per-scheme chains, sanction/payment hook → `05-workflow-routing-design.md`.
+- [x] Document management and AI pipeline design: storage interface, upload validation, job lifecycle, module interfaces, report schema, confidence handling, versioning, integration seams → `06-document-ai-pipeline-design.md`.
+- [x] Synthetic data design: generator architecture, scenario catalogue with encoded defects (fixes OQ-15 by design), augmentation, splits, outputs, validator → `07-synthetic-data-design.md`.
+- [x] UI/UX design: IA/route map, proposed tokens, component kit, ASCII wireframes, states, accessibility → `08-ui-ux-design.md`.
+- [x] Security design: threat model, auth flows, RBAC matrix + scope enforcement, uploads, secrets, audit event catalogue, test checklist → `09-security-design.md`.
+- [x] Architecture Decision Records updated: ADR-001/002/003/004/013/014/016/018 Accepted; new ADR-019 (PG job queue), ADR-020 (AI never creates student corrections directly), ADR-021 (reference-only benefits excluded from simulated totals).
+- **Exit:** design docs in `docs/design/`; self-review against `REQUIREMENTS.md` — no open design blockers for Phase 2. Policy gaps (OQ-01…10, OQ-12) affect Phase 4 seeding, not scaffolding; OQ-18 (OCR engine) is a Phase 8 spike; OQ-15 fix is specified in design doc 07.
 
-## Phase 2 — Repository and development foundation
+## Phase 2 — Repository and development foundation (next)
 - [ ] Confirm environment availability (PostgreSQL, Docker, Python/Node package installs) — resolves OQ-17.
 - [ ] Final repository layout; `.gitignore`, `.editorconfig`, lint/format config; `.env.example`.
 - [ ] Backend scaffold: FastAPI app factory, settings, logging, health endpoint, versioned router, error handling, CORS, security headers.

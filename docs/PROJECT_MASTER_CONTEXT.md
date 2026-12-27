@@ -51,16 +51,25 @@
 
 ---
 
-## 4. Current state (end of Phase 0)
+## 4. Current state (end of Phase 1, 27 Dec 2026)
 
-- **Done:** all Phase 0 docs in `docs/` (see index in `docs/README.md`), source material inspected as recorded in `docs/REFERENCE_ANALYSIS.md`.
-- **Not done:** Phase 1 design docs; all application code; database; synthetic data in repo; AI models.
-- **Top risks:** OQ-03 Top Class research missing but is a priority scheme; OQ-05 NFST PG%/age conflict; OQ-12 Post-Matric rules not machine-readable; OQ-17 environment (PostgreSQL/Docker) unverified; OQ-15 NFST pilot ineligible cohort defect.
-- **Next phase:** Phase 1 — system design and architecture (see `docs/DEVELOPMENT_ROADMAP.md`).
+- **Done:** Phase 0 docs in `docs/`; Phase 1 design set in `docs/design/` (10 files); stack locked (React+TS+Vite+Tailwind, FastAPI, PostgreSQL, SQLAlchemy+Alembic, Docker Compose) and user confirmed PostgreSQL + Docker environments available; Top Class/NOS handling confirmed as catalogue entries marked `research_pending`/not open for applications (OQ-21 option a).
+- **Not done:** Phase 2+ — no application code, database migrations, seed scripts, frontend, tests, datasets in repo or trained models yet.
+- **Top risks:** OQ-03 Top Class official research missing (priority scheme, research pending); OQ-05 NFST PG%/age conflict; OQ-12 Post-Matric rules need normalisation to machine rules before Phase 4 seeding; OQ-08 AP officer designations; OQ-15 NFST pilot “ineligible” cohort defect (fix designed in `docs/design/07-synthetic-data-design.md`, implemented in Phase 7); OQ-18 OCR engine availability (Phase 8 spike).
+- **Next phase:** Phase 2 — repository and development foundation (see `docs/DEVELOPMENT_ROADMAP.md`).
 
----
+## 4a. Key design outputs to follow (Phase 1)
 
-## 5. Working conventions (proposed, to adopt in Phase 2)
+- Repo layout: `backend/` (`app/{core,db,models,schemas,api,services,engines,ai,workers,seed}`, `alembic/`, `tests/`), `frontend/` (`src/{app,api,features,components,lib,styles}`), `scripts/` (+ `synthetic/`), root `docker-compose.yml`, `.env.example`, `.gitignore`, README update; `01_Scheme_Data/` untouched.
+- API base `/api/v1`; error envelope `{error:{code,message,details,request_id}}`; pagination `{items,total,page,page_size,pages}`.
+- Auth: in-memory access JWT (20 min) + httpOnly rotating refresh cookie (7 days, hashed in DB, path `/api/v1/auth`).
+- DB: UUID PKs, `VARCHAR + CHECK` enums, versioned scheme config (`scheme_versions` active per scheme+academic_year), `applications` coarse status + `current_stage_key` + `ai_status`, separate `sanctions`/`payment_transactions`.
+- Rules engine in `app/engines/rules/`: data rules (`scheme_rules`), operator registry, `applies_when` JSON DSL, derived facts registry, outcome precedence FAIL > MANUAL_REVIEW > MISSING_INFORMATION > ELIGIBLE; canonical fixture format (OQ-13 resolved).
+- AI pipeline in `app/ai/`: OpenCV preprocess → classifier → OCR → extraction → matching → report; advisory only; report persisted with findings; worker uses PG `FOR UPDATE SKIP LOCKED` queue.
+- Synthetic generator in `scripts/synthetic/`: scenarios encode defects in data; `expected_outcomes.json` computed with the rules engine; validator must reject “ineligible” applicants with no failing rule.
+- UI: original cream/paper + ink/navy + indigo/forest identity, sidebar+topbar portals, role-card login, three-pane officer workspace, separate status chips, mandatory disclaimers everywhere.
+
+## 5. Working conventions (Phase 2+)
 
 - Repository layout: `backend/` (FastAPI app, tests, alembic), `frontend/` (Vite React app, tests), `ai_service/` or `backend/app/ai/` (AI pipeline modules + scripts), `dataset_tools/` or `scripts/`, `docs/`, `docker-compose.yml`, `.env.example`, `01_Scheme_Data/` (research, preserved), `data/` (synthetic outputs, git-ignored if large).
 - Branching: small focused changes on `main` or short-lived branches; commit messages like `phase-3: db schema and auth foundation`; never commit `.env`, secrets, datasets with real data, model binaries or large artefacts.

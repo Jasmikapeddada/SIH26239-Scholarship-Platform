@@ -9,8 +9,8 @@
 
 | Field | Value |
 |---|---|
-| Current phase | **Phase 1 — System design and architecture: IN PROGRESS** |
-| Next phase | **Phase 2 — Repository and development foundation** after Phase 1 exit criteria |
+| Current phase | **Phase 1 — System design and architecture: COMPLETE (27 Dec 2026)** |
+| Next phase | **Phase 2 — Repository and development foundation** |
 | Application code written | **None** (by design) |
 | Repo branch / state | `main`, local clone had clean tree before Phase 0 docs; Phase 0 added `docs/` only |
 | Schema migrations | None |
@@ -25,8 +25,8 @@
 | Phase | Title | Status | Notes |
 |---|---|---|---|
 | 0 | Project knowledge ingestion | ✅ Complete | 11 documents in `docs/` |
-| 1 | System design and architecture | 🔄 In progress (27 Dec 2026) | Design docs under `docs/design/`; Top Class/NOS research-pending (OQ-21 resolved: option a); stack locked (OQ-17 resolved) |
-| 2 | Repository and development foundation | ⬜ Pending | Scaffold backend/frontend, tooling, Docker, CI |
+| 1 | System design and architecture | ✅ Complete | 10 design files under `docs/design/`; OQ-21 resolved (research-pending catalogue entries); stack locked (OQ-17) |
+| 2 | Repository and development foundation | ⬜ Next | Scaffold backend/frontend, tooling, Docker, CI |
 | 3 | Database and authentication | ⬜ Pending | |
 | 4 | Scholarship scheme management | ⬜ Pending | |
 | 5 | Application management | ⬜ Pending | |
@@ -43,7 +43,22 @@ Detailed tasks and exit criteria: `docs/DEVELOPMENT_ROADMAP.md`.
 
 ---
 
-## 3. What Phase 0 produced
+## 3. What Phase 1 produced (27 Dec 2026)
+
+`docs/design/` (index `README.md`):
+- `01-system-architecture.md` — modular monolith (api + worker + PostgreSQL), final repo layout, data flows.
+- `02-database-design.md` — full table/column/enum model, indexes, invariants, migration order.
+- `03-api-contract.md` — `/api/v1` endpoint inventory (auth, public, student, schemes, applications, documents, notifications, officer, admin, health), error envelope, payload examples.
+- `04-rules-engine-design.md` — rule schema, operator registry, `applies_when` DSL, derived facts, outcome aggregation, document completeness, canonical fixture format, seeding expectations.
+- `05-workflow-routing-design.md` — lifecycle state machine, actions/transitions, provisional per-scheme chains, assignment scope + routing, correction loop, sanction/payment hook, notifications.
+- `06-document-ai-pipeline-design.md` — storage/upload safety, job lifecycle, AI module protocols, report schema, comparison fields, evaluation plan, integration seams.
+- `07-synthetic-data-design.md` — generator architecture, scenario catalogue with encoded defects, augmentation, splits, ground-truth outputs incl. `expected_outcomes.json`, validator.
+- `08-ui-ux-design.md` — route map for all portals, design tokens, component inventory, wireframes, accessibility.
+- `09-security-design.md` — threat model, auth/token flows, RBAC matrix, audit events, test checklist.
+
+New ADRs: ADR-019 (PostgreSQL job queue), ADR-020 (AI never creates student corrections directly), ADR-021 (reference-only benefit components excluded from simulated totals). OQ-13 (canonical fixture format) resolved by design doc 04.
+
+## 3a. What Phase 0 produced
 
 ### 3.1 Documents created (in `SIH26239-Scholarship-Platform/docs/`, mirrored to `ProjectFolder/docs/`)
 
@@ -101,6 +116,6 @@ Full list: `docs/OPEN_QUESTIONS.md`.
 ## 5. Next session starting point
 
 1. Read `docs/PROJECT_MASTER_CONTEXT.md` first, then this file and `docs/OPEN_QUESTIONS.md`.
-2. Begin **Phase 1**: architecture/design documents (system design, database ER model, API contract, rules-engine design, workflow/routing design, UI wireframes) based on `docs/REQUIREMENTS.md`. Do not code yet unless Phase 1 design is accepted per roadmap.
-3. Ask the user the focused confirmation questions for Phase 2 readiness (stack/PostgreSQL/Docker availability; whether Top Class/NOS research should be done now or the priority build starts with Post-Matric + NFST).
-4. After each verified milestone, sync to GitHub (commit message convention in roadmap); mirror to `ProjectFolder` as per user workflow (local edit first when working in `ProjectFolder` is the instruction — see master context for the resolved sync policy).
+2. Begin **Phase 2** per `docs/DEVELOPMENT_ROADMAP.md`: scaffold `backend/`, `frontend/`, `scripts/`, root tooling (`docker-compose.yml`, `.env.example`, `.gitignore`, README update) following `docs/design/01-system-architecture.md` and `docs/design/09-security-design.md`. Phases 1 design is complete; no confirmation is blocking Phase 2.
+3. Verify Docker Compose on the team machine (PostgreSQL + api + worker + frontend) as the Phase 2 exit check.
+4. After Phase 2 verification, commit and push to GitHub `main`; mirror changed docs to `ProjectFolder`.
