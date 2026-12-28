@@ -31,6 +31,7 @@ Format: `[Phase] - YYYY-MM-DD - summary` (newest first).
 - Backend: `ruff check app tests alembic` clean; `pytest -q` **46 passed** (1 Starlette httpx deprecation warning).
 - Frontend: `npm run lint` clean; `npm run test` **3 files, 27 tests passed**; `npm run build` (`tsc --noEmit && vite build`) succeeded.
 - Migration: SQLite tests (upgrade/downgrade/upgrade + `alembic check`) and PostgreSQL 16 (Docker `db`; upgrade/check/downgrade/upgrade via smoke scripts outside the repo).
+- GitHub Actions CI run for `4b71e4c`: completed successfully (`backend` and `frontend` jobs both success).
 - Docker Compose end-to-end (`db` + `api` + `frontend`): `docker compose up -d --wait` all healthy; API log shows Alembic + startup; `docker compose exec api python -m app.seed` seeded once and was idempotent on rerun; HTTP smoke through nginx `:8080` and direct `:8000`: health/readiness, login, cookie flags (`HttpOnly; SameSite=Strict; Path=/api/v1/auth`), `/me`, CSRF 403 on refresh without header, rotation, reuse → 401 + family revoked, registration 201, case-insensitive duplicate 409, logout 204 then refresh 401, forgot/reset single-use, officer and admin logins, admin permission count 10, per-email failed-login limit 5×401 → 429 with `Retry-After` and `RATE_LIMITED`, SPA route 200, unknown API route `NOT_FOUND`, unauthenticated `/auth/me` → `UNAUTHENTICATED`; audit rows recorded for all auth events (25 rows in smoke DB). Stack stopped with `docker compose down`.
 
 ### Not changed / notes
