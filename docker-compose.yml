@@ -1,6 +1,8 @@
-# SIH26239 Scholarship Platform — Phase 2 development foundation
+# SIH26239 Scholarship Platform — Phase 3 (database, migrations and authentication)
 # Prototype only: synthetic data, simulated payments, no live integrations.
-# Usage: copy .env.example to .env (optional), then `docker compose up --build`.
+# Usage: copy .env.example to .env (optional), then `docker compose up --build -d`.
+# Migrations run automatically when the api container starts; seed afterwards with:
+#   docker compose exec api python -m app.seed
 # Frontend: http://localhost:8080  ·  API: http://localhost:8000/health  ·  readiness: /api/v1/health
 
 services:
@@ -30,10 +32,14 @@ services:
       ACCESS_TOKEN_TTL_MIN: ${ACCESS_TOKEN_TTL_MIN:-20}
       REFRESH_TOKEN_TTL_DAYS: ${REFRESH_TOKEN_TTL_DAYS:-7}
       COOKIE_SECURE: ${COOKIE_SECURE:-false}
+      RATE_LIMIT_ENABLED: ${RATE_LIMIT_ENABLED:-true}
       CORS_ORIGINS: ${CORS_ORIGINS:-http://localhost:5173,http://localhost:8080}
       STORAGE_ROOT: /data/storage
       MAX_UPLOAD_MB: ${MAX_UPLOAD_MB:-10}
       DOCS_ENABLED: ${DOCS_ENABLED:-true}
+      SEED_ADMIN_EMAIL: ${SEED_ADMIN_EMAIL:-}
+      SEED_ADMIN_PASSWORD: ${SEED_ADMIN_PASSWORD:-}
+      SEED_DEMO_PASSWORD: ${SEED_DEMO_PASSWORD:-}
     ports:
       - "8000:8000"
     volumes:

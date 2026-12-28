@@ -77,7 +77,7 @@
 - **Consequences:** Path containment and content-type handling must be tested (DOC-01…10).
 
 ## ADR-014 — Authentication: memory-held JWT access token + rotating opaque refresh cookie
-- **Status:** `[Accepted]` (27 Dec 2026; details in design doc 09)
+- **Status:** `[Accepted]` (27 Dec 2026; details in design doc 09; **implemented in Phase 3 per ADR-022**)
 - **Decision:** Short-lived access token, server-stored hashed refresh tokens (revocable on logout/password change), Argon2id or bcrypt password hashing, rate limiting on auth endpoints, generic login error messages. Frontend never stores sensitive data in localStorage except token strategy decided in Phase 3.
 - **Consequences:** Simpler than full OAuth/OIDC; sufficient for prototype; may revisit in Phase 12 security review.
 
@@ -116,5 +116,22 @@
 - **Status:** `[Accepted]` (27 Dec 2026)
 - **Decision:** `benefit_components` carry a `calc_kind`. Only components explicitly sourced and additive (`per_month_fixed`, `per_year_fixed`, verified future kinds) contribute to `sanctions.total_amount`. `reference_only`, `percent_tier` (unresolved HRA tier computation) and `fee_cap_reference` components are displayed with notes/source and excluded from totals until verified (e.g. NFST contingency “as per UGC rates”, Post-Matric private fee caps).
 - **Consequences:** Simulated sanction totals remain traceable to verified guideline rates; reference items are visible without fabricating amounts.
+
+## ADR-022 — Phase 3 authentication implementation conventions
+- **Status:** `[Accepted]` (28 Dec 2026; implemented and verified)
+- **Context:** ADR-014/design doc 09 specify the security model; implementation needed concrete choices that affect tests, seeding and client behaviour.
+- **Decision:**
+  - **Passwords:** Argon2id via `argon2-cffi`; policy errors returned as field details; passwords never logged or stored in audit.
+  - **Access token:** HS256 JWT, 20 min TTL (`ACCESS_TOKEN_TTL_MIN`), held only in frontend module memory (never localStorage/sessionStorage); `token_version` claim invalidates all existing access tokens after password change/reset.
+  - **Refresh token:** 48 random bytes, opaque, stored only as SHA-256 hash with token-family id, 7-day TTL (`REFRESH_TOKEN_TTL_DAYS`); delivered as cookie `refresh_token` with `HttpOnly; SameSite=Strict; Path=/api/v1/auth; Max-Age=604800`. `Secure` is taken from explicit `COOKIE_SECURE`, otherwise true only when `ENV=production`. Every refresh rotates the token and revokes the previous row; presenting a revoked/rotated token returns 401, revokes the whole family and records `auth.refresh_reuse_detected`.
+  - **CSRF:** refresh and logout require header `X-Requested-With: fetch` (missing → 403); all frontend requests send it with `credentials: 'include'`.
+  - **Reset tokens:** 32 random bytes, SHA-256 hashed, 30 min TTL (`PASSWORD_RESET_TTL_MIN`), single-use; `forgot-password` always 202 with generic message; `dev_token` included only when `ENV=development` and omitted via `response_model_exclude_none=True` in other environments. No email provider exists yet (OQ-26).
+  - **Rate limiting:** in-memory sliding window per process (prototype limitation, design 09 §12); login IP budget counts all attempts (`10/min`), per-email budget counts failed attempts only (`5/min`) and is checked before the attempt; other defaults: register `5/hour/IP`, forgot `3/15min/email`, reset `5/min/IP`, refresh `60/min/IP`. `429` includes `Retry-After`; tests disable the limiter via settings.
+  - **Email validation:** custom `EmailAddress` using `email_validator` with `check_deliverability=False`, lowercasing, accepting reserved `.test`/`.example` domains so all synthetic/demo accounts use `@example.test`; `.invalid` rejected.
+  - **RBAC:** permission codes in `app/core/permissions.py` (29 codes seeded). `SELECTION_COMMITTEE` deliberately excludes `ai:rerun_scoped` (security matrix §4.1); all other officer scoped permissions match the scoped officer set. `ADMIN` has 10 `admin:*` permissions.
+  - **State codes:** stored as `String(5)` with `IN-` prefix (e.g. `IN-AP`, `IN-CG`, `IN-OD`, `IN-TS`, `IN-UK`) across models/migrations/seed (36 States/UTs).
+  - **Migrations/runtime:** Alembic `0001_foundation` regenerated on SQLite then patched for PostgreSQL (`citext` extension for emails, `Text` columns, index drops); API container runs `python -m alembic upgrade head` before uvicorn; seeding is a manual idempotent CLI (`python -m app.seed`) using `SEED_ADMIN_EMAIL`/`SEED_ADMIN_PASSWORD`/`SEED_DEMO_PASSWORD` (blank passwords skip account creation).
+  - **Frontend auth state:** `AuthProvider` bootstraps via refresh + `GET /auth/me`; access token in memory only; concurrent 401s share one refresh promise; auth endpoints never auto-retry; `must_change_password` forces `/change-password`; guards redirect anonymous users to role-appropriate login and wrong roles to `/forbidden`.
+- **Consequences:** Session behaviour is testable and deterministic; production needs explicit `ENV=production` (Secure cookie) and a mail strategy for reset (OQ-26). In-memory rate limits reset on restart and do not share state across workers; acceptable for the single-process prototype and noted for Phase 12.
 
 

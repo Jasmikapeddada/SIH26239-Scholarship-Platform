@@ -1,6 +1,6 @@
 # SIH26239 — Open Questions and Unverified Items (Phase 0)
 
-> **Status:** Living register opened in Phase 0 (27 December 2026).
+> **Status:** Living register opened in Phase 0 (27 December 2026); updated at the end of Phase 3 (28 December 2026: OQ-22 resolved, OQ-26 opened).
 > **Rule:** Nothing marked `[Pending verification]` may be filled with assumed policy values. Where the project needs a value before verification, the document says what the platform will do in the meantime (usually: do not offer that scheme/rule for application, or route the case to manual review).
 > **Owners:** `Team` = project team; `Guide` = Dr. D. Rajya Lakshmi; `Team+Guide` = needs a decision confirmed in a review.
 
@@ -52,10 +52,16 @@
 | ID | Decision needed | Proposal |
 |---|---|---|
 | **OQ-21** | Which Top Class/NOS handling for the demo if research is not completed in time? | **RESOLVED 27 Dec 2026 (user, option a):** proceed with Phase 1 generic design; Top Class and NOS appear in the scheme catalogue only as **“research pending — not open for applications”** entries until official guidelines are sourced. Priority deep build proceeds with **Post-Matric + NFST** (and Pre-Matric already researched) while Top Class/NOS research is completed before enabling those schemes. |
-| **OQ-22** | Initial authentication mechanism | JWT access + refresh tokens with hashed refresh tokens stored server-side; revisit in Phase 3/12. |
+| **OQ-22** | Initial authentication mechanism | **RESOLVED 28 Dec 2026:** implemented per ADR-014/ADR-022 — HS256 access JWT (20 min, memory-held in frontend) + rotating opaque refresh cookie (SHA-256 hashed server-side, 7 days, `HttpOnly; SameSite=Strict; Path=/api/v1/auth`), CSRF header on refresh/logout, reuse revokes family. Revisit in Phase 12 security review. |
 | **OQ-23** | Async AI processing mechanism for prototype | Database-backed job queue with a worker process (simple, Docker/DB-only); swap to Redis/Celery only if proven necessary. |
 | **OQ-24** | Colour/typography direction | Cream/paper background, deep ink/navy, indigo or forest-green accent, serif display + sans UI, distinct from CAP and AP government identity (`docs/REFERENCE_ANALYSIS.md` §9). |
 | **OQ-25** | Should a scheme with unverified rules be selectable for application at all? | No: only schemes with a configured verified rule/workflow version for the active academic year can accept applications. |
+
+### D.1 New items opened during Phase 3 (not blockers)
+
+| ID | Question | Evidence / context | Why it matters | Interim handling | What is needed | Owner |
+|---|---|---|---|---|---|---|
+| **OQ-26** | How are password-reset tokens delivered outside local development? | Phase 3 implements `POST /auth/forgot-password` returning 202 generically; `dev_token` is returned only when `ENV=development` and omitted otherwise. No SMTP/email provider is configured and no credentials exist in the repo. | Without a delivery channel, real users (and the production-like demo) cannot complete forgot-password unless the development token is shown or an admin resets the account. | In `ENV=development` the reset link/token is shown on the page with an explicit “development only” notice; `ENV=production` returns only the generic message. Admin-mediated reset flow can be added in a later phase if agreed. | Team+Guide decision: either keep development-only token display for the academic demo and document it, or approve a simulated/mock mail adapter labelled clearly (no real credentials). | Team |
 
 ---
 

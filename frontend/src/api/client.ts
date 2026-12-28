@@ -1,8 +1,13 @@
 /**
  * Typed API client for the SIH26239 backend (/api/v1).
- * Sends credentials (refresh cookie) and surfaces the API error envelope.
- * Authentication flows (access token memory handling) are added in Phase 3.
+ *
+ * - Sends credentials so the HttpOnly refresh cookie flows on /auth/refresh and /auth/logout.
+ * - Keeps the short-lived access token in memory only (never localStorage/sessionStorage).
+ * - Adds `X-Requested-With: fetch` (CSRF header required on cookie-authenticated POSTs).
+ * - On a 401 from a protected endpoint it refreshes once (deduplicated) and retries the request once.
  */
+
+import type { AuthResponse } from './types';
 
 export interface ApiErrorDetail {
   field?: string;
@@ -43,15 +48,68 @@ export class ApiError extends Error {
 
 const API_BASE_URL = import.meta.env.VITE_API_BASE_URL ?? '/api/v1';
 
+export const CSRF_HEADER_NAME = 'X-Requested-With';
+export const CSRF_HEADER_VALUE = 'fetch';
+
+/** Auth endpoints that must surface their own 401 instead of triggering a silent refresh. */
+const NO_REFRESH_PATHS = [
+  '/auth/login',
+  '/auth/register',
+  '/auth/refresh',
+  '/auth/logout',
+  '/auth/forgot-password',
+  '/auth/reset-password',
+];
+
 export interface RequestOptions extends Omit<RequestInit, 'body'> {
   body?: unknown;
+  /** Skip the one-time transparent token refresh + retry on 401. */
+  skipAuthRefresh?: boolean;
 }
 
-async function request<T>(path: string, options: RequestOptions = {}): Promise<T> {
-  const { body, headers, ...rest } = options;
+interface AuthBridge {
+  onExpired?: (() => void) | null;
+}
+
+let accessToken: string | null = null;
+let activeRefresh: Promise<AuthResponse | null> | null = null;
+let expiredListener: (() => void) | null = null;
+
+export function setAccessToken(token: string | null): void {
+  accessToken = token;
+}
+
+export function getAccessToken(): string | null {
+  return accessToken;
+}
+
+/** Lets the auth provider react when a protected request fails after a refresh attempt. */
+export function configureAuthBridge(bridge: AuthBridge): void {
+  expiredListener = bridge.onExpired ?? null;
+}
+
+/** Test helper: clear module-level session state between tests. */
+export function resetAuthState(): void {
+  accessToken = null;
+  activeRefresh = null;
+  expiredListener = null;
+}
+
+function isRefreshExempt(path: string): boolean {
+  return NO_REFRESH_PATHS.some((prefix) => path === prefix || path.startsWith(`${prefix}?`));
+}
+
+async function request<T>(path: string, options: RequestOptions = {}, isRetry = false): Promise<T> {
+  const { body, headers, skipAuthRefresh = false, ...rest } = options;
   const isFormData = typeof FormData !== 'undefined' && body instanceof FormData;
   const finalHeaders = new Headers(headers);
   finalHeaders.set('Accept', 'application/json');
+  if (!finalHeaders.has(CSRF_HEADER_NAME)) {
+    finalHeaders.set(CSRF_HEADER_NAME, CSRF_HEADER_VALUE);
+  }
+  if (accessToken && !finalHeaders.has('Authorization')) {
+    finalHeaders.set('Authorization', `Bearer ${accessToken}`);
+  }
   if (body !== undefined && !isFormData) {
     finalHeaders.set('Content-Type', 'application/json');
   }
@@ -82,6 +140,18 @@ async function request<T>(path: string, options: RequestOptions = {}): Promise<T
   if (!response.ok) {
     const envelope = (payload ?? {}) as ErrorEnvelope;
     const error = envelope.error;
+    if (
+      response.status === 401 &&
+      !skipAuthRefresh &&
+      !isRetry &&
+      !isRefreshExempt(path)
+    ) {
+      const refreshed = await refreshSession();
+      if (refreshed) {
+        return request<T>(path, options, true);
+      }
+      expiredListener?.();
+    }
     throw new ApiError(
       response.status,
       error?.code ?? 'HTTP_ERROR',
@@ -92,6 +162,39 @@ async function request<T>(path: string, options: RequestOptions = {}): Promise<T
   }
 
   return payload as T;
+}
+
+/**
+ * Exchange the HttpOnly refresh cookie for a new access token.
+ * Concurrent callers share one in-flight request; resolves `null` when the session is absent/expired.
+ */
+export function refreshSession(): Promise<AuthResponse | null> {
+  if (activeRefresh) {
+    return activeRefresh;
+  }
+  const pending: Promise<AuthResponse | null> = request<AuthResponse>('/auth/refresh', {
+    method: 'POST',
+    skipAuthRefresh: true,
+  })
+    .then((session) => {
+      if (!session || typeof session.access_token !== 'string') {
+        accessToken = null;
+        return null;
+      }
+      accessToken = session.access_token;
+      return session;
+    })
+    .catch(() => {
+      accessToken = null;
+      return null;
+    })
+    .finally(() => {
+      if (activeRefresh === pending) {
+        activeRefresh = null;
+      }
+    });
+  activeRefresh = pending;
+  return pending;
 }
 
 export const api = {

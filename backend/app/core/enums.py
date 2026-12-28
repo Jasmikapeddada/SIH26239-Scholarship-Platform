@@ -249,3 +249,69 @@ class NotificationType(StrEnum):
     APPLICATION_REJECTED = "application_rejected"
     PAYMENT_UPDATED = "payment_updated"
     SYSTEM = "system"
+
+
+class DocumentValidationCode(StrEnum):
+    VALID = "VALID"
+    WRONG_TYPE = "WRONG_TYPE"
+    UNREADABLE = "UNREADABLE"
+    LOW_QUALITY = "LOW_QUALITY"
+    MISSING = "MISSING"
+    DUPLICATE = "DUPLICATE"
+    SUPERSEDED = "SUPERSEDED"
+    PENDING_AI = "PENDING_AI"
+    MANUAL_REVIEW = "MANUAL_REVIEW"
+
+
+class SchemeEligibilityStatus(StrEnum):
+    VERIFIED_ELIGIBLE = "verified_eligible"
+    PENDING_VERIFICATION = "pending_verification"
+    NOT_ELIGIBLE = "not_eligible"
+    NOT_ENOUGH_EVIDENCE = "not_enough_evidence"
+
+
+class InstitutionStatus(StrEnum):
+    ACTIVE = "active"
+    INACTIVE = "inactive"
+
+
+class InstitutionCodeType(StrEnum):
+    UDISE = "UDISE"
+    AISHE = "AISHE"
+    APSCHE = "APSCHE"
+    SYNTHETIC = "SYNTHETIC"
+    OTHER = "OTHER"
+
+
+class ManagementType(StrEnum):
+    GOVERNMENT = "government"
+    GOVERNMENT_AIDED = "government_aided"
+    PRIVATE = "private"
+    OTHER = "other"
+
+
+class InstitutionType(StrEnum):
+    SCHOOL = "school"
+    COLLEGE = "college"
+    UNIVERSITY = "university"
+    INSTITUTE = "institute"
+    OTHER = "other"
+
+
+class GuardianStatus(StrEnum):
+    BOTH_PARENTS = "both_parents"
+    ONE_PARENT_ALIVE = "one_parent_alive"
+    ORPHAN_SUPPORTED_BY_GUARDIAN = "orphan_supported_by_guardian"
+
+
+class IntegrationProviderKey(StrEnum):
+    DOCUMENT_PROVIDER = "document_provider"
+    PAYMENT_PROVIDER = "payment_provider"
+    IDENTITY_PROVIDER = "identity_provider"
+    INSTITUTION_REGISTRY_PROVIDER = "institution_registry_provider"
+
+
+PROTOTYPE_DISCLAIMER = (
+    "Academic prototype (SIH26239). Not a Government portal. Synthetic data only. "
+    "AI findings are advisory; authorised officers decide. Payments are simulated."
+)

@@ -78,25 +78,29 @@ SIH26239 – Ministry of Tribal Affairs (MoTA)
 
 The sections above describe the original research/dataset repository. The application is being built incrementally under `backend/` and `frontend/` following `docs/DEVELOPMENT_ROADMAP.md`; the existing `01_Scheme_Data/` research is kept untouched.
 
-### Current status — Phase 2: repository and development foundation
+### Current status — Phase 3: database and authentication
 
 | Path | Purpose |
 |---|---|
-| `backend/` | FastAPI + SQLAlchemy 2 + Alembic API (`/api/v1`); Phase 2 contains the app factory, settings, logging, error envelope, security headers, CORS and health probes. Database models and migrations arrive in Phase 3. |
-| `frontend/` | React + TypeScript + Vite + Tailwind SPA; Phase 2 contains the design tokens, public layout, accessible base components and a typed API client. |
-| `scripts/` | Placeholder for Phase 4 seed and Phase 7 synthetic-data generator. |
-| `docs/` | Phase 0 knowledge baseline and Phase 1 design set (`docs/design/`). |
-| `docker-compose.yml` | `db` (PostgreSQL 16), `api` and `frontend` (nginx) services. |
+| `backend/` | FastAPI + SQLAlchemy 2 + Alembic API (`/api/v1`). Phase 3 adds 19-table foundation migration, idempotent seed, Argon2id + JWT/refresh-cookie authentication, RBAC permission registry, in-memory rate limits, audit logging and `/api/v1/auth/*` routes. |
+| `frontend/` | React + TypeScript + Vite + Tailwind SPA. Phase 3 adds auth state (memory-held access token + transparent refresh), role-aware login/register/forgot/reset/change-password pages, route guards and student/officer/admin portal shells. |
+| `scripts/` | Placeholder for Phase 7 synthetic-data generator. |
+| `docs/` | Phase 0 knowledge baseline, Phase 1 design set (`docs/design/`) and Phase 3 continuity docs. |
+| `docker-compose.yml` | `db` (PostgreSQL 16), `api` (runs migrations on start) and `frontend` (nginx) services. |
+
+Only the auth flows and role-specific empty portal shells exist so far; scheme catalogue pages, applications, documents, AI review, officer workflow and simulated finance arrive in later phases (see `docs/DEVELOPMENT_ROADMAP.md`).
 
 ### Run locally (without Docker)
 
-Prerequisites: Python 3.11+, Node 20+.
+Prerequisites: Python 3.11+, Node 20+, and a reachable PostgreSQL 16 database (or use Docker Compose below).
 
 ```powershell
 # Backend (terminal 1)
 cd backend
 python -m venv .venv
 .\.venv\Scripts\python.exe -m pip install -r requirements-dev.txt
+.\.venv\Scripts\python.exe -m alembic upgrade head
+.\.venv\Scripts\python.exe -m app.seed          # requires SEED_* variables for accounts, see .env.example
 .\.venv\Scripts\python.exe -m uvicorn app.main:app --reload --port 8000
 ```
 
@@ -112,19 +116,23 @@ Open http://localhost:5173. The Vite dev server proxies `/api` and `/health` to 
 - Liveness: http://localhost:8000/health
 - Readiness (database + storage): http://localhost:8000/api/v1/health
 - OpenAPI docs (development only): http://localhost:8000/docs
+- Auth pages: `/login` (role choice), `/login/student`, `/login/officer`, `/register`, `/forgot-password`, `/reset-password`, `/change-password`; portals `/student`, `/officer`, `/admin`
+- Seed accounts are synthetic and controlled by env: admin `SEED_ADMIN_EMAIL` + `SEED_ADMIN_PASSWORD`; demo officers (`institution.officer@`, `district.officer@`, `state.officer@`, `ministry.officer@`, `committee.member@example.test`) and demo student `student@example.test` use `SEED_DEMO_PASSWORD`. `python -m app.seed` is idempotent and skips account creation when the corresponding password variable is blank.
 
 ### Run with Docker Compose
 
 Prerequisites: Docker Engine/Desktop with Compose v2 running.
 
 ```powershell
-Copy-Item .env.example .env   # optional; adjust secrets/local ports
-docker compose up --build
+Copy-Item .env.example .env   # set SEED_ADMIN_PASSWORD / SEED_DEMO_PASSWORD before first seed
+docker compose up --build -d
+docker compose exec api python -m app.seed
 ```
 
 - Frontend (nginx): http://localhost:8080
 - API: http://localhost:8000/health and http://localhost:8000/api/v1/health
 - PostgreSQL 16: `localhost:5432` (credentials from `.env`)
+- The `api` container runs `python -m alembic upgrade head` before uvicorn starts. Seeding is a manual one-off command so it can use the passwords you choose.
 
 Stop with `docker compose down` (add `-v` to remove local database/storage volumes).
 
@@ -132,7 +140,7 @@ Stop with `docker compose down` (add `-v` to remove local database/storage volum
 
 ```powershell
 cd backend
-.\.venv\Scripts\python.exe -m ruff check app tests
+.\.venv\Scripts\python.exe -m ruff check app tests alembic
 .\.venv\Scripts\python.exe -m pytest -q
 
 cd ..\frontend
@@ -145,7 +153,7 @@ CI (`.github/workflows/ci.yml`) runs the same checks on push/PR to `main`.
 
 ### Configuration
 
-Copy `.env.example` to `.env` and edit values. Never commit `.env`. Production (`ENV=production`) refuses to start with the default or a short `JWT_SECRET`. All settings are documented in `.env.example` and `backend/app/core/config.py`.
+Copy `.env.example` to `.env` and edit values. Never commit `.env`. Production (`ENV=production`) refuses to start with the default or a short `JWT_SECRET`, and defaults the refresh cookie to `Secure` unless `COOKIE_SECURE` is set explicitly. Note that password reset returns a development-only token when `ENV=development` and no email provider is configured yet (see `docs/OPEN_QUESTIONS.md` OQ-26). All settings are documented in `.env.example` and `backend/app/core/config.py`.
 
 ### Documentation
 
@@ -153,5 +161,5 @@ Copy `.env.example` to `.env` and edit values. Never commit `.env`. Production (
 - `docs/PROJECT_MASTER_CONTEXT.md` — current state and next steps
 - `docs/DEVELOPMENT_ROADMAP.md` — 14-phase plan
 - `docs/design/01-system-architecture.md` — architecture and layout
-- `docs/design/03-api-contract.md` — API contract (implemented progressively from Phase 3)
+- `docs/design/03-api-contract.md` — API contract (auth endpoints implemented in Phase 3)
 - `docs/OPEN_QUESTIONS.md` — pending policy verifications and accepted limitations

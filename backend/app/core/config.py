@@ -28,11 +28,28 @@ class Settings(BaseSettings):
         "postgresql+psycopg://scholarship:scholarship_dev_password@localhost:5432/scholarship"
     )
 
-    # Auth (used from Phase 3 onward)
+    # Auth (Phase 3)
     jwt_secret: str = DEFAULT_DEV_JWT_SECRET
     access_token_ttl_min: int = Field(default=20, ge=1, le=240)
     refresh_token_ttl_days: int = Field(default=7, ge=1, le=90)
-    cookie_secure: bool = False
+    password_reset_ttl_min: int = Field(default=30, ge=5, le=240)
+    # Refresh cookie is Secure by default (derived from ENV=production); local HTTP
+    # development can set COOKIE_SECURE=false explicitly.
+    cookie_secure: bool | None = None
+
+    # Rate limiting (in-memory per process; see docs/design/09-security-design.md §9)
+    rate_limit_enabled: bool = True
+    rl_login_ip_per_min: int = Field(default=10, ge=1)
+    rl_login_email_per_min: int = Field(default=5, ge=1)
+    rl_register_per_hour: int = Field(default=5, ge=1)
+    rl_forgot_per_15min: int = Field(default=3, ge=1)
+    rl_reset_per_min: int = Field(default=5, ge=1)
+    rl_refresh_per_min: int = Field(default=60, ge=1)
+
+    # Seeding (CLI only; never used by request handlers)
+    seed_admin_email: str | None = None
+    seed_admin_password: str | None = None
+    seed_demo_password: str | None = None
 
     # HTTP
     cors_origins: str = "http://localhost:5173,http://localhost:8080"
@@ -53,6 +70,12 @@ class Settings(BaseSettings):
     @property
     def is_production(self) -> bool:
         return self.env == "production"
+
+    @property
+    def refresh_cookie_secure(self) -> bool:
+        if self.cookie_secure is not None:
+            return self.cookie_secure
+        return self.is_production
 
     @model_validator(mode="after")
     def validate_production_security(self) -> "Settings":

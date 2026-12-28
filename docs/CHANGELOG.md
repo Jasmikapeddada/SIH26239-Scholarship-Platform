@@ -5,6 +5,41 @@ Format: `[Phase] - YYYY-MM-DD - summary` (newest first).
 
 ---
 
+## [Phase 3] - 2026-12-28 — Database and authentication
+
+### Added — backend
+- `backend/alembic.ini`, `alembic/env.py`, `alembic/script.py.mako`, `alembic/versions/0001_foundation.py` — initial migration (19 tables; PostgreSQL `citext`, SQLite-compatible for tests).
+- `app/db/base.py`; models `app/models/{auth,profile,institution,scheme,integration,audit}.py`; extended `app/core/enums.py` with institution/scheme-eligibility/document-validation enums and `PROTOTYPE_DISCLAIMER`.
+- `app/core/security.py` (Argon2id, HS256 access JWT, opaque hashed refresh/reset tokens), `app/core/permissions.py` (29 permissions, role matrix incl. `SELECTION_COMMITTEE` excluding `ai:rerun_scoped`), `app/core/rate_limit.py` (sliding window, per-IP/per-email).
+- `app/services/auth_service.py`, `app/services/audit.py`, `app/api/deps.py`, `app/schemas/auth.py`, `app/api/v1/auth.py` — `/auth/register`, `/auth/login`, `/auth/refresh`, `/auth/logout`, `/auth/forgot-password`, `/auth/reset-password`, `/auth/change-password`, `/auth/me`.
+- `app/seed/seed_data.py`, `app/seed/__main__.py` — idempotent `python -m app.seed`: 36 States/UTs, 7 roles, 29 permissions, 5 scheme catalogue entries (Top Class/NOS `research_pending`), 4 disabled integration adapters, env-driven admin, synthetic demo institution, 5 fictional officers and 1 student (`@example.test`).
+- Tests: `tests/test_auth.py` (24), `tests/test_seed.py` (5), `tests/test_migrations.py` (1); `tests/conftest.py` extended; `pyproject.toml` ruff excludes `alembic/versions`.
+- Config: `app/core/config.py` adds `password_reset_ttl_min`, `rate_limit_enabled`, per-endpoint rate limits, `SEED_*` settings, `cookie_secure: bool | None` + `refresh_cookie_secure` property; `AppError` now carries optional `headers` (for `Retry-After`); `app/main.py` attaches session factory; `app/db/session.py` adds `build_session_factory`.
+
+### Added — frontend
+- `src/api/types.ts`; `src/api/client.ts` extended: memory-only access token, `credentials: 'include'`, `X-Requested-With: fetch`, deduped transparent refresh + retry on 401 for non-auth endpoints, `configureAuthBridge`.
+- `src/features/auth/`: `AuthProvider.tsx`, `auth-context.ts`, `roles.ts`, `guards.tsx` (`RequireAuth`, `RequirePortal`, `RedirectIfAuthenticated`), `useSignOut.ts`, `formErrors.ts`, `AuthCard.tsx`, `PasswordField.tsx`, `PortalTopbar.tsx`.
+- Pages `src/pages/auth/{LoginRolePage,LoginPage,RegisterPage,ForgotPasswordPage,ResetPasswordPage,ChangePasswordPage,ForbiddenPage}.tsx`; portal shells `src/pages/portal/{StudentPortal,OfficerPortal,AdminPortal}.tsx`; `src/lib/linkStyles.ts`; updated `src/app/App.tsx` (all auth + portal routes), `src/components/layout/PublicLayout.tsx` (Outlets + nav), `src/pages/HomePage.tsx` (Phase 3 copy + CTAs).
+- Test helpers `src/test/{mockApi.ts,authFixtures.ts}`; tests `src/api/client.test.ts`, `src/features/auth/auth.test.tsx`, updated `src/app/App.test.tsx`.
+
+### Changed — runtime and docs
+- `backend/Dockerfile` runs `python -m alembic upgrade head` before uvicorn; `docker-compose.yml` passes rate-limit/seed env vars and updates header; `.env.example` documents new auth/rate-limit/seed settings.
+- `README.md` platform section updated for Phase 3 (migrations, seed, demo accounts, auth pages/endpoints).
+- `docs/DEVELOPMENT_ROADMAP.md` (Phase 3 checked complete, Phase 4 next), `docs/DEVELOPMENT_STATUS.md`, `docs/PROJECT_MASTER_CONTEXT.md`, `docs/TECHNICAL_DECISIONS.md` (ADR-014 implementation note, new ADR-022), `docs/OPEN_QUESTIONS.md` (OQ-22 resolved, OQ-26 opened), `docs/README.md`, `docs/CHANGELOG.md`.
+
+### Verified
+- Backend: `ruff check app tests alembic` clean; `pytest -q` **46 passed** (1 Starlette httpx deprecation warning).
+- Frontend: `npm run lint` clean; `npm run test` **3 files, 27 tests passed**; `npm run build` (`tsc --noEmit && vite build`) succeeded.
+- Migration: SQLite tests (upgrade/downgrade/upgrade + `alembic check`) and PostgreSQL 16 (Docker `db`; upgrade/check/downgrade/upgrade via smoke scripts outside the repo).
+- Docker Compose end-to-end (`db` + `api` + `frontend`): `docker compose up -d --wait` all healthy; API log shows Alembic + startup; `docker compose exec api python -m app.seed` seeded once and was idempotent on rerun; HTTP smoke through nginx `:8080` and direct `:8000`: health/readiness, login, cookie flags (`HttpOnly; SameSite=Strict; Path=/api/v1/auth`), `/me`, CSRF 403 on refresh without header, rotation, reuse → 401 + family revoked, registration 201, case-insensitive duplicate 409, logout 204 then refresh 401, forgot/reset single-use, officer and admin logins, admin permission count 10, per-email failed-login limit 5×401 → 429 with `Retry-After` and `RATE_LIMITED`, SPA route 200, unknown API route `NOT_FOUND`, unauthenticated `/auth/me` → `UNAUTHENTICATED`; audit rows recorded for all auth events (25 rows in smoke DB). Stack stopped with `docker compose down`.
+
+### Not changed / notes
+- No scheme rules/rates/benefits seeded (only catalogue entries); `01_Scheme_Data/` untouched; Top Class and NOS remain `research_pending` with no invented content.
+- No application/institution/user-management/officer-review APIs yet (later phases). No email delivery for password reset (OQ-26). Rate limiter is in-memory per process.
+- Development machine C: drive reached 0 free bytes during image builds; recovered ~12 GB by clearing npm and pip caches; Docker Desktop restarted; no project or user data deleted.
+
+---
+
 ## [Phase 2] - 2026-12-27 — Repository and development foundation
 
 ### Added

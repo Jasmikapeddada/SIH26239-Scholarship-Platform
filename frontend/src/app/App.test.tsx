@@ -1,30 +1,37 @@
 import { render, screen, waitFor } from '@testing-library/react';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import App from './App';
+import { resetAuthState } from '../api/client';
 import { Badge, Callout, DataTable, Stepper } from '../components/ui';
+import { errorResponse, jsonResponse, mockFetch } from '../test/mockApi';
 
 afterEach(() => {
   vi.restoreAllMocks();
+  resetAuthState();
 });
 
-function mockHealthOk() {
-  vi.spyOn(globalThis, 'fetch').mockResolvedValue(
-    new Response(
-      JSON.stringify({ status: 'ok', version: '0.1.0', checks: { database: 'ok', storage: 'ok' } }),
-      { status: 200, headers: { 'Content-Type': 'application/json' } },
-    ),
-  );
-}
-
 describe('App', () => {
-  it('renders the prototype notice and foundation landing page', async () => {
-    mockHealthOk();
+  it('renders the prototype notice, Phase 3 landing page and platform status', async () => {
+    mockFetch((request) => {
+      if (request.path === '/auth/refresh') {
+        return errorResponse(401, 'UNAUTHENTICATED', 'Session is missing or has expired.');
+      }
+      if (request.path === '/health') {
+        return jsonResponse({
+          status: 'ok',
+          version: '0.1.0',
+          checks: { database: 'ok', storage: 'ok' },
+        });
+      }
+      return undefined;
+    });
     render(<App />);
     expect(
       screen.getByRole('heading', { level: 1, name: /scholarship management, made clear/i }),
     ).toBeInTheDocument();
     expect(screen.getByText(/not a government of india portal/i, { selector: 'div' })).toBeInTheDocument();
-    expect(screen.getByText(/development foundation only/i)).toBeInTheDocument();
+    expect(screen.getByText(/phase 3: accounts and role-based portals/i)).toBeInTheDocument();
+    expect(screen.getByRole('link', { name: /student sign in/i })).toHaveAttribute('href', '/login/student');
     await waitFor(() => expect(screen.getByText(/platform status: ok/i)).toBeInTheDocument());
   });
 

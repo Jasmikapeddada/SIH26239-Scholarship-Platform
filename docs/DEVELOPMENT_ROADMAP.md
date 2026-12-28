@@ -34,16 +34,16 @@ Design docs: `docs/design/` (10 files: index + 9 documents).
 - [x] CI (`.github/workflows/ci.yml`: backend ruff + pytest; frontend eslint + vitest + build). Not yet observed running on GitHub until pushed.
 - **Exit met:** `docker compose up` serves backend `/api/v1/health` (`database: ok`, `storage: ok`) and frontend; lint and tests pass locally; README setup verified on the development machine (clean-checkout re-verification is covered by the CI workflow on push).
 
-## Phase 3 - Database and authentication (next)
-- [ ] SQLAlchemy models + Alembic initial migration for identity/access, profiles, institutions, assignments, schemes config and core application tables (implemented incrementally; no speculative tables without use).
-- [ ] Seed data: roles/permissions, admin user from env, demo synthetic institution/officers.
-- [ ] Auth endpoints: register student, login, refresh, logout, change password, password reset placeholder-free flow; password hashing; JWT handling.
-- [ ] Backend RBAC dependency + ownership/assignment helpers; audit log on auth events.
-- [ ] Frontend login/register pages, auth state, protected routes, role-aware shells.
-- [ ] Tests: AUTH-01…10 (positive + negative), IDOR attempts, expired token, rate limiting.
-- **Exit:** student can register/login/logout and see role-appropriate empty shell; tests pass; migration upgrade/downgrade verified.
+## Phase 3 - Database and authentication ✅ (28 Dec 2026)
+- [x] SQLAlchemy models + Alembic initial migration `0001_foundation.py` for identity/access, profiles, institutions, integration config, scheme catalogue/versions and audit log (19 tables; no speculative application/document/finance tables yet).
+- [x] Seed data: 36 States/UTs, 7 roles, 29 permissions, 5 scheme catalogue entries (Top Class/NOS as `research_pending`), 4 integration adapters (`disabled`), admin from env, synthetic demo institution, 5 fictional officers and 1 student; idempotent.
+- [x] Auth endpoints: `POST /auth/register`, `/auth/login`, `/auth/refresh`, `/auth/logout`, `/auth/forgot-password`, `/auth/reset-password`, `/auth/change-password`; `GET /auth/me`; Argon2id hashing; HS256 access JWT (20 min); rotating opaque refresh token (hashed, 7-day cookie); password reset tokens (single-use, 30 min).
+- [x] Backend RBAC dependencies (`require_permission`, role/permission matrix), rate limiter (sliding window per IP/email), audit log on auth events; ownership/assignment helpers for domain resources arrive with their resources in later phases.
+- [x] Frontend login/register/forgot/reset/change-password pages, role-aware login entry, `AuthProvider` + memory-held access token with transparent refresh, route guards, role-aware student/officer/admin shells.
+- [x] Tests: backend 46 passed (24 auth tests incl. AUTH-01…04, 07…10 behaviours: register, login, refresh rotation/reuse, logout, reset/change password, RBAC matrix, rate limits, token expiry/forgery; seed and migration tests); frontend 27 passed (API client refresh/retry, auth flows, guards, role landing).
+- **Exit met:** student can register/login/logout and see a role-appropriate shell; whole auth flow verified against PostgreSQL 16 through Docker Compose (`db` + `api` + nginx `frontend`), migration upgrade/downgrade verified on SQLite and PostgreSQL. IDOR/assignment-scope tests begin with the resources that carry ownership (Phase 5+).
 
-## Phase 4 — Scholarship scheme management
+## Phase 4 — Scholarship scheme management (next)
 - [ ] Models/migrations: schemes, scheme_versions, eligibility_rules, renewal_rules, document_requirements, benefit_components, workflow definitions/stages/transitions/role permissions.
 - [ ] Seed scripts: Pre-Matric, Post-Matric (normalised — OQ-12), NFST; Top Class/NOS placeholders only as `research_pending` catalogue entries if agreed.
 - [ ] Rules-engine package: schema, operator registry, evaluator, aggregation, explanations; unit tests on repository test cases (30 + 21 + 27).

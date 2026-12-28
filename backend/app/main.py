@@ -14,6 +14,7 @@ from app.api.v1.router import api_router
 from app.core.config import Settings, get_settings
 from app.core.errors import error_payload, register_exception_handlers
 from app.core.logging import configure_logging, request_id_var
+from app.db.session import build_session_factory
 
 logger = logging.getLogger("app.request")
 
@@ -41,6 +42,7 @@ def create_app(settings: Settings | None = None) -> FastAPI:
         openapi_url="/openapi.json" if docs_enabled else None,
     )
     app.state.settings = settings
+    app.state.session_factory = build_session_factory(settings.database_url)
 
     @app.middleware("http")
     async def request_context_middleware(request: Request, call_next):  # type: ignore[no-untyped-def]
