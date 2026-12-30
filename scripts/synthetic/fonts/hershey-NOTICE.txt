@@ -1,0 +1,9 @@
+hershey_strokes.json holds pen strokes from two Hershey fonts (Script Simplex and Roman Simplex).
+
+The Hershey Fonts were originally created by Dr. A. V. Hershey while working at the U.S. National Bureau of
+Standards. The format of the font data in the usual distribution was originally created by James Hurt,
+Cognition, Inc., 900 Technology Park Drive, Billerica, MA 01821 (mit-eddie!ci-dandelion!hurt).
+The fonts may be used and distributed freely with this acknowledgement, except in the format distributed by the
+U.S. NTIS. This file is in a different, plain JSON format.
+
+The strokes were read with the Python package Hershey-Fonts 2.1.0, copyright (c) 2020 apshu, MIT License.

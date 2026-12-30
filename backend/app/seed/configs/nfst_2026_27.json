@@ -1,0 +1,1946 @@
+{
+  "scheme_code": "MOTA_NFST_ST",
+  "academic_year": "2026-27",
+  "version_label": "v3",
+  "guideline_title": "Revised Guidelines of National Fellowship Scheme for Higher Education of Scheduled Tribe Students (selection year 2026-27 onwards)",
+  "guideline_date": null,
+  "guideline_url": null,
+  "source_notes": "[Pending verification] Selection year 2026-27 onwards; rates effective from 1 April 2026 (guideline date not recorded in research package). NF003 (PG >= 55%) and NF005 age cut-off conflict with portal text (OQ-05); NF016 income criterion is not_evaluated. Renewal rules are project-derived continuation requirements. Annexure numbering and Ministry/Committee routing are pending verification (OQ-07). Contingency and HRA components are reference-only and excluded from simulated totals (ADR-021, OQ-06).",
+  "effective_from": "2026-04-01",
+  "effective_to": null,
+  "rules": [
+    {
+      "rule_set": "eligibility",
+      "rule_code": "NF001",
+      "sequence": 1,
+      "name": "Scheduled Tribe Category",
+      "description": null,
+      "field_key": "profile.category",
+      "operator": "equals",
+      "expected_value": "ST",
+      "severity": "mandatory",
+      "failure_result": "manual_review",
+      "applies_when": null,
+      "pass_message": null,
+      "fail_message": "ST status must be verified from the competent authority's certificate.",
+      "missing_message": null,
+      "source_reference": "MoTA Revised Guidelines of National Fellowship Scheme for Higher Education of Scheduled Tribe Students (applicable from selection year 2026-27) §3.2 - Eligibility conditions p.2",
+      "notes": null,
+      "policy_sources": null,
+      "is_active": true
+    },
+    {
+      "rule_set": "eligibility",
+      "rule_code": "NF002",
+      "sequence": 2,
+      "name": "Community in Notified ST List",
+      "description": null,
+      "field_key": "derived.tribe_listed_for_domicile",
+      "operator": "equals",
+      "expected_value": true,
+      "severity": "mandatory",
+      "failure_result": "manual_review",
+      "applies_when": null,
+      "pass_message": null,
+      "fail_message": "Community name must match the notified list.",
+      "missing_message": null,
+      "source_reference": "MoTA Revised Guidelines of National Fellowship Scheme for Higher Education of Scheduled Tribe Students (applicable from selection year 2026-27) §4.3(ii) and Annexure A p.4",
+      "notes": "Mapped to derived notified-ST-list fact; MISSING until an official list is seeded (OQ-10).",
+      "policy_sources": null,
+      "is_active": true
+    },
+    {
+      "rule_set": "eligibility",
+      "rule_code": "NF003",
+      "sequence": 3,
+      "name": "Post-Graduation Marks (Portal Condition)",
+      "description": null,
+      "field_key": "form.pg_percentage",
+      "operator": "greater_than_or_equal",
+      "expected_value": 55,
+      "severity": "conditional",
+      "failure_result": "manual_review",
+      "applies_when": null,
+      "pass_message": null,
+      "fail_message": "The portal reports a 55% minimum in the final PG examination, but the revised guidelines do not state one. This is not a rejection: an officer will check.",
+      "missing_message": null,
+      "source_reference": "National Tribal Fellowship Portal, 2026-27 registration §Eligibility Criteria",
+      "notes": "OQ-05: needs official MoTA clarification. Never an automatic rejection. After clarification, change expected_value or failure_result in a new version, or deactivate the rule.",
+      "policy_sources": [
+        {
+          "source": "UMANG scheme information",
+          "position": "Minimum 55% marks in the final PG examination.",
+          "reference": "Reported by the project owner on 29 December 2026; portal text, not a guideline."
+        },
+        {
+          "source": "Revised NFST Guidelines, sections 3.2 and 4.3",
+          "position": "No minimum PG percentage is stated.",
+          "reference": "01_Scheme_Data/05_NFST official guideline, selection year 2026-27 onwards."
+        }
+      ],
+      "is_active": true
+    },
+    {
+      "rule_set": "eligibility",
+      "rule_code": "NF004",
+      "sequence": 4,
+      "name": "Qualifying Examination",
+      "description": null,
+      "field_key": "form.qualifying_exam",
+      "operator": "in",
+      "expected_value": [
+        "UGC_NET",
+        "CSIR_UGC_NET",
+        "GATE",
+        "ICAR_ASRB_NET",
+        "GPAT"
+      ],
+      "severity": "mandatory",
+      "failure_result": "fail",
+      "applies_when": null,
+      "pass_message": null,
+      "fail_message": "A listed qualifying examination is required.",
+      "missing_message": null,
+      "source_reference": "MoTA Revised Guidelines of National Fellowship Scheme for Higher Education of Scheduled Tribe Students (applicable from selection year 2026-27) §3.2 - Eligibility conditions p.2",
+      "notes": null,
+      "policy_sources": null,
+      "is_active": true
+    },
+    {
+      "rule_set": "eligibility",
+      "rule_code": "NF005",
+      "sequence": 5,
+      "name": "Age Limit",
+      "description": null,
+      "field_key": "derived.student_age_on_1_august",
+      "operator": "less_than_or_equal",
+      "expected_value": 36,
+      "severity": "mandatory",
+      "failure_result": "manual_review",
+      "applies_when": null,
+      "pass_message": null,
+      "fail_message": "Maximum age is 36 as on 1 August of the application year.",
+      "missing_message": null,
+      "source_reference": "MoTA Revised Guidelines of National Fellowship Scheme for Higher Education of Scheduled Tribe Students (applicable from selection year 2026-27) §3.3 - Age limit p.2",
+      "notes": "Age computed as full years on 1 August of the academic year's starting year; [Pending verification] portal cut-off (OQ-05).",
+      "policy_sources": null,
+      "is_active": true
+    },
+    {
+      "rule_set": "eligibility",
+      "rule_code": "NF006",
+      "sequence": 6,
+      "name": "Eligible Course",
+      "description": null,
+      "field_key": "form.course_level",
+      "operator": "in",
+      "expected_value": [
+        "PHD",
+        "MPHIL"
+      ],
+      "severity": "mandatory",
+      "failure_result": "fail",
+      "applies_when": null,
+      "pass_message": null,
+      "fail_message": "Only Ph.D / M.Phil (as per UGC norms) is covered.",
+      "missing_message": null,
+      "source_reference": "MoTA Revised Guidelines of National Fellowship Scheme for Higher Education of Scheduled Tribe Students (applicable from selection year 2026-27) §3 - Salient features p.1",
+      "notes": null,
+      "policy_sources": null,
+      "is_active": true
+    },
+    {
+      "rule_set": "eligibility",
+      "rule_code": "NF007",
+      "sequence": 7,
+      "name": "Regular Full-Time Study",
+      "description": null,
+      "field_key": "form.study_mode",
+      "operator": "equals",
+      "expected_value": "regular_full_time",
+      "severity": "mandatory",
+      "failure_result": "fail",
+      "applies_when": null,
+      "pass_message": null,
+      "fail_message": "Only regular full-time courses are covered.",
+      "missing_message": null,
+      "source_reference": "MoTA Revised Guidelines of National Fellowship Scheme for Higher Education of Scheduled Tribe Students (applicable from selection year 2026-27) §3.4 p.2",
+      "notes": null,
+      "policy_sources": null,
+      "is_active": true
+    },
+    {
+      "rule_set": "eligibility",
+      "rule_code": "NF008",
+      "sequence": 8,
+      "name": "Eligible Institution",
+      "description": null,
+      "field_key": "institution.recognition_status",
+      "operator": "in",
+      "expected_value": [
+        "ugc_2f",
+        "ugc_12b",
+        "deemed_section_3",
+        "government_funded",
+        "institute_of_national_importance"
+      ],
+      "severity": "mandatory",
+      "failure_result": "manual_review",
+      "applies_when": null,
+      "pass_message": null,
+      "fail_message": "Institution status must be verified.",
+      "missing_message": null,
+      "source_reference": "MoTA Revised Guidelines of National Fellowship Scheme for Higher Education of Scheduled Tribe Students (applicable from selection year 2026-27) §3.4 p.2",
+      "notes": null,
+      "policy_sources": null,
+      "is_active": true
+    },
+    {
+      "rule_set": "eligibility",
+      "rule_code": "NF009",
+      "sequence": 9,
+      "name": "Remaining Course Tenure",
+      "description": null,
+      "field_key": "form.years_since_admission",
+      "operator": "less_than",
+      "expected_value": 5,
+      "severity": "mandatory",
+      "failure_result": "fail",
+      "applies_when": {
+        "fact": "form.course_level",
+        "equals": "PHD"
+      },
+      "pass_message": null,
+      "fail_message": "No tenure remains after 5 years from admission.",
+      "missing_message": null,
+      "source_reference": "MoTA Revised Guidelines of National Fellowship Scheme for Higher Education of Scheduled Tribe Students (applicable from selection year 2026-27) §5.2 and 6.4 p.9",
+      "notes": null,
+      "policy_sources": null,
+      "is_active": true
+    },
+    {
+      "rule_set": "eligibility",
+      "rule_code": "NF009M",
+      "sequence": 10,
+      "name": "Remaining Course Tenure (M.Phil)",
+      "description": null,
+      "field_key": "form.years_since_admission",
+      "operator": "less_than",
+      "expected_value": 2,
+      "severity": "mandatory",
+      "failure_result": "fail",
+      "applies_when": {
+        "fact": "form.course_level",
+        "equals": "MPHIL"
+      },
+      "pass_message": null,
+      "fail_message": "No tenure remains: the fellowship covers 2 years for M.Phil.",
+      "missing_message": null,
+      "source_reference": "Revised NFST Guidelines section 3.1 p.1 (M.Phil 2 years; Ph.D 5 years)",
+      "notes": "M.Phil is covered only as per UGC norms.",
+      "policy_sources": null,
+      "is_active": true
+    },
+    {
+      "rule_set": "eligibility",
+      "rule_code": "NF010",
+      "sequence": 11,
+      "name": "Qualifying Exam Marksheet Valid",
+      "description": null,
+      "field_key": "documents.test_certificate",
+      "operator": "equals",
+      "expected_value": "valid",
+      "severity": "mandatory",
+      "failure_result": "manual_review",
+      "applies_when": null,
+      "pass_message": null,
+      "fail_message": "A valid marksheet and certificate are required.",
+      "missing_message": null,
+      "source_reference": "MoTA Revised Guidelines of National Fellowship Scheme for Higher Education of Scheduled Tribe Students (applicable from selection year 2026-27) §3.2 - Eligibility conditions p.2",
+      "notes": null,
+      "policy_sources": null,
+      "is_active": true
+    },
+    {
+      "rule_set": "eligibility",
+      "rule_code": "NF011",
+      "sequence": 12,
+      "name": "No Other Fellowship",
+      "description": null,
+      "field_key": "form.receiving_other_fellowship",
+      "operator": "equals",
+      "expected_value": false,
+      "severity": "mandatory",
+      "failure_result": "manual_review",
+      "applies_when": null,
+      "pass_message": null,
+      "fail_message": "Another fellowship for the same study is not allowed; scheme transfer (6.7) is possible once.",
+      "missing_message": null,
+      "source_reference": "MoTA Revised Guidelines of National Fellowship Scheme for Higher Education of Scheduled Tribe Students (applicable from selection year 2026-27) §3.6.1 Note 1 and 6.7 p.4",
+      "notes": null,
+      "policy_sources": null,
+      "is_active": true
+    },
+    {
+      "rule_set": "eligibility",
+      "rule_code": "NF012",
+      "sequence": 13,
+      "name": "Aadhaar Proof or Authentication",
+      "description": null,
+      "field_key": "form.aadhaar_consent",
+      "operator": "equals",
+      "expected_value": true,
+      "severity": "mandatory",
+      "failure_result": "manual_review",
+      "applies_when": null,
+      "pass_message": null,
+      "fail_message": "Aadhaar proof or authentication is required.",
+      "missing_message": null,
+      "source_reference": "MoTA Revised Guidelines of National Fellowship Scheme for Higher Education of Scheduled Tribe Students (applicable from selection year 2026-27) §4.2 Note p.4",
+      "notes": null,
+      "policy_sources": null,
+      "is_active": true
+    },
+    {
+      "rule_set": "eligibility",
+      "rule_code": "NF013",
+      "sequence": 14,
+      "name": "Bank Account Linked with Aadhaar",
+      "description": null,
+      "field_key": "profile.bank_aadhaar_linked",
+      "operator": "equals",
+      "expected_value": true,
+      "severity": "mandatory",
+      "failure_result": "manual_review",
+      "applies_when": null,
+      "pass_message": null,
+      "fail_message": "DBT needs an Aadhaar-linked active account.",
+      "missing_message": null,
+      "source_reference": "MoTA Revised Guidelines of National Fellowship Scheme for Higher Education of Scheduled Tribe Students (applicable from selection year 2026-27) §5.1 p.8",
+      "notes": null,
+      "policy_sources": null,
+      "is_active": true
+    },
+    {
+      "rule_set": "eligibility",
+      "rule_code": "NF014",
+      "sequence": 15,
+      "name": "NSP One Time Registration",
+      "description": null,
+      "field_key": "form.nsp_otr_done",
+      "operator": "equals",
+      "expected_value": true,
+      "severity": "mandatory",
+      "failure_result": "manual_review",
+      "applies_when": null,
+      "pass_message": null,
+      "fail_message": "OTR on the National Scholarship Portal is mandatory.",
+      "missing_message": null,
+      "source_reference": "MoTA Revised Guidelines of National Fellowship Scheme for Higher Education of Scheduled Tribe Students (applicable from selection year 2026-27) §4.3(ix) p.5",
+      "notes": null,
+      "policy_sources": null,
+      "is_active": true
+    },
+    {
+      "rule_set": "eligibility",
+      "rule_code": "NF015",
+      "sequence": 16,
+      "name": "Divyangjan Disability Percentage",
+      "description": null,
+      "field_key": "profile.disability_percent",
+      "operator": "greater_than_or_equal",
+      "expected_value": 40,
+      "severity": "conditional",
+      "failure_result": "manual_review",
+      "applies_when": {
+        "fact": "profile.disability_status",
+        "equals": true
+      },
+      "pass_message": null,
+      "fail_message": "Divyangjan claim needs at least 40% disability.",
+      "missing_message": null,
+      "source_reference": "MoTA Revised Guidelines of National Fellowship Scheme for Higher Education of Scheduled Tribe Students (applicable from selection year 2026-27) §3.2(ii) p.2",
+      "notes": null,
+      "policy_sources": null,
+      "is_active": true
+    },
+    {
+      "rule_set": "eligibility",
+      "rule_code": "NF016",
+      "sequence": 17,
+      "name": "No Income Ceiling",
+      "description": null,
+      "field_key": "profile.annual_income",
+      "operator": "not_evaluated",
+      "expected_value": null,
+      "severity": "conditional",
+      "failure_result": "not_applicable",
+      "applies_when": null,
+      "pass_message": null,
+      "fail_message": "The guidelines state no income criterion.",
+      "missing_message": null,
+      "source_reference": "MoTA Revised Guidelines of National Fellowship Scheme for Higher Education of Scheduled Tribe Students (applicable from selection year 2026-27) §3.2 p.2",
+      "notes": null,
+      "policy_sources": null,
+      "is_active": true
+    },
+    {
+      "rule_set": "renewal",
+      "rule_code": "NFR001",
+      "sequence": 1,
+      "name": "Previous Award Record",
+      "description": null,
+      "field_key": "form.award_record_exists",
+      "operator": "equals",
+      "expected_value": true,
+      "severity": "mandatory",
+      "failure_result": "manual_review",
+      "applies_when": null,
+      "pass_message": null,
+      "fail_message": "Renewal must link to an existing NFST award.",
+      "missing_message": null,
+      "source_reference": "Project-derived renewal rule from the research package continuation requirements (no official source object; [Pending verification])",
+      "notes": "Project rule derived from guideline continuation requirements. Project rule derived from guideline continuation requirements in the research package (no official source object).",
+      "policy_sources": null,
+      "is_active": true
+    },
+    {
+      "rule_set": "renewal",
+      "rule_code": "NFR002",
+      "sequence": 2,
+      "name": "Continuing Full-Time",
+      "description": null,
+      "field_key": "form.full_time_continuing",
+      "operator": "equals",
+      "expected_value": true,
+      "severity": "mandatory",
+      "failure_result": "manual_review",
+      "applies_when": null,
+      "pass_message": null,
+      "fail_message": "Scholar must continue full time.",
+      "missing_message": null,
+      "source_reference": "Project-derived renewal rule from the research package continuation requirements (no official source object; [Pending verification])",
+      "notes": "Project rule derived from guideline continuation requirements. Project rule derived from guideline continuation requirements in the research package (no official source object).",
+      "policy_sources": null,
+      "is_active": true
+    },
+    {
+      "rule_set": "renewal",
+      "rule_code": "NFR003",
+      "sequence": 3,
+      "name": "Quarterly Continuation Certificate",
+      "description": null,
+      "field_key": "documents.continuation_certificate",
+      "operator": "equals",
+      "expected_value": "verified",
+      "severity": "mandatory",
+      "failure_result": "manual_review",
+      "applies_when": null,
+      "pass_message": null,
+      "fail_message": "Continuation certificate is pending.",
+      "missing_message": null,
+      "source_reference": "Project-derived renewal rule from the research package continuation requirements (no official source object; [Pending verification])",
+      "notes": "Project rule derived from guideline continuation requirements. Project rule derived from guideline continuation requirements in the research package (no official source object).",
+      "policy_sources": null,
+      "is_active": true
+    },
+    {
+      "rule_set": "renewal",
+      "rule_code": "NFR004",
+      "sequence": 4,
+      "name": "Within Maximum Tenure",
+      "description": null,
+      "field_key": "form.years_completed",
+      "operator": "less_than",
+      "expected_value": 5,
+      "severity": "mandatory",
+      "failure_result": "fail",
+      "applies_when": {
+        "fact": "form.course_level",
+        "equals": "PHD"
+      },
+      "pass_message": null,
+      "fail_message": "Maximum tenure completed (5 years for Ph.D).",
+      "missing_message": null,
+      "source_reference": "Project-derived renewal rule from the research package continuation requirements (no official source object; [Pending verification])",
+      "notes": "Project rule derived from guideline continuation requirements. Project rule derived from guideline continuation requirements in the research package (no official source object).",
+      "policy_sources": null,
+      "is_active": true
+    },
+    {
+      "rule_set": "renewal",
+      "rule_code": "NFR004M",
+      "sequence": 5,
+      "name": "Within Maximum Tenure (M.Phil)",
+      "description": null,
+      "field_key": "form.years_completed",
+      "operator": "less_than",
+      "expected_value": 2,
+      "severity": "mandatory",
+      "failure_result": "fail",
+      "applies_when": {
+        "fact": "form.course_level",
+        "equals": "MPHIL"
+      },
+      "pass_message": null,
+      "fail_message": "No tenure remains: the fellowship covers 2 years for M.Phil.",
+      "missing_message": null,
+      "source_reference": "Revised NFST Guidelines section 3.1 p.1 (M.Phil 2 years; Ph.D 5 years)",
+      "notes": "M.Phil is covered only as per UGC norms.",
+      "policy_sources": null,
+      "is_active": true
+    },
+    {
+      "rule_set": "renewal",
+      "rule_code": "NFR005",
+      "sequence": 6,
+      "name": "Annual Progress Report",
+      "description": null,
+      "field_key": "documents.progress_report",
+      "operator": "equals",
+      "expected_value": "submitted",
+      "severity": "mandatory",
+      "failure_result": "manual_review",
+      "applies_when": null,
+      "pass_message": null,
+      "fail_message": "Yearly progress report is required.",
+      "missing_message": null,
+      "source_reference": "Project-derived renewal rule from the research package continuation requirements (no official source object; [Pending verification])",
+      "notes": "Project rule derived from guideline continuation requirements. Project rule derived from guideline continuation requirements in the research package (no official source object).",
+      "policy_sources": null,
+      "is_active": true
+    },
+    {
+      "rule_set": "renewal",
+      "rule_code": "NFR006",
+      "sequence": 7,
+      "name": "JRF to SRF Upgradation",
+      "description": null,
+      "field_key": "form.srf_upgradation",
+      "operator": "equals",
+      "expected_value": "completed",
+      "severity": "mandatory",
+      "failure_result": "manual_review",
+      "applies_when": {
+        "all": [
+          {
+            "fact": "form.course_level",
+            "equals": "PHD"
+          },
+          {
+            "fact": "form.years_completed",
+            "greater_than_or_equal": 2
+          }
+        ]
+      },
+      "pass_message": null,
+      "fail_message": "The higher rate applies for the remaining 3 years; upgradation is a tracked milestone.",
+      "missing_message": null,
+      "source_reference": "Project-derived renewal rule from the research package continuation requirements (no official source object; [Pending verification])",
+      "notes": "Project rule derived from guideline continuation requirements. Upgradation is due only after the first 2 years of a Ph.D (guideline section 3.6). Project rule derived from guideline continuation requirements in the research package (no official source object).",
+      "policy_sources": null,
+      "is_active": true
+    },
+    {
+      "rule_set": "renewal",
+      "rule_code": "NFR007",
+      "sequence": 8,
+      "name": "No Other Fellowship",
+      "description": null,
+      "field_key": "form.receiving_other_fellowship",
+      "operator": "equals",
+      "expected_value": false,
+      "severity": "mandatory",
+      "failure_result": "manual_review",
+      "applies_when": null,
+      "pass_message": null,
+      "fail_message": "Concurrent fellowship is not allowed.",
+      "missing_message": null,
+      "source_reference": "Project-derived renewal rule from the research package continuation requirements (no official source object; [Pending verification])",
+      "notes": "Project rule derived from guideline continuation requirements. Project rule derived from guideline continuation requirements in the research package (no official source object).",
+      "policy_sources": null,
+      "is_active": true
+    },
+    {
+      "rule_set": "renewal",
+      "rule_code": "NFR008",
+      "sequence": 9,
+      "name": "Thesis Not Yet Submitted",
+      "description": null,
+      "field_key": "form.thesis_submitted",
+      "operator": "equals",
+      "expected_value": false,
+      "severity": "mandatory",
+      "failure_result": "fail",
+      "applies_when": null,
+      "pass_message": null,
+      "fail_message": "Fellowship ends at thesis submission.",
+      "missing_message": null,
+      "source_reference": "Project-derived renewal rule from the research package continuation requirements (no official source object; [Pending verification])",
+      "notes": "Project rule derived from guideline continuation requirements. Project rule derived from guideline continuation requirements in the research package (no official source object).",
+      "policy_sources": null,
+      "is_active": true
+    },
+    {
+      "rule_set": "renewal",
+      "rule_code": "NFR009",
+      "sequence": 10,
+      "name": "Leave Within Limits",
+      "description": null,
+      "field_key": "form.leave_days_in_year",
+      "operator": "less_than_or_equal",
+      "expected_value": 30,
+      "severity": "mandatory",
+      "failure_result": "manual_review",
+      "applies_when": null,
+      "pass_message": null,
+      "fail_message": "Leave beyond limits needs review.",
+      "missing_message": null,
+      "source_reference": "Project-derived renewal rule from the research package continuation requirements (no official source object; [Pending verification])",
+      "notes": "Project rule derived from guideline continuation requirements. Project rule derived from guideline continuation requirements in the research package (no official source object).",
+      "policy_sources": null,
+      "is_active": true
+    },
+    {
+      "rule_set": "renewal",
+      "rule_code": "NFR010",
+      "sequence": 11,
+      "name": "Claim Within Time Limit",
+      "description": null,
+      "field_key": "form.claim_age_years",
+      "operator": "less_than_or_equal",
+      "expected_value": 2,
+      "severity": "mandatory",
+      "failure_result": "fail",
+      "applies_when": null,
+      "pass_message": null,
+      "fail_message": "Claims older than 2 years are not admissible.",
+      "missing_message": null,
+      "source_reference": "Project-derived renewal rule from the research package continuation requirements (no official source object; [Pending verification])",
+      "notes": "Project rule derived from guideline continuation requirements. Project rule derived from guideline continuation requirements in the research package (no official source object).",
+      "policy_sources": null,
+      "is_active": true
+    }
+  ],
+  "form_fields": {
+    "fresh": [
+      {
+        "field_key": "form.course_level",
+        "section": "academic",
+        "label": "Course",
+        "input_type": "select",
+        "required": true,
+        "options": [
+          {
+            "value": "PHD",
+            "label": "Ph.D"
+          },
+          {
+            "value": "MPHIL",
+            "label": "M.Phil"
+          }
+        ],
+        "validation": null,
+        "help_text": null,
+        "is_active": true,
+        "sequence": 1
+      },
+      {
+        "field_key": "form.study_mode",
+        "section": "academic",
+        "label": "Study mode",
+        "input_type": "select",
+        "required": true,
+        "options": [
+          {
+            "value": "regular_full_time",
+            "label": "Regular, full-time"
+          },
+          {
+            "value": "part_time",
+            "label": "Part-time"
+          }
+        ],
+        "validation": null,
+        "help_text": null,
+        "is_active": true,
+        "sequence": 2
+      },
+      {
+        "field_key": "form.pg_percentage",
+        "section": "academic",
+        "label": "Post-graduation percentage",
+        "input_type": "number",
+        "required": true,
+        "options": null,
+        "validation": {
+          "min": 0,
+          "max": 100
+        },
+        "help_text": "Enter the percentage. If your marks are in CGPA or grades, use the conversion certificate.",
+        "is_active": true,
+        "sequence": 3
+      },
+      {
+        "field_key": "form.pg_marks_reported_as_cgpa",
+        "section": "academic",
+        "label": "Are your PG marks given as CGPA or grades?",
+        "input_type": "checkbox",
+        "required": true,
+        "options": null,
+        "validation": null,
+        "help_text": null,
+        "is_active": true,
+        "sequence": 4
+      },
+      {
+        "field_key": "form.qualifying_exam",
+        "section": "academic",
+        "label": "Qualifying examination",
+        "input_type": "select",
+        "required": true,
+        "options": [
+          {
+            "value": "UGC_NET",
+            "label": "UGC-NET"
+          },
+          {
+            "value": "CSIR_UGC_NET",
+            "label": "CSIR-UGC NET"
+          },
+          {
+            "value": "GATE",
+            "label": "GATE"
+          },
+          {
+            "value": "ICAR_ASRB_NET",
+            "label": "ICAR ASRB NET"
+          },
+          {
+            "value": "GPAT",
+            "label": "GPAT"
+          }
+        ],
+        "validation": null,
+        "help_text": null,
+        "is_active": true,
+        "sequence": 5
+      },
+      {
+        "field_key": "form.admission_date",
+        "section": "academic",
+        "label": "Date of admission",
+        "input_type": "date",
+        "required": true,
+        "options": null,
+        "validation": null,
+        "help_text": null,
+        "is_active": true,
+        "sequence": 6
+      },
+      {
+        "field_key": "form.years_since_admission",
+        "section": "academic",
+        "label": "Completed years since admission",
+        "input_type": "number",
+        "required": true,
+        "options": null,
+        "validation": {
+          "min": 0,
+          "max": 20
+        },
+        "help_text": "Enter 0 if you joined less than a year ago.",
+        "is_active": true,
+        "sequence": 7
+      },
+      {
+        "field_key": "form.stream",
+        "section": "academic",
+        "label": "Stream",
+        "input_type": "radio",
+        "required": true,
+        "options": [
+          {
+            "value": "hss",
+            "label": "Humanities and Social Sciences"
+          },
+          {
+            "value": "sci",
+            "label": "Science, Engineering and Technology"
+          }
+        ],
+        "validation": null,
+        "help_text": "HSS = Humanities/Social Sciences; SCI = Science/Engineering/Technology.",
+        "is_active": true,
+        "sequence": 8
+      },
+      {
+        "field_key": "form.award_stage",
+        "section": "benefits",
+        "label": "Award stage",
+        "input_type": "radio",
+        "required": true,
+        "options": [
+          {
+            "value": "JRF",
+            "label": "JRF"
+          },
+          {
+            "value": "SRF",
+            "label": "SRF"
+          }
+        ],
+        "validation": null,
+        "help_text": "Ph.D: JRF for the first 2 years, SRF for the remaining tenure. M.Phil: choose JRF.",
+        "is_active": true,
+        "sequence": 9
+      },
+      {
+        "field_key": "form.receiving_other_fellowship",
+        "section": "declarations",
+        "label": "Do you receive any other fellowship?",
+        "input_type": "checkbox",
+        "required": true,
+        "options": null,
+        "validation": null,
+        "help_text": null,
+        "is_active": true,
+        "sequence": 10
+      },
+      {
+        "field_key": "form.aadhaar_consent",
+        "section": "declarations",
+        "label": "Do you consent to Aadhaar being used for verification?",
+        "input_type": "checkbox",
+        "required": true,
+        "options": null,
+        "validation": null,
+        "help_text": "This prototype never asks for your Aadhaar number.",
+        "is_active": true,
+        "sequence": 11
+      },
+      {
+        "field_key": "form.nsp_otr_done",
+        "section": "declarations",
+        "label": "Have you completed One Time Registration on the National Scholarship Portal?",
+        "input_type": "checkbox",
+        "required": true,
+        "options": null,
+        "validation": null,
+        "help_text": null,
+        "is_active": true,
+        "sequence": 12
+      },
+      {
+        "field_key": "form.disability_claimed",
+        "section": "declarations",
+        "label": "Are you claiming Divyangjan (disability) benefits?",
+        "input_type": "checkbox",
+        "required": true,
+        "options": null,
+        "validation": null,
+        "help_text": "Requires valid disability certificate (40% or more); enables escort/reader assistance and disability certificate slot.",
+        "is_active": true,
+        "sequence": 13
+      },
+      {
+        "field_key": "form.pvtg_claimed",
+        "section": "declarations",
+        "label": "Do you belong to a Particularly Vulnerable Tribal Group (PVTG)?",
+        "input_type": "checkbox",
+        "required": true,
+        "options": null,
+        "validation": null,
+        "help_text": null,
+        "is_active": true,
+        "sequence": 14
+      }
+    ],
+    "renewal": [
+      {
+        "field_key": "form.award_record_exists",
+        "section": "renewal",
+        "label": "Do you already hold an NFST award?",
+        "input_type": "checkbox",
+        "required": true,
+        "options": null,
+        "validation": null,
+        "help_text": null,
+        "is_active": true,
+        "sequence": 1
+      },
+      {
+        "field_key": "form.course_level",
+        "section": "academic",
+        "label": "Course",
+        "input_type": "select",
+        "required": true,
+        "options": [
+          {
+            "value": "PHD",
+            "label": "Ph.D"
+          },
+          {
+            "value": "MPHIL",
+            "label": "M.Phil"
+          }
+        ],
+        "validation": null,
+        "help_text": null,
+        "is_active": true,
+        "sequence": 2
+      },
+      {
+        "field_key": "form.stream",
+        "section": "academic",
+        "label": "Stream",
+        "input_type": "radio",
+        "required": true,
+        "options": [
+          {
+            "value": "hss",
+            "label": "Humanities and Social Sciences"
+          },
+          {
+            "value": "sci",
+            "label": "Science, Engineering and Technology"
+          }
+        ],
+        "validation": null,
+        "help_text": null,
+        "is_active": true,
+        "sequence": 3
+      },
+      {
+        "field_key": "form.award_stage",
+        "section": "benefits",
+        "label": "Award stage",
+        "input_type": "radio",
+        "required": true,
+        "options": [
+          {
+            "value": "JRF",
+            "label": "JRF"
+          },
+          {
+            "value": "SRF",
+            "label": "SRF"
+          }
+        ],
+        "validation": null,
+        "help_text": null,
+        "is_active": true,
+        "sequence": 4
+      },
+      {
+        "field_key": "form.full_time_continuing",
+        "section": "academic",
+        "label": "Are you continuing regular full-time study?",
+        "input_type": "checkbox",
+        "required": true,
+        "options": null,
+        "validation": null,
+        "help_text": null,
+        "is_active": true,
+        "sequence": 5
+      },
+      {
+        "field_key": "form.years_completed",
+        "section": "academic",
+        "label": "Years of the fellowship completed",
+        "input_type": "number",
+        "required": true,
+        "options": null,
+        "validation": {
+          "min": 0,
+          "max": 20
+        },
+        "help_text": null,
+        "is_active": true,
+        "sequence": 6
+      },
+      {
+        "field_key": "form.srf_upgradation",
+        "section": "academic",
+        "label": "JRF to SRF upgradation",
+        "input_type": "select",
+        "required": true,
+        "options": [
+          {
+            "value": "completed",
+            "label": "Completed"
+          },
+          {
+            "value": "pending",
+            "label": "Pending"
+          },
+          {
+            "value": "not_applicable",
+            "label": "Not applicable"
+          }
+        ],
+        "validation": null,
+        "help_text": null,
+        "is_active": true,
+        "sequence": 7
+      },
+      {
+        "field_key": "form.thesis_submitted",
+        "section": "academic",
+        "label": "Have you submitted your thesis?",
+        "input_type": "checkbox",
+        "required": true,
+        "options": null,
+        "validation": null,
+        "help_text": null,
+        "is_active": true,
+        "sequence": 8
+      },
+      {
+        "field_key": "form.leave_days_in_year",
+        "section": "academic",
+        "label": "Leave taken this year (days)",
+        "input_type": "number",
+        "required": true,
+        "options": null,
+        "validation": {
+          "min": 0,
+          "max": 366
+        },
+        "help_text": "Enter 0 if you took no leave.",
+        "is_active": true,
+        "sequence": 9
+      },
+      {
+        "field_key": "form.claim_age_years",
+        "section": "claims",
+        "label": "How old is this claim (years)?",
+        "input_type": "number",
+        "required": true,
+        "options": null,
+        "validation": {
+          "min": 0,
+          "max": 20
+        },
+        "help_text": "Enter 0 for the current year.",
+        "is_active": true,
+        "sequence": 10
+      },
+      {
+        "field_key": "form.receiving_other_fellowship",
+        "section": "declarations",
+        "label": "Do you receive any other fellowship?",
+        "input_type": "checkbox",
+        "required": true,
+        "options": null,
+        "validation": null,
+        "help_text": null,
+        "is_active": true,
+        "sequence": 11
+      },
+      {
+        "field_key": "form.hra_claimed",
+        "section": "benefits",
+        "label": "Are you claiming House Rent Allowance (HRA)?",
+        "input_type": "checkbox",
+        "required": true,
+        "options": null,
+        "validation": null,
+        "help_text": "Requires HRA certificate (Annexure V); HRA is a reference-only component.",
+        "is_active": true,
+        "sequence": 12
+      },
+      {
+        "field_key": "form.contingency_claimed",
+        "section": "benefits",
+        "label": "Are you claiming contingency?",
+        "input_type": "checkbox",
+        "required": true,
+        "options": null,
+        "validation": null,
+        "help_text": "Requires contingency claim (Annexure VI) with bills; reference-only component.",
+        "is_active": true,
+        "sequence": 13
+      }
+    ]
+  },
+  "document_requirements": [
+    {
+      "application_type": "fresh",
+      "slot_key": "aadhaar_details",
+      "label": "Aadhaar Details",
+      "description": "To verify details from the Aadhaar Details.",
+      "requirement_type": "mandatory",
+      "condition": null,
+      "accepted_formats": [
+        "pdf"
+      ],
+      "max_size_mb": 5,
+      "expected_document_type": "identity_document",
+      "sequence": 1,
+      "ai_validation_policy": {
+        "role": "advisory_only",
+        "authenticity_proof": false,
+        "human_verification_required": true
+      },
+      "source_reference": "NFST required_documents.json NFDOC001 (revised guidelines 2026-27; [Pending verification] OQ-07)",
+      "is_active": true
+    },
+    {
+      "application_type": "fresh",
+      "slot_key": "dob_proof",
+      "label": "Class 10 / Birth Certificate",
+      "description": "To verify details from the Class 10 / Birth Certificate.",
+      "requirement_type": "mandatory",
+      "condition": null,
+      "accepted_formats": [
+        "pdf"
+      ],
+      "max_size_mb": 5,
+      "expected_document_type": "date_of_birth_proof",
+      "sequence": 2,
+      "ai_validation_policy": {
+        "role": "advisory_only",
+        "authenticity_proof": false,
+        "human_verification_required": true
+      },
+      "source_reference": "NFST required_documents.json NFDOC002 (revised guidelines 2026-27; [Pending verification] OQ-07)",
+      "is_active": true
+    },
+    {
+      "application_type": "fresh",
+      "slot_key": "st_certificate",
+      "label": "ST Certificate",
+      "description": "To verify details from the ST Certificate.",
+      "requirement_type": "mandatory",
+      "condition": null,
+      "accepted_formats": [
+        "pdf"
+      ],
+      "max_size_mb": 5,
+      "expected_document_type": "st_caste_certificate",
+      "sequence": 3,
+      "ai_validation_policy": {
+        "role": "advisory_only",
+        "authenticity_proof": false,
+        "human_verification_required": true
+      },
+      "source_reference": "NFST required_documents.json NFDOC003 (revised guidelines 2026-27; [Pending verification] OQ-07)",
+      "is_active": true
+    },
+    {
+      "application_type": "fresh",
+      "slot_key": "pg_marksheet",
+      "label": "Post-Graduation / Graduation Marksheet",
+      "description": "To verify details from the Post-Graduation / Graduation Marksheet.",
+      "requirement_type": "mandatory",
+      "condition": null,
+      "accepted_formats": [
+        "pdf"
+      ],
+      "max_size_mb": 5,
+      "expected_document_type": "pg_marksheet",
+      "sequence": 4,
+      "ai_validation_policy": {
+        "role": "advisory_only",
+        "authenticity_proof": false,
+        "human_verification_required": true
+      },
+      "source_reference": "NFST required_documents.json NFDOC004 (revised guidelines 2026-27; [Pending verification] OQ-07)",
+      "is_active": true
+    },
+    {
+      "application_type": "fresh",
+      "slot_key": "admission_certificate",
+      "label": "Admission/Joining and Bonafide Certificate",
+      "description": "To verify details from the Admission/Joining and Bonafide Certificate.",
+      "requirement_type": "mandatory",
+      "condition": null,
+      "accepted_formats": [
+        "pdf"
+      ],
+      "max_size_mb": 5,
+      "expected_document_type": "admission_certificate",
+      "sequence": 5,
+      "ai_validation_policy": {
+        "role": "advisory_only",
+        "authenticity_proof": false,
+        "human_verification_required": true
+      },
+      "source_reference": "NFST required_documents.json NFDOC005 (revised guidelines 2026-27; [Pending verification] OQ-07)",
+      "is_active": true
+    },
+    {
+      "application_type": "fresh",
+      "slot_key": "test_certificate",
+      "label": "Qualifying Examination Marksheet and Certificate",
+      "description": "To verify details from the Qualifying Examination Marksheet and Certificate.",
+      "requirement_type": "mandatory",
+      "condition": null,
+      "accepted_formats": [
+        "pdf"
+      ],
+      "max_size_mb": 5,
+      "expected_document_type": "qualifying_test_certificate",
+      "sequence": 6,
+      "ai_validation_policy": {
+        "role": "advisory_only",
+        "authenticity_proof": false,
+        "human_verification_required": true
+      },
+      "source_reference": "NFST required_documents.json NFDOC006 (revised guidelines 2026-27; [Pending verification] OQ-07)",
+      "is_active": true
+    },
+    {
+      "application_type": "fresh",
+      "slot_key": "photograph",
+      "label": "Profile Photograph",
+      "description": "To verify details from the Profile Photograph.",
+      "requirement_type": "mandatory",
+      "condition": null,
+      "accepted_formats": [
+        "jpg",
+        "jpeg"
+      ],
+      "max_size_mb": 5,
+      "expected_document_type": "photograph",
+      "sequence": 7,
+      "ai_validation_policy": {
+        "role": "advisory_only",
+        "authenticity_proof": false,
+        "human_verification_required": true
+      },
+      "source_reference": "NFST required_documents.json NFDOC007 (revised guidelines 2026-27; [Pending verification] OQ-07)",
+      "is_active": true
+    },
+    {
+      "application_type": "fresh",
+      "slot_key": "disability_certificate",
+      "label": "Disability Certificate",
+      "description": "To verify details from the Disability Certificate.",
+      "requirement_type": "conditional",
+      "condition": {
+        "fact": "form.disability_claimed",
+        "equals": true
+      },
+      "accepted_formats": [
+        "pdf"
+      ],
+      "max_size_mb": 5,
+      "expected_document_type": "disability_certificate",
+      "sequence": 8,
+      "ai_validation_policy": {
+        "role": "advisory_only",
+        "authenticity_proof": false,
+        "human_verification_required": true
+      },
+      "source_reference": "NFST required_documents.json NFDOC008 (revised guidelines 2026-27; [Pending verification] OQ-07)",
+      "is_active": true
+    },
+    {
+      "application_type": "fresh",
+      "slot_key": "pvtg_certificate",
+      "label": "PVTG Certificate",
+      "description": "To verify details from the PVTG Certificate.",
+      "requirement_type": "conditional",
+      "condition": {
+        "fact": "form.pvtg_claimed",
+        "equals": true
+      },
+      "accepted_formats": [
+        "pdf"
+      ],
+      "max_size_mb": 5,
+      "expected_document_type": "pvtg_certificate",
+      "sequence": 9,
+      "ai_validation_policy": {
+        "role": "advisory_only",
+        "authenticity_proof": false,
+        "human_verification_required": true
+      },
+      "source_reference": "NFST required_documents.json NFDOC009 (revised guidelines 2026-27; [Pending verification] OQ-07)",
+      "is_active": true
+    },
+    {
+      "application_type": "fresh",
+      "slot_key": "grade_conversion_certificate",
+      "label": "CGPA Conversion Certificate",
+      "description": "To verify details from the CGPA Conversion Certificate.",
+      "requirement_type": "conditional",
+      "condition": {
+        "fact": "form.pg_marks_reported_as_cgpa",
+        "equals": true
+      },
+      "accepted_formats": [
+        "pdf"
+      ],
+      "max_size_mb": 5,
+      "expected_document_type": "grade_conversion_certificate",
+      "sequence": 10,
+      "ai_validation_policy": {
+        "role": "advisory_only",
+        "authenticity_proof": false,
+        "human_verification_required": true
+      },
+      "source_reference": "NFST required_documents.json NFDOC010 (revised guidelines 2026-27; [Pending verification] OQ-07)",
+      "is_active": true
+    },
+    {
+      "application_type": "fresh",
+      "slot_key": "nsp_otr",
+      "label": "NSP One Time Registration",
+      "description": "To verify details from the NSP One Time Registration.",
+      "requirement_type": "mandatory",
+      "condition": null,
+      "accepted_formats": [
+        "pdf"
+      ],
+      "max_size_mb": 5,
+      "expected_document_type": "nsp_otr",
+      "sequence": 11,
+      "ai_validation_policy": {
+        "role": "advisory_only",
+        "authenticity_proof": false,
+        "human_verification_required": true
+      },
+      "source_reference": "NFST required_documents.json NFDOC011 (revised guidelines 2026-27; [Pending verification] OQ-07)",
+      "is_active": true
+    },
+    {
+      "application_type": "renewal",
+      "slot_key": "previous_application_reference",
+      "label": "Previous application / award reference",
+      "description": "Link to the award. Project workflow requirement.",
+      "requirement_type": "mandatory",
+      "condition": null,
+      "accepted_formats": [
+        "pdf",
+        "jpg",
+        "jpeg"
+      ],
+      "max_size_mb": 5,
+      "expected_document_type": "application_reference",
+      "sequence": 101,
+      "ai_validation_policy": {
+        "role": "advisory_only",
+        "authenticity_proof": false,
+        "human_verification_required": true
+      },
+      "source_reference": "NFST required_documents.json renewal_application_documents.previous_application_reference ([Pending verification] OQ-07)",
+      "is_active": true
+    },
+    {
+      "application_type": "renewal",
+      "slot_key": "joining_report",
+      "label": "Joining Report (Annexure II)",
+      "description": "One-time document from University with joining report. Annexure numbering [Pending verification] OQ-07.",
+      "requirement_type": "mandatory",
+      "condition": null,
+      "accepted_formats": [
+        "pdf",
+        "jpg",
+        "jpeg"
+      ],
+      "max_size_mb": 5,
+      "expected_document_type": "joining_report",
+      "sequence": 102,
+      "ai_validation_policy": {
+        "role": "advisory_only",
+        "authenticity_proof": false,
+        "human_verification_required": true
+      },
+      "source_reference": "NFST required_documents.json renewal_application_documents.joining_report ([Pending verification] OQ-07)",
+      "is_active": true
+    },
+    {
+      "application_type": "renewal",
+      "slot_key": "undertaking",
+      "label": "Undertaking (Annexure III)",
+      "description": "One-time declaration of other benefits from Scholar. [Pending verification] OQ-07.",
+      "requirement_type": "mandatory",
+      "condition": null,
+      "accepted_formats": [
+        "pdf",
+        "jpg",
+        "jpeg"
+      ],
+      "max_size_mb": 5,
+      "expected_document_type": "undertaking",
+      "sequence": 103,
+      "ai_validation_policy": {
+        "role": "advisory_only",
+        "authenticity_proof": false,
+        "human_verification_required": true
+      },
+      "source_reference": "NFST required_documents.json renewal_application_documents.undertaking ([Pending verification] OQ-07)",
+      "is_active": true
+    },
+    {
+      "application_type": "renewal",
+      "slot_key": "continuation_certificate",
+      "label": "Continuation Certificate (Annexure IV)",
+      "description": "Quarterly certificate from University; upload by 10 Jul, 10 Oct, 10 Jan, 10 Apr. [Pending verification] OQ-07.",
+      "requirement_type": "mandatory",
+      "condition": null,
+      "accepted_formats": [
+        "pdf",
+        "jpg",
+        "jpeg"
+      ],
+      "max_size_mb": 5,
+      "expected_document_type": "continuation_certificate",
+      "sequence": 104,
+      "ai_validation_policy": {
+        "role": "advisory_only",
+        "authenticity_proof": false,
+        "human_verification_required": true
+      },
+      "source_reference": "NFST required_documents.json renewal_application_documents.continuation_certificate ([Pending verification] OQ-07)",
+      "is_active": true
+    },
+    {
+      "application_type": "renewal",
+      "slot_key": "progress_report",
+      "label": "Progress Report (Annexure VII)",
+      "description": "Yearly progress report from Scholar and supervisor. [Pending verification] OQ-07.",
+      "requirement_type": "mandatory",
+      "condition": null,
+      "accepted_formats": [
+        "pdf",
+        "jpg",
+        "jpeg"
+      ],
+      "max_size_mb": 5,
+      "expected_document_type": "progress_report",
+      "sequence": 105,
+      "ai_validation_policy": {
+        "role": "advisory_only",
+        "authenticity_proof": false,
+        "human_verification_required": true
+      },
+      "source_reference": "NFST required_documents.json renewal_application_documents.progress_report ([Pending verification] OQ-07)",
+      "is_active": true
+    },
+    {
+      "application_type": "renewal",
+      "slot_key": "hra_certificate",
+      "label": "HRA Certificate (Annexure V)",
+      "description": "Required when HRA is claimed. [Pending verification] OQ-07.",
+      "requirement_type": "conditional",
+      "condition": {
+        "fact": "form.hra_claimed",
+        "equals": true
+      },
+      "accepted_formats": [
+        "pdf",
+        "jpg",
+        "jpeg"
+      ],
+      "max_size_mb": 5,
+      "expected_document_type": "hra_certificate",
+      "sequence": 106,
+      "ai_validation_policy": {
+        "role": "advisory_only",
+        "authenticity_proof": false,
+        "human_verification_required": true
+      },
+      "source_reference": "NFST required_documents.json renewal_application_documents.hra_certificate ([Pending verification] OQ-07)",
+      "is_active": true
+    },
+    {
+      "application_type": "renewal",
+      "slot_key": "contingency_claim",
+      "label": "Contingency Claim with bills (Annexure VI)",
+      "description": "Required when contingency is claimed; Scholar and HoD. [Pending verification] OQ-07.",
+      "requirement_type": "conditional",
+      "condition": {
+        "fact": "form.contingency_claimed",
+        "equals": true
+      },
+      "accepted_formats": [
+        "pdf",
+        "jpg",
+        "jpeg"
+      ],
+      "max_size_mb": 5,
+      "expected_document_type": "contingency_claim",
+      "sequence": 107,
+      "ai_validation_policy": {
+        "role": "advisory_only",
+        "authenticity_proof": false,
+        "human_verification_required": true
+      },
+      "source_reference": "NFST required_documents.json renewal_application_documents.contingency_claim ([Pending verification] OQ-07)",
+      "is_active": true
+    },
+    {
+      "application_type": "renewal",
+      "slot_key": "completion_details",
+      "label": "Completion Details (Annexure VIII/IX + thesis)",
+      "description": "Required at completion; Scholar and University. Condition here uses thesis submission; verify exact trigger.",
+      "requirement_type": "conditional",
+      "condition": {
+        "fact": "form.thesis_submitted",
+        "equals": true
+      },
+      "accepted_formats": [
+        "pdf",
+        "jpg",
+        "jpeg"
+      ],
+      "max_size_mb": 5,
+      "expected_document_type": "completion_details",
+      "sequence": 108,
+      "ai_validation_policy": {
+        "role": "advisory_only",
+        "authenticity_proof": false,
+        "human_verification_required": true
+      },
+      "source_reference": "NFST required_documents.json renewal_application_documents.completion_details ([Pending verification] OQ-07)",
+      "is_active": true
+    }
+  ],
+  "benefit_components": [
+    {
+      "component_key": "nfst_jrf_fellowship",
+      "label": "Fellowship — JRF (₹37,000 × 12 months; Ph.D first 2 years, M.Phil throughout)",
+      "calc_kind": "per_month_fixed",
+      "applies_to": {
+        "any": [
+          {
+            "fact": "form.award_stage",
+            "equals": "JRF"
+          },
+          {
+            "fact": "form.course_level",
+            "equals": "MPHIL"
+          }
+        ]
+      },
+      "rate": 37000,
+      "months": 12,
+      "params": {
+        "stage": "JRF",
+        "tenure_years": 2
+      },
+      "is_additive": true,
+      "reference_note": null,
+      "source_reference": "Revised NFST Guidelines (selection year 2026-27; rates from 1 Apr 2026) §3.6 p3, p8; scholarship_amounts.csv / payment_rules.json",
+      "sequence": 1,
+      "is_active": true
+    },
+    {
+      "component_key": "nfst_srf_fellowship",
+      "label": "Fellowship — SRF (₹42,000 × 12 months; Ph.D remaining tenure)",
+      "calc_kind": "per_month_fixed",
+      "applies_to": {
+        "all": [
+          {
+            "fact": "form.award_stage",
+            "equals": "SRF"
+          },
+          {
+            "fact": "form.course_level",
+            "equals": "PHD"
+          }
+        ]
+      },
+      "rate": 42000,
+      "months": 12,
+      "params": {
+        "stage": "SRF"
+      },
+      "is_additive": true,
+      "reference_note": null,
+      "source_reference": "Revised NFST Guidelines (selection year 2026-27; rates from 1 Apr 2026) §3.6 p3, p8; scholarship_amounts.csv / payment_rules.json",
+      "sequence": 2,
+      "is_active": true
+    },
+    {
+      "component_key": "nfst_contingency_jrf_hss",
+      "label": "Contingency — JRF Humanities/Social Sciences (reference ₹10,000)",
+      "calc_kind": "reference_only",
+      "applies_to": {
+        "all": [
+          {
+            "fact": "form.award_stage",
+            "equals": "JRF"
+          },
+          {
+            "fact": "form.stream",
+            "equals": "hss"
+          }
+        ]
+      },
+      "rate": null,
+      "months": null,
+      "params": {
+        "stage": "JRF",
+        "stream": "hss",
+        "basis": "As per UGC rates; reference amount"
+      },
+      "is_additive": false,
+      "reference_note": "UGC reference ceiling; actual bills or ceiling, whichever lower. Excluded from simulated total (ADR-021, OQ-06).",
+      "source_reference": "Revised NFST Guidelines (selection year 2026-27; rates from 1 Apr 2026) §3.6 p3, p8; scholarship_amounts.csv / payment_rules.json",
+      "sequence": 3,
+      "is_active": true
+    },
+    {
+      "component_key": "nfst_contingency_srf_hss",
+      "label": "Contingency — SRF Humanities/Social Sciences (reference ₹20,500)",
+      "calc_kind": "reference_only",
+      "applies_to": {
+        "all": [
+          {
+            "fact": "form.award_stage",
+            "equals": "SRF"
+          },
+          {
+            "fact": "form.stream",
+            "equals": "hss"
+          }
+        ]
+      },
+      "rate": null,
+      "months": null,
+      "params": {
+        "stage": "SRF",
+        "stream": "hss",
+        "basis": "As per UGC rates; reference amount"
+      },
+      "is_additive": false,
+      "reference_note": "UGC reference ceiling; actual bills or ceiling, whichever lower. Excluded from simulated total (ADR-021, OQ-06).",
+      "source_reference": "Revised NFST Guidelines (selection year 2026-27; rates from 1 Apr 2026) §3.6 p3, p8; scholarship_amounts.csv / payment_rules.json",
+      "sequence": 4,
+      "is_active": true
+    },
+    {
+      "component_key": "nfst_contingency_jrf_sci",
+      "label": "Contingency — JRF Science/Engineering/Technology (reference ₹12,000)",
+      "calc_kind": "reference_only",
+      "applies_to": {
+        "all": [
+          {
+            "fact": "form.award_stage",
+            "equals": "JRF"
+          },
+          {
+            "fact": "form.stream",
+            "equals": "sci"
+          }
+        ]
+      },
+      "rate": null,
+      "months": null,
+      "params": {
+        "stage": "JRF",
+        "stream": "sci",
+        "basis": "As per UGC rates; reference amount"
+      },
+      "is_additive": false,
+      "reference_note": "UGC reference ceiling; actual bills or ceiling, whichever lower. Excluded from simulated total (ADR-021, OQ-06).",
+      "source_reference": "Revised NFST Guidelines (selection year 2026-27; rates from 1 Apr 2026) §3.6 p3, p8; scholarship_amounts.csv / payment_rules.json",
+      "sequence": 5,
+      "is_active": true
+    },
+    {
+      "component_key": "nfst_contingency_srf_sci",
+      "label": "Contingency — SRF Science/Engineering/Technology (reference ₹25,000)",
+      "calc_kind": "reference_only",
+      "applies_to": {
+        "all": [
+          {
+            "fact": "form.award_stage",
+            "equals": "SRF"
+          },
+          {
+            "fact": "form.stream",
+            "equals": "sci"
+          }
+        ]
+      },
+      "rate": null,
+      "months": null,
+      "params": {
+        "stage": "SRF",
+        "stream": "sci",
+        "basis": "As per UGC rates; reference amount"
+      },
+      "is_additive": false,
+      "reference_note": "UGC reference ceiling; actual bills or ceiling, whichever lower. Excluded from simulated total (ADR-021, OQ-06).",
+      "source_reference": "Revised NFST Guidelines (selection year 2026-27; rates from 1 Apr 2026) §3.6 p3, p8; scholarship_amounts.csv / payment_rules.json",
+      "sequence": 6,
+      "is_active": true
+    },
+    {
+      "component_key": "nfst_escort_reader",
+      "label": "Escort/Reader Assistance — Divyangjan (₹2,000 × 12 months)",
+      "calc_kind": "per_month_fixed",
+      "applies_to": {
+        "all": [
+          {
+            "fact": "form.disability_claimed",
+            "equals": true
+          },
+          {
+            "fact": "documents.disability_certificate",
+            "equals": "valid"
+          }
+        ]
+      },
+      "rate": 2000,
+      "months": 12,
+      "params": {
+        "requires_valid_certificate": true,
+        "conditional": true
+      },
+      "is_additive": true,
+      "reference_note": "Conditional; requires valid disability certificate and officer verification.",
+      "source_reference": "Revised NFST Guidelines (selection year 2026-27; rates from 1 Apr 2026) §3.6 p3, p8; scholarship_amounts.csv / payment_rules.json",
+      "sequence": 7,
+      "is_active": true
+    },
+    {
+      "component_key": "nfst_hra",
+      "label": "House Rent Allowance (HRA) — 10%/20%/30% by city category",
+      "calc_kind": "percent_tier",
+      "applies_to": null,
+      "rate": null,
+      "months": 12,
+      "params": {
+        "rates_percent_by_city": [
+          10,
+          20,
+          30
+        ],
+        "hostel_resident": "min(hostel_fee, eligible_hra)",
+        "requires_certificate": true,
+        "claim_time_limit_years": 2,
+        "simulation_included": false
+      },
+      "is_additive": false,
+      "reference_note": "Percent-of-fellowship reference tiers; requires HRA certificate (Annexure V). Excluded from simulated total (ADR-021, OQ-06).",
+      "source_reference": "Revised NFST Guidelines (selection year 2026-27; rates from 1 Apr 2026) §3.6 p3, p8; scholarship_amounts.csv / payment_rules.json",
+      "sequence": 8,
+      "is_active": true
+    }
+  ],
+  "workflow": {
+    "version_label": "v1",
+    "status": "active",
+    "notes": "[Provisional configuration derived from repository research summaries; Pending verification OQ-07.] v1 linear chain: Institution (University Nodal Officer) -> Ministry scrutiny -> Selection Committee approves/rejects. Ministry recommend_reject forwards to Committee with reason; only Committee reject sets REJECTED. No separate Ministry post-committee approval stage in v1.",
+    "student_withdrawal": "before_review",
+    "stages": [
+      {
+        "stage_key": "INSTITUTION_REVIEW",
+        "label": "Institution Verification",
+        "sequence": 1,
+        "is_review_stage": true,
+        "is_terminal": false,
+        "description": "University Nodal/Verification Officer verifies eligibility and documents."
+      },
+      {
+        "stage_key": "MINISTRY_REVIEW",
+        "label": "Ministry Scrutiny",
+        "sequence": 2,
+        "is_review_stage": true,
+        "is_terminal": false,
+        "description": "MoTA scrutinises applications forwarded by institutions."
+      },
+      {
+        "stage_key": "COMMITTEE_REVIEW",
+        "label": "Selection Committee",
+        "sequence": 3,
+        "is_review_stage": true,
+        "is_terminal": false,
+        "description": "Selection Committee recommends/approves selection."
+      },
+      {
+        "stage_key": "APPROVED",
+        "label": "Approved",
+        "sequence": 4,
+        "is_review_stage": false,
+        "is_terminal": true,
+        "description": "Selected for award; award letter issued operationally."
+      },
+      {
+        "stage_key": "REJECTED",
+        "label": "Rejected",
+        "sequence": 5,
+        "is_review_stage": false,
+        "is_terminal": true,
+        "description": "Rejected with recorded reason."
+      }
+    ],
+    "transitions": [
+      {
+        "from_stage_key": "INSTITUTION_REVIEW",
+        "action_key": "verify_forward",
+        "to_stage_key": "MINISTRY_REVIEW",
+        "allowed_role_codes": [
+          "INSTITUTION_OFFICER"
+        ],
+        "requires_reason": false,
+        "requires_remarks": false,
+        "requires_correction_items": false,
+        "condition": null,
+        "sequence": 1,
+        "is_active": true
+      },
+      {
+        "from_stage_key": "INSTITUTION_REVIEW",
+        "action_key": "request_correction",
+        "to_stage_key": "__CORRECTION__",
+        "allowed_role_codes": [
+          "INSTITUTION_OFFICER"
+        ],
+        "requires_reason": true,
+        "requires_remarks": false,
+        "requires_correction_items": true,
+        "condition": null,
+        "sequence": 2,
+        "is_active": true
+      },
+      {
+        "from_stage_key": "INSTITUTION_REVIEW",
+        "action_key": "remark",
+        "to_stage_key": "INSTITUTION_REVIEW",
+        "allowed_role_codes": [
+          "INSTITUTION_OFFICER"
+        ],
+        "requires_reason": false,
+        "requires_remarks": true,
+        "requires_correction_items": false,
+        "condition": null,
+        "sequence": 3,
+        "is_active": true
+      },
+      {
+        "from_stage_key": "INSTITUTION_REVIEW",
+        "action_key": "reject",
+        "to_stage_key": "REJECTED",
+        "allowed_role_codes": [
+          "INSTITUTION_OFFICER"
+        ],
+        "requires_reason": true,
+        "requires_remarks": false,
+        "requires_correction_items": false,
+        "condition": null,
+        "sequence": 4,
+        "is_active": true
+      },
+      {
+        "from_stage_key": "MINISTRY_REVIEW",
+        "action_key": "verify_forward",
+        "to_stage_key": "COMMITTEE_REVIEW",
+        "allowed_role_codes": [
+          "CENTRAL_OFFICER"
+        ],
+        "requires_reason": false,
+        "requires_remarks": false,
+        "requires_correction_items": false,
+        "condition": null,
+        "sequence": 5,
+        "is_active": true
+      },
+      {
+        "from_stage_key": "MINISTRY_REVIEW",
+        "action_key": "recommend_reject",
+        "to_stage_key": "COMMITTEE_REVIEW",
+        "allowed_role_codes": [
+          "CENTRAL_OFFICER"
+        ],
+        "requires_reason": true,
+        "requires_remarks": false,
+        "requires_correction_items": false,
+        "condition": null,
+        "sequence": 6,
+        "is_active": true
+      },
+      {
+        "from_stage_key": "MINISTRY_REVIEW",
+        "action_key": "request_correction",
+        "to_stage_key": "__CORRECTION__",
+        "allowed_role_codes": [
+          "CENTRAL_OFFICER"
+        ],
+        "requires_reason": true,
+        "requires_remarks": false,
+        "requires_correction_items": true,
+        "condition": null,
+        "sequence": 7,
+        "is_active": true
+      },
+      {
+        "from_stage_key": "MINISTRY_REVIEW",
+        "action_key": "remark",
+        "to_stage_key": "MINISTRY_REVIEW",
+        "allowed_role_codes": [
+          "CENTRAL_OFFICER"
+        ],
+        "requires_reason": false,
+        "requires_remarks": true,
+        "requires_correction_items": false,
+        "condition": null,
+        "sequence": 8,
+        "is_active": true
+      },
+      {
+        "from_stage_key": "COMMITTEE_REVIEW",
+        "action_key": "approve",
+        "to_stage_key": "APPROVED",
+        "allowed_role_codes": [
+          "SELECTION_COMMITTEE"
+        ],
+        "requires_reason": false,
+        "requires_remarks": false,
+        "requires_correction_items": false,
+        "condition": null,
+        "sequence": 9,
+        "is_active": true
+      },
+      {
+        "from_stage_key": "COMMITTEE_REVIEW",
+        "action_key": "reject",
+        "to_stage_key": "REJECTED",
+        "allowed_role_codes": [
+          "SELECTION_COMMITTEE"
+        ],
+        "requires_reason": true,
+        "requires_remarks": false,
+        "requires_correction_items": false,
+        "condition": null,
+        "sequence": 10,
+        "is_active": true
+      },
+      {
+        "from_stage_key": "COMMITTEE_REVIEW",
+        "action_key": "request_correction",
+        "to_stage_key": "__CORRECTION__",
+        "allowed_role_codes": [
+          "SELECTION_COMMITTEE"
+        ],
+        "requires_reason": true,
+        "requires_remarks": false,
+        "requires_correction_items": true,
+        "condition": null,
+        "sequence": 11,
+        "is_active": true
+      },
+      {
+        "from_stage_key": "COMMITTEE_REVIEW",
+        "action_key": "remark",
+        "to_stage_key": "COMMITTEE_REVIEW",
+        "allowed_role_codes": [
+          "SELECTION_COMMITTEE"
+        ],
+        "requires_reason": false,
+        "requires_remarks": true,
+        "requires_correction_items": false,
+        "condition": null,
+        "sequence": 12,
+        "is_active": true
+      }
+    ]
+  }
+}

@@ -1,0 +1,26 @@
+[project]
+name = "sih26239-backend"
+version = "0.1.0"
+description = "SIH26239 AI-Enabled Scholarship and Fellowship Management System for Scheduled Tribes - backend API"
+requires-python = ">=3.11"
+
+[tool.ruff]
+line-length = 120
+target-version = "py311"
+extend-exclude = ["alembic/versions"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP", "SIM"]
+ignore = ["B008"]
+
+[tool.ruff.lint.isort]
+known-first-party = ["app"]
+
+[tool.ruff.lint.per-file-ignores]
+# The research-config generator holds long policy/source strings that are clearer unwrapped.
+"scripts/build_scheme_configs.py" = ["E501"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+addopts = "-ra"

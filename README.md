@@ -78,17 +78,18 @@ SIH26239 – Ministry of Tribal Affairs (MoTA)
 
 The sections above describe the original research/dataset repository. The application is being built incrementally under `backend/` and `frontend/` following `docs/DEVELOPMENT_ROADMAP.md`; the existing `01_Scheme_Data/` research is kept untouched.
 
-### Current status — Phase 3: database and authentication
+### Current status — Phase 6: documents (three schemes)
 
 | Path | Purpose |
 |---|---|
-| `backend/` | FastAPI + SQLAlchemy 2 + Alembic API (`/api/v1`). Phase 3 adds 19-table foundation migration, idempotent seed, Argon2id + JWT/refresh-cookie authentication, RBAC permission registry, in-memory rate limits, audit logging and `/api/v1/auth/*` routes. |
-| `frontend/` | React + TypeScript + Vite + Tailwind SPA. Phase 3 adds auth state (memory-held access token + transparent refresh), role-aware login/register/forgot/reset/change-password pages, route guards and student/officer/admin portal shells. |
-| `scripts/` | Placeholder for Phase 7 synthetic-data generator. |
-| `docs/` | Phase 0 knowledge baseline, Phase 1 design set (`docs/design/`) and Phase 3 continuity docs. |
+| `backend/` | FastAPI + SQLAlchemy 2 + Alembic API (`/api/v1`). Accounts and roles, audit log, versioned scheme configuration, student applications and documents, and the rules, benefit, document and institution engines. |
+| `frontend/` | React + TypeScript + Vite + Tailwind SPA. Sign-in pages, public scheme pages, the student portal (profile, eligibility check, applications, documents, notifications), and the administrator's scheme configuration workspace. |
+| `scripts/synthetic/` | Creates and checks the 500 synthetic documents and the synthetic signatures in `05_Test_Data/synthetic_documents/` (not in Git). |
+| `sample_documents/` | Placeholder files for trying uploads. Not real documents. |
+| `docs/` | Phase 0 knowledge baseline, Phase 1 design set (`docs/design/`), current status and decisions. |
 | `docker-compose.yml` | `db` (PostgreSQL 16), `api` (runs migrations on start) and `frontend` (nginx) services. |
 
-Only the auth flows and role-specific empty portal shells exist so far; scheme catalogue pages, applications, documents, AI review, officer workflow and simulated finance arrive in later phases (see `docs/DEVELOPMENT_ROADMAP.md`).
+Pre-Matric, Post-Matric and NFST are configured. Top Class and NOS are listed but closed until their official rules are supplied. AI review, officer workflow and simulated finance arrive in later phases (see `docs/DEVELOPMENT_ROADMAP.md`).
 
 ### Run locally (without Docker)
 
@@ -117,7 +118,7 @@ Open http://localhost:5173. The Vite dev server proxies `/api` and `/health` to 
 - Readiness (database + storage): http://localhost:8000/api/v1/health
 - OpenAPI docs (development only): http://localhost:8000/docs
 - Auth pages: `/login` (role choice), `/login/student`, `/login/officer`, `/register`, `/forgot-password`, `/reset-password`, `/change-password`; portals `/student`, `/officer`, `/admin`
-- Seed accounts are synthetic and controlled by env: admin `SEED_ADMIN_EMAIL` + `SEED_ADMIN_PASSWORD`; demo officers (`institution.officer@`, `district.officer@`, `state.officer@`, `ministry.officer@`, `committee.member@example.test`) and demo student `student@example.test` use `SEED_DEMO_PASSWORD`. `python -m app.seed` is idempotent and skips account creation when the corresponding password variable is blank.
+- Seed accounts are synthetic and controlled by env: admin `SEED_ADMIN_EMAIL` + `SEED_ADMIN_PASSWORD`; demo officers (`institution.officer@`, `district.officer@`, `state.officer@`, `ministry.officer@`, `committee.member@example.test`) and demo student `student@example.test` use `SEED_DEMO_PASSWORD`. `python -m app.seed` also creates fictional institutions students can choose when `SEED_DEMO_PASSWORD` is set. It is idempotent and skips account creation when the corresponding password variable is blank.
 
 ### Run with Docker Compose
 
@@ -134,13 +135,15 @@ docker compose exec api python -m app.seed
 - PostgreSQL 16: `localhost:5432` (credentials from `.env`)
 - The `api` container runs `python -m alembic upgrade head` before uvicorn starts. Seeding is a manual one-off command so it can use the passwords you choose.
 
+After updating the code, run `alembic upgrade head` and `python -m app.seed` again. The seed is safe to repeat.
+
 Stop with `docker compose down` (add `-v` to remove local database/storage volumes).
 
 ### Tests and lint
 
 ```powershell
 cd backend
-.\.venv\Scripts\python.exe -m ruff check app tests alembic
+.\.venv\Scripts\python.exe -m ruff check app tests alembic scripts
 .\.venv\Scripts\python.exe -m pytest -q
 
 cd ..\frontend
@@ -153,7 +156,7 @@ CI (`.github/workflows/ci.yml`) runs the same checks on push/PR to `main`.
 
 ### Configuration
 
-Copy `.env.example` to `.env` and edit values. Never commit `.env`. Production (`ENV=production`) refuses to start with the default or a short `JWT_SECRET`, and defaults the refresh cookie to `Secure` unless `COOKIE_SECURE` is set explicitly. Note that password reset returns a development-only token when `ENV=development` and no email provider is configured yet (see `docs/OPEN_QUESTIONS.md` OQ-26). All settings are documented in `.env.example` and `backend/app/core/config.py`.
+Copy `.env.example` to `.env` and edit values. Never commit `.env`. Production (`ENV=production`) refuses to start with a sample, trivial or short `JWT_SECRET` or with `COOKIE_SECURE=false`. No email provider is configured yet; to test password reset locally with a student account, set `DEV_EXPOSE_RESET_TOKEN=true` with `ENV=development`. Set `TRUSTED_PROXIES` when a reverse proxy sits in front of the API (see `docs/OPEN_QUESTIONS.md` OQ-26). All settings are documented in `.env.example` and `backend/app/core/config.py`.
 
 ### Documentation
 

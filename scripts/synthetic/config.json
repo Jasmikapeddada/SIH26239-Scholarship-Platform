@@ -1,0 +1,43 @@
+{
+  "dataset_name": "sih26239_documents_v1",
+  "dataset_version": "1.1.0",
+  "seed": 26239,
+  "reference_date": "2026-12-29",
+  "academic_year": "2026-27",
+  "applicants": 100,
+  "schemes": {"MOTA_PRE_MATRIC_ST": 34, "MOTA_POST_MATRIC_ST": 33, "MOTA_NFST_ST": 33},
+  "scenarios": {
+    "clean": 55,
+    "income_above_limit": 8,
+    "income_at_limit": 4,
+    "income_expired": 5,
+    "name_mismatch": 6,
+    "name_variation": 5,
+    "dob_mismatch": 5,
+    "not_scheduled_tribe": 4,
+    "marks_total_mismatch": 3,
+    "pg_below_55": 2,
+    "unreadable": 3
+  },
+  "aadhaar_layouts": {"card_front": 30, "card_back": 15, "card_both_sides": 30, "letter": 25},
+  "formats": {"jpg": 30, "jpeg": 20, "png": 25, "pdf": 25},
+  "zerox_copies": {"jpg": 7, "jpeg": 6, "png": 6, "pdf": 6},
+  "effects": {
+    "clean": 10, "rotation": 14, "tilt": 14, "blur": 13, "noise": 8, "lighting": 8, "shadow": 8,
+    "compression": 6, "photocopy": 7, "low_resolution": 6, "combined": 6
+  },
+  "splits": {"train": 70, "validation": 15, "test": 15},
+  "signatures": {
+    "version": "1.0.0",
+    "per_applicant": {"reference": 5, "genuine": 5, "forged": 5, "copied": 1},
+    "declarations": {
+      "train": {"genuine": 34, "forged": 21, "other_person": 7, "copied": 4, "unsigned": 4},
+      "validation": {"genuine": 7, "forged": 4, "other_person": 2, "copied": 1, "unsigned": 1},
+      "test": {"genuine": 7, "forged": 4, "other_person": 2, "copied": 1, "unsigned": 1}
+    },
+    "declaration_effects": {
+      "clean": 18, "rotation": 12, "tilt": 12, "blur": 8, "noise": 6, "lighting": 6, "shadow": 6, "compression": 4,
+      "low_resolution": 4, "combined": 4, "zerox": 20
+    }
+  }
+}

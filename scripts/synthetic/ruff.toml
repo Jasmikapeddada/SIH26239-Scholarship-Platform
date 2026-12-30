@@ -1,0 +1,3 @@
+extend = "../../backend/pyproject.toml"
+# Drawing calls and wording read better on one line.
+line-length = 150

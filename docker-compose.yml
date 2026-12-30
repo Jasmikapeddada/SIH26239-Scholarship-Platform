@@ -1,0 +1,74 @@
+# SIH26239 Scholarship Platform — local prototype stack
+# Prototype only: synthetic data, simulated payments, no live integrations.
+# Usage: copy .env.example to .env (optional), then `docker compose up --build -d`.
+# Migrations run automatically when the api container starts; seed afterwards with:
+#   docker compose exec api python -m app.seed
+# Frontend: http://localhost:8080  ·  API: http://localhost:8000/health  ·  readiness: /api/v1/health
+
+services:
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:-scholarship}
+      POSTGRES_USER: ${POSTGRES_USER:-scholarship}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-scholarship_dev_password}
+    ports:
+      - "127.0.0.1:${POSTGRES_PORT:-5432}:5432"
+    volumes:
+      - db_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-scholarship} -d ${POSTGRES_DB:-scholarship}"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  api:
+    build:
+      context: ./backend
+    environment:
+      ENV: ${ENV:-development}
+      DATABASE_URL: postgresql+psycopg://${POSTGRES_USER:-scholarship}:${POSTGRES_PASSWORD:-scholarship_dev_password}@db:5432/${POSTGRES_DB:-scholarship}
+      JWT_SECRET: ${JWT_SECRET:-dev-only-change-me-please-32-chars-minimum}
+      ACCESS_TOKEN_TTL_MIN: ${ACCESS_TOKEN_TTL_MIN:-20}
+      REFRESH_TOKEN_TTL_DAYS: ${REFRESH_TOKEN_TTL_DAYS:-7}
+      # Unset: secure in production, plain HTTP allowed in development.
+      COOKIE_SECURE: ${COOKIE_SECURE:-}
+      DEV_EXPOSE_RESET_TOKEN: ${DEV_EXPOSE_RESET_TOKEN:-false}
+      # Only the frontend's nginx may report visitor addresses.
+      TRUSTED_PROXIES: ${TRUSTED_PROXIES:-172.28.0.10}
+      RATE_LIMIT_ENABLED: ${RATE_LIMIT_ENABLED:-true}
+      CORS_ORIGINS: ${CORS_ORIGINS:-http://localhost:5173,http://localhost:8080}
+      STORAGE_ROOT: /data/storage
+      MAX_UPLOAD_MB: ${MAX_UPLOAD_MB:-10}
+      DOCS_ENABLED: ${DOCS_ENABLED:-true}
+      SEED_ADMIN_EMAIL: ${SEED_ADMIN_EMAIL:-}
+      SEED_ADMIN_PASSWORD: ${SEED_ADMIN_PASSWORD:-}
+      SEED_DEMO_PASSWORD: ${SEED_DEMO_PASSWORD:-}
+    ports:
+      - "127.0.0.1:8000:8000"
+    volumes:
+      - storage_data:/data/storage
+    depends_on:
+      db:
+        condition: service_healthy
+
+  frontend:
+    build:
+      context: ./frontend
+    ports:
+      - "${FRONTEND_PORT:-8080}:80"
+    depends_on:
+      - api
+    networks:
+      default:
+        ipv4_address: 172.28.0.10
+
+networks:
+  default:
+    ipam:
+      config:
+        - subnet: 172.28.0.0/24
+
+volumes:
+  db_data:
+  storage_data:

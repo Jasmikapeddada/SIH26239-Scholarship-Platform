@@ -1,0 +1,1673 @@
+{
+  "scheme_code": "MOTA_POST_MATRIC_ST",
+  "academic_year": "2025-26",
+  "version_label": "v3",
+  "guideline_title": "Post-Matric Scholarship for ST Students guideline dated 15 March 2023 (applicable from 1 April 2022)",
+  "guideline_date": "2023-03-15",
+  "guideline_url": null,
+  "source_notes": "[Pending verification] Rules normalised from research prose (OQ-12); verify amendments and State/UT instructions for 2026-27 (OQ-01). Seeded active version is 2025-26. auto_reject=false and human_review=true in the research package; ambiguous conditions (different-stream restriction) always route to manual review. Private-institution fee ceilings and compulsory fees are reference-only and excluded from simulated totals.",
+  "effective_from": "2022-04-01",
+  "effective_to": null,
+  "rules": [
+    {
+      "rule_set": "eligibility",
+      "rule_code": "PMT001",
+      "sequence": 1,
+      "name": "Applicant belongs to a Scheduled Tribe",
+      "description": null,
+      "field_key": "profile.category",
+      "operator": "equals",
+      "expected_value": "ST",
+      "severity": "mandatory",
+      "failure_result": "manual_review",
+      "applies_when": null,
+      "pass_message": null,
+      "fail_message": "ST status must be recognised in relation to the domicile State/UT; verify category certificate.",
+      "missing_message": null,
+      "source_reference": "MoTA Post-Matric Scholarship guideline dated 15 March 2023 (normalised from research prose; OQ-12)",
+      "notes": "[OQ-12] Normalised from prose lists in 03_Eligibility_and_Rules/eligibility_rules.json and exceptions.md; ambiguous conditions encoded as manual_review; no numeric policy values invented.",
+      "is_active": true
+    },
+    {
+      "rule_set": "eligibility",
+      "rule_code": "PMT002",
+      "sequence": 2,
+      "name": "ST recognised in relation to domicile State/UT",
+      "description": null,
+      "field_key": "derived.tribe_listed_for_domicile",
+      "operator": "equals",
+      "expected_value": true,
+      "severity": "mandatory",
+      "failure_result": "manual_review",
+      "applies_when": null,
+      "pass_message": null,
+      "fail_message": "ST status must be verified against the notified list for the domicile State/UT.",
+      "missing_message": null,
+      "source_reference": "MoTA Post-Matric Scholarship guideline dated 15 March 2023 (normalised from research prose; OQ-12)",
+      "notes": "[OQ-12] Normalised from prose lists in 03_Eligibility_and_Rules/eligibility_rules.json and exceptions.md; ambiguous conditions encoded as manual_review; no numeric policy values invented. Mapped to derived notified-ST-list fact; MISSING until an official list is seeded (OQ-10).",
+      "is_active": true
+    },
+    {
+      "rule_set": "eligibility",
+      "rule_code": "PMT003",
+      "sequence": 3,
+      "name": "Passed Matriculation/Class X or higher recognised examination",
+      "description": null,
+      "field_key": "form.passed_class_x_or_higher",
+      "operator": "equals",
+      "expected_value": true,
+      "severity": "mandatory",
+      "failure_result": "fail",
+      "applies_when": null,
+      "pass_message": null,
+      "fail_message": "Applicant must have passed Class X or a higher recognised examination.",
+      "missing_message": null,
+      "source_reference": "MoTA Post-Matric Scholarship guideline dated 15 March 2023 (normalised from research prose; OQ-12)",
+      "notes": "[OQ-12] Normalised from prose lists in 03_Eligibility_and_Rules/eligibility_rules.json and exceptions.md; ambiguous conditions encoded as manual_review; no numeric policy values invented.",
+      "is_active": true
+    },
+    {
+      "rule_set": "eligibility",
+      "rule_code": "PMT004",
+      "sequence": 4,
+      "name": "Recognised post-matric course and institution",
+      "description": null,
+      "field_key": "institution.eligibility_status",
+      "operator": "equals",
+      "expected_value": "verified_eligible",
+      "severity": "mandatory",
+      "failure_result": "manual_review",
+      "applies_when": null,
+      "pass_message": null,
+      "fail_message": "Institution and course recognition must be verified from registry/empanelment records.",
+      "missing_message": null,
+      "source_reference": "MoTA Post-Matric Scholarship guideline dated 15 March 2023 (normalised from research prose; OQ-12)",
+      "notes": "[OQ-12] Normalised from prose lists in 03_Eligibility_and_Rules/eligibility_rules.json and exceptions.md; ambiguous conditions encoded as manual_review; no numeric policy values invented.",
+      "is_active": true
+    },
+    {
+      "rule_set": "eligibility",
+      "rule_code": "PMT005",
+      "sequence": 5,
+      "name": "Gross family income within ceiling (₹2,50,000/year)",
+      "description": null,
+      "field_key": "derived.family_income_total",
+      "operator": "less_than_or_equal",
+      "expected_value": 250000,
+      "severity": "mandatory",
+      "failure_result": "fail",
+      "applies_when": {
+        "not": {
+          "fact": "derived.is_orphan_under_guardian",
+          "equals": true
+        }
+      },
+      "pass_message": null,
+      "fail_message": "Gross family income exceeds the annual ceiling (combine parents' gross income as prescribed).",
+      "missing_message": null,
+      "source_reference": "MoTA Post-Matric Scholarship guideline dated 15 March 2023 (normalised from research prose; OQ-12)",
+      "notes": "[OQ-12] Normalised from prose lists in 03_Eligibility_and_Rules/eligibility_rules.json and exceptions.md; ambiguous conditions encoded as manual_review; no numeric policy values invented. Income criterion does not apply to an orphan supported by a guardian; unknown guardianship yields manual review.",
+      "is_active": true
+    },
+    {
+      "rule_set": "eligibility",
+      "rule_code": "PMT006",
+      "sequence": 6,
+      "name": "Active scheduled-bank account linked with Aadhaar and mobile",
+      "description": null,
+      "field_key": "derived.bank_ready",
+      "operator": "is_true",
+      "expected_value": null,
+      "severity": "mandatory",
+      "failure_result": "manual_review",
+      "applies_when": null,
+      "pass_message": null,
+      "fail_message": "Active scheduled-bank account in the student's name linked with Aadhaar and mobile must be verified.",
+      "missing_message": null,
+      "source_reference": "MoTA Post-Matric Scholarship guideline dated 15 March 2023 (normalised from research prose; OQ-12)",
+      "notes": "[OQ-12] Normalised from prose lists in 03_Eligibility_and_Rules/eligibility_rules.json and exceptions.md; ambiguous conditions encoded as manual_review; no numeric policy values invented.",
+      "is_active": true
+    },
+    {
+      "rule_set": "eligibility",
+      "rule_code": "PMT007",
+      "sequence": 7,
+      "name": "Only one scholarship/stipend at a time",
+      "description": null,
+      "field_key": "form.other_scholarship",
+      "operator": "equals",
+      "expected_value": false,
+      "severity": "mandatory",
+      "failure_result": "manual_review",
+      "applies_when": null,
+      "pass_message": null,
+      "fail_message": "Student may hold only one scholarship/stipend at a time; verify choice and intimation through Head of Institution.",
+      "missing_message": null,
+      "source_reference": "MoTA Post-Matric Scholarship guideline dated 15 March 2023 (normalised from research prose; OQ-12)",
+      "notes": "[OQ-12] Normalised from prose lists in 03_Eligibility_and_Rules/eligibility_rules.json and exceptions.md; ambiguous conditions encoded as manual_review; no numeric policy values invented.",
+      "is_active": true
+    },
+    {
+      "rule_set": "eligibility",
+      "rule_code": "PMT008",
+      "sequence": 8,
+      "name": "Not moving to a different stream after completing a course",
+      "description": null,
+      "field_key": "form.completed_course_in_other_stream",
+      "operator": "equals",
+      "expected_value": false,
+      "severity": "mandatory",
+      "failure_result": "manual_review",
+      "applies_when": null,
+      "pass_message": null,
+      "fail_message": "The guideline does not cover a diploma or degree in a different stream after completing a course (§3.2.1). An officer must check.",
+      "missing_message": null,
+      "source_reference": "MoTA Post-Matric Scholarship guideline dated 15 March 2023 (normalised from research prose; OQ-12)",
+      "notes": "[OQ-12] Normalised from prose lists in 03_Eligibility_and_Rules/eligibility_rules.json and exceptions.md; ambiguous conditions encoded as manual_review; no numeric policy values invented. Guideline section 3.2.1, asked as a yes/no question: no passes, yes routes to manual review (OQ-12).",
+      "is_active": true
+    },
+    {
+      "rule_set": "eligibility",
+      "rule_code": "PMT009",
+      "sequence": 9,
+      "name": "Top Class exclusion/transition check",
+      "description": null,
+      "field_key": "form.top_class_transition",
+      "operator": "equals",
+      "expected_value": false,
+      "severity": "mandatory",
+      "failure_result": "manual_review",
+      "applies_when": null,
+      "pass_message": null,
+      "fail_message": "Check whether the student is transitioning from / covered under Top Class for this academic year.",
+      "missing_message": null,
+      "source_reference": "MoTA Post-Matric Scholarship guideline dated 15 March 2023 (normalised from research prose; OQ-12)",
+      "notes": "[OQ-12] Normalised from prose lists in 03_Eligibility_and_Rules/eligibility_rules.json and exceptions.md; ambiguous conditions encoded as manual_review; no numeric policy values invented.",
+      "is_active": true
+    },
+    {
+      "rule_set": "eligibility",
+      "rule_code": "PMT010",
+      "sequence": 10,
+      "name": "Non-government institution domicile-State empanelled",
+      "description": null,
+      "field_key": "institution.empanelment_compliant",
+      "operator": "equals",
+      "expected_value": true,
+      "severity": "mandatory",
+      "failure_result": "manual_review",
+      "applies_when": {
+        "fact": "form.institution_management",
+        "equals": "private"
+      },
+      "pass_message": null,
+      "fail_message": "Non-government institution must be empanelled by the domicile State; government institutions are exempt.",
+      "missing_message": null,
+      "source_reference": "MoTA Post-Matric Scholarship guideline dated 15 March 2023 (normalised from research prose; OQ-12)",
+      "notes": "[OQ-12] Normalised from prose lists in 03_Eligibility_and_Rules/eligibility_rules.json and exceptions.md; ambiguous conditions encoded as manual_review; no numeric policy values invented. Rule applies only to private institutions; government institutions may be within/outside domicile State.",
+      "is_active": true
+    },
+    {
+      "rule_set": "renewal",
+      "rule_code": "PMTR001",
+      "sequence": 1,
+      "name": "Passed previous class and promoted (renewal)",
+      "description": null,
+      "field_key": "form.previous_class_result",
+      "operator": "equals",
+      "expected_value": "pass",
+      "severity": "mandatory",
+      "failure_result": "manual_review",
+      "applies_when": null,
+      "pass_message": null,
+      "fail_message": "Renewal normally requires passing the previous class and promotion.",
+      "missing_message": null,
+      "source_reference": "MoTA Post-Matric Scholarship guideline dated 15 March 2023 (normalised from research prose; OQ-12)",
+      "notes": "[OQ-12] Normalised from prose lists in 03_Eligibility_and_Rules/eligibility_rules.json and exceptions.md; ambiguous conditions encoded as manual_review; no numeric policy values invented.",
+      "is_active": true
+    },
+    {
+      "rule_set": "renewal",
+      "rule_code": "PMTR002",
+      "sequence": 2,
+      "name": "Promoted to next class / university promotion documented",
+      "description": null,
+      "field_key": "form.promoted_to_next_class",
+      "operator": "equals",
+      "expected_value": true,
+      "severity": "mandatory",
+      "failure_result": "manual_review",
+      "applies_when": null,
+      "pass_message": null,
+      "fail_message": "Promotion to the next class must be verified; university promotion despite pending junior exam may qualify if otherwise eligible.",
+      "missing_message": null,
+      "source_reference": "MoTA Post-Matric Scholarship guideline dated 15 March 2023 (normalised from research prose; OQ-12)",
+      "notes": "[OQ-12] Normalised from prose lists in 03_Eligibility_and_Rules/eligibility_rules.json and exceptions.md; ambiguous conditions encoded as manual_review; no numeric policy values invented.",
+      "is_active": true
+    },
+    {
+      "rule_set": "renewal",
+      "rule_code": "PMTR003",
+      "sequence": 3,
+      "name": "Illness/unforeseen-event exception supported by proof and Head of Institution certification",
+      "description": null,
+      "field_key": "form.illness_or_unforeseen_exception_certified",
+      "operator": "equals",
+      "expected_value": true,
+      "severity": "conditional",
+      "failure_result": "manual_review",
+      "applies_when": {
+        "fact": "form.previous_class_result",
+        "equals": "fail"
+      },
+      "pass_message": null,
+      "fail_message": "If previous year failed due to illness/unforeseen event, evidence and Head of Institution certification are required.",
+      "missing_message": null,
+      "source_reference": "MoTA Post-Matric Scholarship guideline dated 15 March 2023 (normalised from research prose; OQ-12)",
+      "notes": "[OQ-12] Normalised from prose lists in 03_Eligibility_and_Rules/eligibility_rules.json and exceptions.md; ambiguous conditions encoded as manual_review; no numeric policy values invented.",
+      "is_active": true
+    },
+    {
+      "rule_set": "renewal",
+      "rule_code": "PMTR004",
+      "sequence": 4,
+      "name": "Continuous course (renewal stipend continuity)",
+      "description": null,
+      "field_key": "form.continuous_course_verified",
+      "operator": "equals",
+      "expected_value": true,
+      "severity": "mandatory",
+      "failure_result": "manual_review",
+      "applies_when": null,
+      "pass_message": null,
+      "fail_message": "Renewal stipend begins the month after the previous paid period for a continuous course.",
+      "missing_message": null,
+      "source_reference": "MoTA Post-Matric Scholarship guideline dated 15 March 2023 (normalised from research prose; OQ-12)",
+      "notes": "[OQ-12] Normalised from prose lists in 03_Eligibility_and_Rules/eligibility_rules.json and exceptions.md; ambiguous conditions encoded as manual_review; no numeric policy values invented.",
+      "is_active": true
+    },
+    {
+      "rule_set": "renewal",
+      "rule_code": "PMTR005",
+      "sequence": 5,
+      "name": "Course/institution change approved in advance",
+      "description": null,
+      "field_key": "form.course_or_institution_change_approved",
+      "operator": "equals",
+      "expected_value": true,
+      "severity": "conditional",
+      "failure_result": "manual_review",
+      "applies_when": {
+        "fact": "form.course_or_institution_changed",
+        "equals": true
+      },
+      "pass_message": null,
+      "fail_message": "Course/institution change without prior State approval may lead to cancellation/recovery.",
+      "missing_message": null,
+      "source_reference": "MoTA Post-Matric Scholarship guideline dated 15 March 2023 (normalised from research prose; OQ-12)",
+      "notes": "[OQ-12] Normalised from prose lists in 03_Eligibility_and_Rules/eligibility_rules.json and exceptions.md; ambiguous conditions encoded as manual_review; no numeric policy values invented.",
+      "is_active": true
+    },
+    {
+      "rule_set": "renewal",
+      "rule_code": "PMTR006",
+      "sequence": 6,
+      "name": "Course not discontinued",
+      "description": null,
+      "field_key": "form.course_discontinued",
+      "operator": "equals",
+      "expected_value": false,
+      "severity": "mandatory",
+      "failure_result": "manual_review",
+      "applies_when": null,
+      "pass_message": null,
+      "fail_message": "Course discontinued: renewal not payable; refund may be required at State discretion.",
+      "missing_message": null,
+      "source_reference": "MoTA Post-Matric Scholarship guideline dated 15 March 2023 (normalised from research prose; OQ-12)",
+      "notes": "[OQ-12] Normalised from prose lists in 03_Eligibility_and_Rules/eligibility_rules.json and exceptions.md; ambiguous conditions encoded as manual_review; no numeric policy values invented.",
+      "is_active": true
+    },
+    {
+      "rule_set": "renewal",
+      "rule_code": "PMTR007",
+      "sequence": 7,
+      "name": "No false statement",
+      "description": null,
+      "field_key": "application.false_statement_detected",
+      "operator": "equals",
+      "expected_value": false,
+      "severity": "mandatory",
+      "failure_result": "manual_review",
+      "applies_when": null,
+      "pass_message": null,
+      "fail_message": "False statement may lead to cancellation and other consequences.",
+      "missing_message": null,
+      "source_reference": "MoTA Post-Matric Scholarship guideline dated 15 March 2023 (normalised from research prose; OQ-12)",
+      "notes": "[OQ-12] Normalised from prose lists in 03_Eligibility_and_Rules/eligibility_rules.json and exceptions.md; ambiguous conditions encoded as manual_review; no numeric policy values invented.",
+      "is_active": true
+    },
+    {
+      "rule_set": "renewal",
+      "rule_code": "PMTR008",
+      "sequence": 8,
+      "name": "No stipend during remunerated internship/practical training",
+      "description": null,
+      "field_key": "form.remunerated_internship_active",
+      "operator": "equals",
+      "expected_value": false,
+      "severity": "informational",
+      "failure_result": "manual_review",
+      "applies_when": null,
+      "pass_message": null,
+      "fail_message": "Stipend is not payable for a period of remunerated internship/practical training.",
+      "missing_message": null,
+      "source_reference": "MoTA Post-Matric Scholarship guideline dated 15 March 2023 (normalised from research prose; OQ-12)",
+      "notes": "[OQ-12] Normalised from prose lists in 03_Eligibility_and_Rules/eligibility_rules.json and exceptions.md; ambiguous conditions encoded as manual_review; no numeric policy values invented.",
+      "is_active": true
+    },
+    {
+      "rule_set": "renewal",
+      "rule_code": "PMTR009",
+      "sequence": 9,
+      "name": "Continuing eligibility verified",
+      "description": null,
+      "field_key": "application.continuing_eligibility_verified",
+      "operator": "equals",
+      "expected_value": true,
+      "severity": "mandatory",
+      "failure_result": "manual_review",
+      "applies_when": null,
+      "pass_message": null,
+      "fail_message": "Renewal is allowed subject to continuing eligibility.",
+      "missing_message": null,
+      "source_reference": "MoTA Post-Matric Scholarship guideline dated 15 March 2023 (normalised from research prose; OQ-12)",
+      "notes": "[OQ-12] Normalised from prose lists in 03_Eligibility_and_Rules/eligibility_rules.json and exceptions.md; ambiguous conditions encoded as manual_review; no numeric policy values invented.",
+      "is_active": true
+    },
+    {
+      "rule_set": "renewal",
+      "rule_code": "PMTR010",
+      "sequence": 10,
+      "name": "Good conduct",
+      "description": null,
+      "field_key": "form.good_conduct_status",
+      "operator": "equals",
+      "expected_value": true,
+      "severity": "mandatory",
+      "failure_result": "manual_review",
+      "applies_when": null,
+      "pass_message": null,
+      "fail_message": "The award continues subject to good conduct; the institution must confirm it.",
+      "missing_message": null,
+      "source_reference": "MoTA Post-Matric Scholarship guideline dated 15 March 2023 (normalised from research prose; OQ-12)",
+      "notes": "[OQ-12] Normalised from prose lists in 03_Eligibility_and_Rules/eligibility_rules.json and exceptions.md; ambiguous conditions encoded as manual_review; no numeric policy values invented. Guideline section 7 (ii) and (viii).",
+      "is_active": true
+    },
+    {
+      "rule_set": "renewal",
+      "rule_code": "PMTR011",
+      "sequence": 11,
+      "name": "Regular attendance",
+      "description": null,
+      "field_key": "form.regular_attendance_confirmed",
+      "operator": "equals",
+      "expected_value": true,
+      "severity": "mandatory",
+      "failure_result": "manual_review",
+      "applies_when": null,
+      "pass_message": null,
+      "fail_message": "The award continues subject to regularity in attendance; the institution must confirm it.",
+      "missing_message": null,
+      "source_reference": "MoTA Post-Matric Scholarship guideline dated 15 March 2023 (normalised from research prose; OQ-12)",
+      "notes": "[OQ-12] Normalised from prose lists in 03_Eligibility_and_Rules/eligibility_rules.json and exceptions.md; ambiguous conditions encoded as manual_review; no numeric policy values invented. Guideline section 7 (ii) and (viii).",
+      "is_active": true
+    }
+  ],
+  "form_fields": {
+    "fresh": [
+      {
+        "field_key": "form.course_group",
+        "section": "course",
+        "label": "Course group",
+        "input_type": "select",
+        "required": true,
+        "options": [
+          {
+            "value": "I",
+            "label": "Group I"
+          },
+          {
+            "value": "II",
+            "label": "Group II"
+          },
+          {
+            "value": "III",
+            "label": "Group III"
+          },
+          {
+            "value": "IV",
+            "label": "Group IV"
+          }
+        ],
+        "validation": null,
+        "help_text": "Group I Professional/PG/MPhil/PhD; II Non-professional graduate/PG; III Vocational/ITI/Polytechnic; IV Class XI-XII and similar non-degree.",
+        "is_active": true,
+        "sequence": 1
+      },
+      {
+        "field_key": "form.course_level",
+        "section": "course",
+        "label": "Course level",
+        "input_type": "select",
+        "required": true,
+        "options": [
+          {
+            "value": "XI",
+            "label": "Class XI"
+          },
+          {
+            "value": "XII",
+            "label": "Class XII"
+          },
+          {
+            "value": "UG",
+            "label": "Undergraduate (UG)"
+          },
+          {
+            "value": "PG",
+            "label": "Postgraduate (PG)"
+          },
+          {
+            "value": "MPHIL",
+            "label": "M.Phil"
+          },
+          {
+            "value": "PHD",
+            "label": "Ph.D"
+          },
+          {
+            "value": "DIPLOMA",
+            "label": "Diploma"
+          },
+          {
+            "value": "ITI",
+            "label": "ITI"
+          },
+          {
+            "value": "POLYTECHNIC",
+            "label": "Polytechnic"
+          }
+        ],
+        "validation": null,
+        "help_text": null,
+        "is_active": true,
+        "sequence": 2
+      },
+      {
+        "field_key": "form.course_duration_years",
+        "section": "course",
+        "label": "Duration of the course (years)",
+        "input_type": "number",
+        "required": true,
+        "options": null,
+        "validation": {
+          "min": 1,
+          "max": 10
+        },
+        "help_text": "The award runs until the course ends, subject to yearly renewal.",
+        "is_active": true,
+        "sequence": 3
+      },
+      {
+        "field_key": "form.institution_management",
+        "section": "institution",
+        "label": "Institution management",
+        "input_type": "radio",
+        "required": true,
+        "options": [
+          {
+            "value": "government",
+            "label": "Government"
+          },
+          {
+            "value": "private",
+            "label": "Private"
+          }
+        ],
+        "validation": null,
+        "help_text": null,
+        "is_active": true,
+        "sequence": 4
+      },
+      {
+        "field_key": "form.private_fee_cap_category",
+        "section": "institution",
+        "label": "Type of course at the private institution",
+        "input_type": "select",
+        "required": true,
+        "options": [
+          {
+            "value": "engineering",
+            "label": "Engineering"
+          },
+          {
+            "value": "mbbs_ms_md",
+            "label": "MBBS / MS / MD"
+          },
+          {
+            "value": "other",
+            "label": "Other"
+          }
+        ],
+        "validation": {
+          "show_when": {
+            "fact": "form.institution_management",
+            "equals": "private"
+          }
+        },
+        "help_text": "Fee caps are shown for reference and are not part of the simulated stipend.",
+        "is_active": true,
+        "sequence": 5
+      },
+      {
+        "field_key": "form.accommodation_type",
+        "section": "benefits",
+        "label": "Accommodation type",
+        "input_type": "radio",
+        "required": true,
+        "options": [
+          {
+            "value": "day_scholar",
+            "label": "Day scholar"
+          },
+          {
+            "value": "hosteller",
+            "label": "Hosteller"
+          }
+        ],
+        "validation": null,
+        "help_text": null,
+        "is_active": true,
+        "sequence": 6
+      },
+      {
+        "field_key": "form.passed_class_x_or_higher",
+        "section": "academic",
+        "label": "Have you passed Class X or a higher recognised examination?",
+        "input_type": "checkbox",
+        "required": true,
+        "options": null,
+        "validation": null,
+        "help_text": null,
+        "is_active": true,
+        "sequence": 7
+      },
+      {
+        "field_key": "form.completed_course_in_other_stream",
+        "section": "academic",
+        "label": "Have you already completed a course in a different stream?",
+        "input_type": "checkbox",
+        "required": true,
+        "options": null,
+        "validation": null,
+        "help_text": "Example: applying for B.Com after completing B.A, or MBBS after B.Tech.",
+        "is_active": true,
+        "sequence": 8
+      },
+      {
+        "field_key": "form.top_class_transition",
+        "section": "academic",
+        "label": "Are you covered by, or moving from, the Top Class scheme?",
+        "input_type": "checkbox",
+        "required": true,
+        "options": null,
+        "validation": null,
+        "help_text": "Requires academic-year-specific verification.",
+        "is_active": true,
+        "sequence": 9
+      },
+      {
+        "field_key": "form.other_scholarship",
+        "section": "declarations",
+        "label": "Do you receive any other scholarship or stipend?",
+        "input_type": "checkbox",
+        "required": true,
+        "options": null,
+        "validation": null,
+        "help_text": null,
+        "is_active": true,
+        "sequence": 10
+      },
+      {
+        "field_key": "form.studying_outside_domicile_state",
+        "section": "institution",
+        "label": "Are you studying outside your home State/UT?",
+        "input_type": "checkbox",
+        "required": true,
+        "options": null,
+        "validation": null,
+        "help_text": null,
+        "is_active": true,
+        "sequence": 11
+      },
+      {
+        "field_key": "form.disability_allowance_claimed",
+        "section": "benefits",
+        "label": "Are you claiming the additional disability allowance?",
+        "input_type": "checkbox",
+        "required": true,
+        "options": null,
+        "validation": null,
+        "help_text": null,
+        "is_active": true,
+        "sequence": 12
+      }
+    ],
+    "renewal": [
+      {
+        "field_key": "form.course_group",
+        "section": "course",
+        "label": "Course group",
+        "input_type": "select",
+        "required": true,
+        "options": [
+          {
+            "value": "I",
+            "label": "Group I"
+          },
+          {
+            "value": "II",
+            "label": "Group II"
+          },
+          {
+            "value": "III",
+            "label": "Group III"
+          },
+          {
+            "value": "IV",
+            "label": "Group IV"
+          }
+        ],
+        "validation": null,
+        "help_text": null,
+        "is_active": true,
+        "sequence": 1
+      },
+      {
+        "field_key": "form.accommodation_type",
+        "section": "benefits",
+        "label": "Accommodation type",
+        "input_type": "radio",
+        "required": true,
+        "options": [
+          {
+            "value": "day_scholar",
+            "label": "Day scholar"
+          },
+          {
+            "value": "hosteller",
+            "label": "Hosteller"
+          }
+        ],
+        "validation": null,
+        "help_text": null,
+        "is_active": true,
+        "sequence": 2
+      },
+      {
+        "field_key": "form.previous_class_result",
+        "section": "academic",
+        "label": "Previous class result",
+        "input_type": "select",
+        "required": true,
+        "options": [
+          {
+            "value": "pass",
+            "label": "Passed"
+          },
+          {
+            "value": "fail",
+            "label": "Failed"
+          }
+        ],
+        "validation": null,
+        "help_text": null,
+        "is_active": true,
+        "sequence": 3
+      },
+      {
+        "field_key": "form.promoted_to_next_class",
+        "section": "academic",
+        "label": "Have you been promoted to the next class or year?",
+        "input_type": "checkbox",
+        "required": true,
+        "options": null,
+        "validation": null,
+        "help_text": null,
+        "is_active": true,
+        "sequence": 4
+      },
+      {
+        "field_key": "form.illness_or_unforeseen_exception_certified",
+        "section": "academic",
+        "label": "Has the Head of Institution certified an illness or unforeseen event?",
+        "input_type": "checkbox",
+        "required": true,
+        "options": null,
+        "validation": {
+          "show_when": {
+            "fact": "form.previous_class_result",
+            "equals": "fail"
+          }
+        },
+        "help_text": null,
+        "is_active": true,
+        "sequence": 5
+      },
+      {
+        "field_key": "form.continuous_course_verified",
+        "section": "academic",
+        "label": "Are you continuing the same course?",
+        "input_type": "checkbox",
+        "required": true,
+        "options": null,
+        "validation": null,
+        "help_text": null,
+        "is_active": true,
+        "sequence": 6
+      },
+      {
+        "field_key": "form.course_or_institution_changed",
+        "section": "academic",
+        "label": "Have you changed your course or institution?",
+        "input_type": "checkbox",
+        "required": true,
+        "options": null,
+        "validation": null,
+        "help_text": null,
+        "is_active": true,
+        "sequence": 7
+      },
+      {
+        "field_key": "form.course_or_institution_change_approved",
+        "section": "academic",
+        "label": "Did the State/UT approve the change in advance?",
+        "input_type": "checkbox",
+        "required": true,
+        "options": null,
+        "validation": {
+          "show_when": {
+            "fact": "form.course_or_institution_changed",
+            "equals": true
+          }
+        },
+        "help_text": null,
+        "is_active": true,
+        "sequence": 8
+      },
+      {
+        "field_key": "form.course_discontinued",
+        "section": "academic",
+        "label": "Have you discontinued the course?",
+        "input_type": "checkbox",
+        "required": true,
+        "options": null,
+        "validation": null,
+        "help_text": null,
+        "is_active": true,
+        "sequence": 9
+      },
+      {
+        "field_key": "form.remunerated_internship_active",
+        "section": "declarations",
+        "label": "Do you have a paid internship or training during this period?",
+        "input_type": "checkbox",
+        "required": true,
+        "options": null,
+        "validation": null,
+        "help_text": null,
+        "is_active": true,
+        "sequence": 10
+      },
+      {
+        "field_key": "form.good_conduct_status",
+        "section": "declarations",
+        "label": "Has your institution confirmed your good conduct?",
+        "input_type": "checkbox",
+        "required": true,
+        "options": null,
+        "validation": null,
+        "help_text": null,
+        "is_active": true,
+        "sequence": 11
+      },
+      {
+        "field_key": "form.regular_attendance_confirmed",
+        "section": "declarations",
+        "label": "Has your institution confirmed your regular attendance?",
+        "input_type": "checkbox",
+        "required": true,
+        "options": null,
+        "validation": null,
+        "help_text": null,
+        "is_active": true,
+        "sequence": 12
+      },
+      {
+        "field_key": "form.other_scholarship",
+        "section": "declarations",
+        "label": "Do you receive any other scholarship or stipend?",
+        "input_type": "checkbox",
+        "required": true,
+        "options": null,
+        "validation": null,
+        "help_text": null,
+        "is_active": true,
+        "sequence": 13
+      },
+      {
+        "field_key": "form.disability_allowance_claimed",
+        "section": "benefits",
+        "label": "Are you claiming the additional disability allowance?",
+        "input_type": "checkbox",
+        "required": true,
+        "options": null,
+        "validation": null,
+        "help_text": null,
+        "is_active": true,
+        "sequence": 14
+      }
+    ]
+  },
+  "document_requirements": [
+    {
+      "application_type": "both",
+      "slot_key": "aadhaar_details",
+      "label": "Aadhaar number",
+      "description": "Aadhaar number/details of the applicant.",
+      "requirement_type": "mandatory",
+      "condition": null,
+      "accepted_formats": [
+        "pdf",
+        "jpg",
+        "jpeg",
+        "png"
+      ],
+      "max_size_mb": 5,
+      "expected_document_type": "identity_document",
+      "sequence": 1,
+      "ai_validation_policy": {
+        "role": "advisory_only",
+        "authenticity_proof": false,
+        "human_verification_required": true
+      },
+      "source_reference": "Post-Matric required_documents.json (§6, pp.12-13; MoTA guideline 15 Mar 2023): Aadhaar number",
+      "is_active": true
+    },
+    {
+      "application_type": "both",
+      "slot_key": "domicile_certificate",
+      "label": "Domicile certificate",
+      "description": "Domicile certificate for the awarding State/UT.",
+      "requirement_type": "mandatory",
+      "condition": null,
+      "accepted_formats": [
+        "pdf",
+        "jpg",
+        "jpeg",
+        "png"
+      ],
+      "max_size_mb": 5,
+      "expected_document_type": "domicile_certificate",
+      "sequence": 2,
+      "ai_validation_policy": {
+        "role": "advisory_only",
+        "authenticity_proof": false,
+        "human_verification_required": true
+      },
+      "source_reference": "Post-Matric required_documents.json (§6, pp.12-13; MoTA guideline 15 Mar 2023): Domicile certificate",
+      "is_active": true
+    },
+    {
+      "application_type": "both",
+      "slot_key": "previous_qualification_certificates",
+      "label": "Certificates/diploma/degree for examinations passed",
+      "description": "Certificates/diploma/degree for examinations passed.",
+      "requirement_type": "mandatory",
+      "condition": null,
+      "accepted_formats": [
+        "pdf",
+        "jpg",
+        "jpeg",
+        "png"
+      ],
+      "max_size_mb": 5,
+      "expected_document_type": "qualification_certificate",
+      "sequence": 3,
+      "ai_validation_policy": {
+        "role": "advisory_only",
+        "authenticity_proof": false,
+        "human_verification_required": true
+      },
+      "source_reference": "Post-Matric required_documents.json (§6, pp.12-13; MoTA guideline 15 Mar 2023): Certificates/diploma/degree for examinations passed",
+      "is_active": true
+    },
+    {
+      "application_type": "both",
+      "slot_key": "last_qualified_marksheet",
+      "label": "Last qualified marks or equivalent CGPA/OGPA percentage",
+      "description": "Last qualified marks statement or CGPA/OGPA conversion.",
+      "requirement_type": "mandatory",
+      "condition": null,
+      "accepted_formats": [
+        "pdf",
+        "jpg",
+        "jpeg",
+        "png"
+      ],
+      "max_size_mb": 5,
+      "expected_document_type": "marksheet",
+      "sequence": 4,
+      "ai_validation_policy": {
+        "role": "advisory_only",
+        "authenticity_proof": false,
+        "human_verification_required": true
+      },
+      "source_reference": "Post-Matric required_documents.json (§6, pp.12-13; MoTA guideline 15 Mar 2023): Last qualified marks or equivalent CGPA/OGPA percentage",
+      "is_active": true
+    },
+    {
+      "application_type": "both",
+      "slot_key": "st_certificate",
+      "label": "ST certificate",
+      "description": "Scheduled Tribe certificate.",
+      "requirement_type": "mandatory",
+      "condition": null,
+      "accepted_formats": [
+        "pdf",
+        "jpg",
+        "jpeg",
+        "png"
+      ],
+      "max_size_mb": 5,
+      "expected_document_type": "st_caste_certificate",
+      "sequence": 5,
+      "ai_validation_policy": {
+        "role": "advisory_only",
+        "authenticity_proof": false,
+        "human_verification_required": true
+      },
+      "source_reference": "Post-Matric required_documents.json (§6, pp.12-13; MoTA guideline 15 Mar 2023): ST certificate",
+      "is_active": true
+    },
+    {
+      "application_type": "fresh",
+      "slot_key": "income_certificate",
+      "label": "Family income certificate",
+      "description": "Gross family income certificate obtained at course admission; self-declaration/affidavit not accepted. Valid for the whole course, so it is not asked for again at renewal (guideline section 3.3 Note 2). Not required for an orphan supported by a guardian (section 3.3 IV).",
+      "requirement_type": "conditional",
+      "condition": {
+        "not": {
+          "fact": "derived.is_orphan_under_guardian",
+          "equals": true
+        }
+      },
+      "accepted_formats": [
+        "pdf",
+        "jpg",
+        "jpeg",
+        "png"
+      ],
+      "max_size_mb": 5,
+      "expected_document_type": "income_certificate",
+      "sequence": 6,
+      "ai_validation_policy": {
+        "role": "advisory_only",
+        "authenticity_proof": false,
+        "human_verification_required": true
+      },
+      "source_reference": "Post-Matric required_documents.json (§6, pp.12-13; MoTA guideline 15 Mar 2023): Family income certificate",
+      "is_active": true
+    },
+    {
+      "application_type": "both",
+      "slot_key": "disability_certificate",
+      "label": "Disability certificate",
+      "description": "Conditional for the additional disability allowance.",
+      "requirement_type": "conditional",
+      "condition": {
+        "fact": "form.disability_allowance_claimed",
+        "equals": true
+      },
+      "accepted_formats": [
+        "pdf",
+        "jpg",
+        "jpeg",
+        "png"
+      ],
+      "max_size_mb": 5,
+      "expected_document_type": "disability_certificate",
+      "sequence": 7,
+      "ai_validation_policy": {
+        "role": "advisory_only",
+        "authenticity_proof": false,
+        "human_verification_required": true
+      },
+      "source_reference": "Post-Matric required_documents.json (§6, pp.12-13; MoTA guideline 15 Mar 2023): Disability certificate",
+      "is_active": true
+    },
+    {
+      "application_type": "both",
+      "slot_key": "photograph",
+      "label": "Passport-size photograph",
+      "description": "Passport-size photograph.",
+      "requirement_type": "mandatory",
+      "condition": null,
+      "accepted_formats": [
+        "pdf",
+        "jpg",
+        "jpeg",
+        "png"
+      ],
+      "max_size_mb": 5,
+      "expected_document_type": "student_photograph",
+      "sequence": 8,
+      "ai_validation_policy": {
+        "role": "advisory_only",
+        "authenticity_proof": false,
+        "human_verification_required": true
+      },
+      "source_reference": "Post-Matric required_documents.json (§6, pp.12-13; MoTA guideline 15 Mar 2023): Passport-size photograph",
+      "is_active": true
+    },
+    {
+      "application_type": "both",
+      "slot_key": "bank_details",
+      "label": "Bank details",
+      "description": "Required for DBT but not listed as a universal scanned document in section 6; may be collected as structured bank details.",
+      "requirement_type": "informational",
+      "condition": null,
+      "accepted_formats": [
+        "pdf",
+        "jpg",
+        "jpeg",
+        "png"
+      ],
+      "max_size_mb": 5,
+      "expected_document_type": "bank_details",
+      "sequence": 9,
+      "ai_validation_policy": {
+        "role": "advisory_only",
+        "authenticity_proof": false,
+        "human_verification_required": true
+      },
+      "source_reference": "Post-Matric required_documents.json (§6, pp.12-13; MoTA guideline 15 Mar 2023): Bank details",
+      "is_active": true
+    }
+  ],
+  "benefit_components": [
+    {
+      "component_key": "pmt_group_i_hosteller",
+      "label": "Stipend Group I — Hosteller (₹1200 × 10 months)",
+      "calc_kind": "per_month_fixed",
+      "applies_to": {
+        "all": [
+          {
+            "fact": "form.course_group",
+            "equals": "I"
+          },
+          {
+            "fact": "form.accommodation_type",
+            "equals": "hosteller"
+          }
+        ]
+      },
+      "rate": 1200,
+      "months": 10,
+      "params": null,
+      "is_additive": true,
+      "reference_note": null,
+      "source_reference": "Post-Matric Guidelines 15 Mar 2023 Table 2 p7 / Note 4 p8 (scholarship_amounts.csv, scheme_profile.json)",
+      "sequence": 1,
+      "is_active": true
+    },
+    {
+      "component_key": "pmt_group_i_day",
+      "label": "Stipend Group I — Day Scholar (₹550 × 10 months)",
+      "calc_kind": "per_month_fixed",
+      "applies_to": {
+        "all": [
+          {
+            "fact": "form.course_group",
+            "equals": "I"
+          },
+          {
+            "fact": "form.accommodation_type",
+            "equals": "day_scholar"
+          }
+        ]
+      },
+      "rate": 550,
+      "months": 10,
+      "params": null,
+      "is_additive": true,
+      "reference_note": null,
+      "source_reference": "Post-Matric Guidelines 15 Mar 2023 Table 2 p7 / Note 4 p8 (scholarship_amounts.csv, scheme_profile.json)",
+      "sequence": 2,
+      "is_active": true
+    },
+    {
+      "component_key": "pmt_group_ii_hosteller",
+      "label": "Stipend Group II — Hosteller (₹820 × 10 months)",
+      "calc_kind": "per_month_fixed",
+      "applies_to": {
+        "all": [
+          {
+            "fact": "form.course_group",
+            "equals": "II"
+          },
+          {
+            "fact": "form.accommodation_type",
+            "equals": "hosteller"
+          }
+        ]
+      },
+      "rate": 820,
+      "months": 10,
+      "params": null,
+      "is_additive": true,
+      "reference_note": null,
+      "source_reference": "Post-Matric Guidelines 15 Mar 2023 Table 2 p7 / Note 4 p8 (scholarship_amounts.csv, scheme_profile.json)",
+      "sequence": 3,
+      "is_active": true
+    },
+    {
+      "component_key": "pmt_group_ii_day",
+      "label": "Stipend Group II — Day Scholar (₹530 × 10 months)",
+      "calc_kind": "per_month_fixed",
+      "applies_to": {
+        "all": [
+          {
+            "fact": "form.course_group",
+            "equals": "II"
+          },
+          {
+            "fact": "form.accommodation_type",
+            "equals": "day_scholar"
+          }
+        ]
+      },
+      "rate": 530,
+      "months": 10,
+      "params": null,
+      "is_additive": true,
+      "reference_note": null,
+      "source_reference": "Post-Matric Guidelines 15 Mar 2023 Table 2 p7 / Note 4 p8 (scholarship_amounts.csv, scheme_profile.json)",
+      "sequence": 4,
+      "is_active": true
+    },
+    {
+      "component_key": "pmt_group_iii_hosteller",
+      "label": "Stipend Group III — Hosteller (₹570 × 10 months)",
+      "calc_kind": "per_month_fixed",
+      "applies_to": {
+        "all": [
+          {
+            "fact": "form.course_group",
+            "equals": "III"
+          },
+          {
+            "fact": "form.accommodation_type",
+            "equals": "hosteller"
+          }
+        ]
+      },
+      "rate": 570,
+      "months": 10,
+      "params": null,
+      "is_additive": true,
+      "reference_note": null,
+      "source_reference": "Post-Matric Guidelines 15 Mar 2023 Table 2 p7 / Note 4 p8 (scholarship_amounts.csv, scheme_profile.json)",
+      "sequence": 5,
+      "is_active": true
+    },
+    {
+      "component_key": "pmt_group_iii_day",
+      "label": "Stipend Group III — Day Scholar (₹300 × 10 months)",
+      "calc_kind": "per_month_fixed",
+      "applies_to": {
+        "all": [
+          {
+            "fact": "form.course_group",
+            "equals": "III"
+          },
+          {
+            "fact": "form.accommodation_type",
+            "equals": "day_scholar"
+          }
+        ]
+      },
+      "rate": 300,
+      "months": 10,
+      "params": null,
+      "is_additive": true,
+      "reference_note": null,
+      "source_reference": "Post-Matric Guidelines 15 Mar 2023 Table 2 p7 / Note 4 p8 (scholarship_amounts.csv, scheme_profile.json)",
+      "sequence": 6,
+      "is_active": true
+    },
+    {
+      "component_key": "pmt_group_iv_hosteller",
+      "label": "Stipend Group IV — Hosteller (₹380 × 10 months)",
+      "calc_kind": "per_month_fixed",
+      "applies_to": {
+        "all": [
+          {
+            "fact": "form.course_group",
+            "equals": "IV"
+          },
+          {
+            "fact": "form.accommodation_type",
+            "equals": "hosteller"
+          }
+        ]
+      },
+      "rate": 380,
+      "months": 10,
+      "params": null,
+      "is_additive": true,
+      "reference_note": null,
+      "source_reference": "Post-Matric Guidelines 15 Mar 2023 Table 2 p7 / Note 4 p8 (scholarship_amounts.csv, scheme_profile.json)",
+      "sequence": 7,
+      "is_active": true
+    },
+    {
+      "component_key": "pmt_group_iv_day",
+      "label": "Stipend Group IV — Day Scholar (₹230 × 10 months)",
+      "calc_kind": "per_month_fixed",
+      "applies_to": {
+        "all": [
+          {
+            "fact": "form.course_group",
+            "equals": "IV"
+          },
+          {
+            "fact": "form.accommodation_type",
+            "equals": "day_scholar"
+          }
+        ]
+      },
+      "rate": 230,
+      "months": 10,
+      "params": null,
+      "is_additive": true,
+      "reference_note": null,
+      "source_reference": "Post-Matric Guidelines 15 Mar 2023 Table 2 p7 / Note 4 p8 (scholarship_amounts.csv, scheme_profile.json)",
+      "sequence": 8,
+      "is_active": true
+    },
+    {
+      "component_key": "pmt_disability_hosteller",
+      "label": "Additional Disability Allowance — Hosteller (₹800 × 12 months)",
+      "calc_kind": "per_month_fixed",
+      "applies_to": {
+        "all": [
+          {
+            "fact": "form.accommodation_type",
+            "equals": "hosteller"
+          },
+          {
+            "fact": "form.disability_allowance_claimed",
+            "equals": true
+          },
+          {
+            "fact": "documents.disability_certificate",
+            "equals": "valid"
+          }
+        ]
+      },
+      "rate": 800,
+      "months": 12,
+      "params": null,
+      "is_additive": true,
+      "reference_note": null,
+      "source_reference": "Post-Matric Guidelines 15 Mar 2023 Table 2 p7 / Note 4 p8 (scholarship_amounts.csv, scheme_profile.json) (Note 4 p8)",
+      "sequence": 9,
+      "is_active": true
+    },
+    {
+      "component_key": "pmt_disability_day",
+      "label": "Additional Disability Allowance — Day Scholar (₹600 × 12 months)",
+      "calc_kind": "per_month_fixed",
+      "applies_to": {
+        "all": [
+          {
+            "fact": "form.accommodation_type",
+            "equals": "day_scholar"
+          },
+          {
+            "fact": "form.disability_allowance_claimed",
+            "equals": true
+          },
+          {
+            "fact": "documents.disability_certificate",
+            "equals": "valid"
+          }
+        ]
+      },
+      "rate": 600,
+      "months": 12,
+      "params": null,
+      "is_additive": true,
+      "reference_note": null,
+      "source_reference": "Post-Matric Guidelines 15 Mar 2023 Table 2 p7 / Note 4 p8 (scholarship_amounts.csv, scheme_profile.json) (Note 4 p8)",
+      "sequence": 10,
+      "is_active": true
+    },
+    {
+      "component_key": "pmt_fee_cap_engineering",
+      "label": "Private institution annual fee ceiling — Engineering (₹250,000)",
+      "calc_kind": "fee_cap_reference",
+      "applies_to": {
+        "all": [
+          {
+            "fact": "form.institution_management",
+            "equals": "private"
+          },
+          {
+            "fact": "form.private_fee_cap_category",
+            "equals": "engineering"
+          }
+        ]
+      },
+      "rate": 250000,
+      "months": null,
+      "params": {
+        "scope": "private_institution",
+        "course_category": "engineering",
+        "simulation_included": false
+      },
+      "is_additive": false,
+      "reference_note": "Reference ceiling only; excluded from simulated stipend totals (ADR-021). Compulsory non-refundable fees fixed by State Fee Fixation Committee.",
+      "source_reference": "Post-Matric Guidelines 15 Mar 2023 Table 2 p7 / Note 4 p8 (scholarship_amounts.csv, scheme_profile.json) (private institution fee caps)",
+      "sequence": 11,
+      "is_active": true
+    },
+    {
+      "component_key": "pmt_fee_cap_mbbs_ms_md",
+      "label": "Private institution annual fee ceiling — MBBS/MS/MD (₹600,000)",
+      "calc_kind": "fee_cap_reference",
+      "applies_to": {
+        "all": [
+          {
+            "fact": "form.institution_management",
+            "equals": "private"
+          },
+          {
+            "fact": "form.private_fee_cap_category",
+            "equals": "mbbs_ms_md"
+          }
+        ]
+      },
+      "rate": 600000,
+      "months": null,
+      "params": {
+        "scope": "private_institution",
+        "course_category": "mbbs_ms_md",
+        "simulation_included": false
+      },
+      "is_additive": false,
+      "reference_note": "Reference ceiling only; excluded from simulated stipend totals (ADR-021). Compulsory non-refundable fees fixed by State Fee Fixation Committee.",
+      "source_reference": "Post-Matric Guidelines 15 Mar 2023 Table 2 p7 / Note 4 p8 (scholarship_amounts.csv, scheme_profile.json) (private institution fee caps)",
+      "sequence": 12,
+      "is_active": true
+    },
+    {
+      "component_key": "pmt_fee_cap_other",
+      "label": "Private institution annual fee ceiling — Other courses (₹100,000)",
+      "calc_kind": "fee_cap_reference",
+      "applies_to": {
+        "all": [
+          {
+            "fact": "form.institution_management",
+            "equals": "private"
+          },
+          {
+            "fact": "form.private_fee_cap_category",
+            "equals": "other"
+          }
+        ]
+      },
+      "rate": 100000,
+      "months": null,
+      "params": {
+        "scope": "private_institution",
+        "course_category": "other",
+        "simulation_included": false
+      },
+      "is_additive": false,
+      "reference_note": "Reference ceiling only; excluded from simulated stipend totals (ADR-021). Compulsory non-refundable fees fixed by State Fee Fixation Committee.",
+      "source_reference": "Post-Matric Guidelines 15 Mar 2023 Table 2 p7 / Note 4 p8 (scholarship_amounts.csv, scheme_profile.json) (private institution fee caps)",
+      "sequence": 13,
+      "is_active": true
+    }
+  ],
+  "workflow": {
+    "version_label": "v1",
+    "status": "active",
+    "notes": "[Provisional configuration derived from repository research summaries; Pending verification OQ-08.] Institution review -> District review -> State/UT review -> Approved/Rejected. District-stage applicability is pending verification; State/UT awards even if the student studies elsewhere.",
+    "student_withdrawal": "before_review",
+    "stages": [
+      {
+        "stage_key": "INSTITUTION_REVIEW",
+        "label": "Institution Review",
+        "sequence": 1,
+        "is_review_stage": true,
+        "is_terminal": false,
+        "description": "Institution Nodal Officer verifies the application."
+      },
+      {
+        "stage_key": "DISTRICT_REVIEW",
+        "label": "District Review",
+        "sequence": 2,
+        "is_review_stage": true,
+        "is_terminal": false,
+        "description": "District Nodal Officer reviews forwarded applications."
+      },
+      {
+        "stage_key": "STATE_REVIEW",
+        "label": "State/UT Review",
+        "sequence": 3,
+        "is_review_stage": true,
+        "is_terminal": false,
+        "description": "State/UT Nodal Officer approves or rejects."
+      },
+      {
+        "stage_key": "APPROVED",
+        "label": "Approved",
+        "sequence": 4,
+        "is_review_stage": false,
+        "is_terminal": true,
+        "description": "Approved by State/UT authority; sanction is generated separately."
+      },
+      {
+        "stage_key": "REJECTED",
+        "label": "Rejected",
+        "sequence": 5,
+        "is_review_stage": false,
+        "is_terminal": true,
+        "description": "Rejected with recorded reason."
+      }
+    ],
+    "transitions": [
+      {
+        "from_stage_key": "INSTITUTION_REVIEW",
+        "action_key": "verify_forward",
+        "to_stage_key": "DISTRICT_REVIEW",
+        "allowed_role_codes": [
+          "INSTITUTION_OFFICER"
+        ],
+        "requires_reason": false,
+        "requires_remarks": false,
+        "requires_correction_items": false,
+        "condition": null,
+        "sequence": 1,
+        "is_active": true
+      },
+      {
+        "from_stage_key": "INSTITUTION_REVIEW",
+        "action_key": "request_correction",
+        "to_stage_key": "__CORRECTION__",
+        "allowed_role_codes": [
+          "INSTITUTION_OFFICER"
+        ],
+        "requires_reason": true,
+        "requires_remarks": false,
+        "requires_correction_items": true,
+        "condition": null,
+        "sequence": 2,
+        "is_active": true
+      },
+      {
+        "from_stage_key": "INSTITUTION_REVIEW",
+        "action_key": "remark",
+        "to_stage_key": "INSTITUTION_REVIEW",
+        "allowed_role_codes": [
+          "INSTITUTION_OFFICER"
+        ],
+        "requires_reason": false,
+        "requires_remarks": true,
+        "requires_correction_items": false,
+        "condition": null,
+        "sequence": 3,
+        "is_active": true
+      },
+      {
+        "from_stage_key": "INSTITUTION_REVIEW",
+        "action_key": "reject",
+        "to_stage_key": "REJECTED",
+        "allowed_role_codes": [
+          "INSTITUTION_OFFICER"
+        ],
+        "requires_reason": true,
+        "requires_remarks": false,
+        "requires_correction_items": false,
+        "condition": null,
+        "sequence": 4,
+        "is_active": true
+      },
+      {
+        "from_stage_key": "DISTRICT_REVIEW",
+        "action_key": "verify_forward",
+        "to_stage_key": "STATE_REVIEW",
+        "allowed_role_codes": [
+          "DISTRICT_OFFICER"
+        ],
+        "requires_reason": false,
+        "requires_remarks": false,
+        "requires_correction_items": false,
+        "condition": null,
+        "sequence": 5,
+        "is_active": true
+      },
+      {
+        "from_stage_key": "DISTRICT_REVIEW",
+        "action_key": "request_correction",
+        "to_stage_key": "__CORRECTION__",
+        "allowed_role_codes": [
+          "DISTRICT_OFFICER"
+        ],
+        "requires_reason": true,
+        "requires_remarks": false,
+        "requires_correction_items": true,
+        "condition": null,
+        "sequence": 6,
+        "is_active": true
+      },
+      {
+        "from_stage_key": "DISTRICT_REVIEW",
+        "action_key": "remark",
+        "to_stage_key": "DISTRICT_REVIEW",
+        "allowed_role_codes": [
+          "DISTRICT_OFFICER"
+        ],
+        "requires_reason": false,
+        "requires_remarks": true,
+        "requires_correction_items": false,
+        "condition": null,
+        "sequence": 7,
+        "is_active": true
+      },
+      {
+        "from_stage_key": "DISTRICT_REVIEW",
+        "action_key": "reject",
+        "to_stage_key": "REJECTED",
+        "allowed_role_codes": [
+          "DISTRICT_OFFICER"
+        ],
+        "requires_reason": true,
+        "requires_remarks": false,
+        "requires_correction_items": false,
+        "condition": null,
+        "sequence": 8,
+        "is_active": true
+      },
+      {
+        "from_stage_key": "STATE_REVIEW",
+        "action_key": "approve",
+        "to_stage_key": "APPROVED",
+        "allowed_role_codes": [
+          "STATE_OFFICER"
+        ],
+        "requires_reason": false,
+        "requires_remarks": false,
+        "requires_correction_items": false,
+        "condition": null,
+        "sequence": 9,
+        "is_active": true
+      },
+      {
+        "from_stage_key": "STATE_REVIEW",
+        "action_key": "reject",
+        "to_stage_key": "REJECTED",
+        "allowed_role_codes": [
+          "STATE_OFFICER"
+        ],
+        "requires_reason": true,
+        "requires_remarks": false,
+        "requires_correction_items": false,
+        "condition": null,
+        "sequence": 10,
+        "is_active": true
+      },
+      {
+        "from_stage_key": "STATE_REVIEW",
+        "action_key": "request_correction",
+        "to_stage_key": "__CORRECTION__",
+        "allowed_role_codes": [
+          "STATE_OFFICER"
+        ],
+        "requires_reason": true,
+        "requires_remarks": false,
+        "requires_correction_items": true,
+        "condition": null,
+        "sequence": 11,
+        "is_active": true
+      },
+      {
+        "from_stage_key": "STATE_REVIEW",
+        "action_key": "remark",
+        "to_stage_key": "STATE_REVIEW",
+        "allowed_role_codes": [
+          "STATE_OFFICER"
+        ],
+        "requires_reason": false,
+        "requires_remarks": true,
+        "requires_correction_items": false,
+        "condition": null,
+        "sequence": 12,
+        "is_active": true
+      }
+    ]
+  }
+}

@@ -1,0 +1,1473 @@
+{
+  "scheme_code": "MOTA_PRE_MATRIC_ST",
+  "academic_year": "2025-26",
+  "version_label": "v3",
+  "guideline_title": "Guidelines for Pre-Matric Scholarship for ST Students studying in Classes IX and X (17 October 2022)",
+  "guideline_date": "2022-10-17",
+  "guideline_url": "https://tribal.nic.in/downloads/guidelines/pre-matric/guidelines-Pre-matric-17-Oct-2022.pdf",
+  "source_notes": "[Pending verification] Guideline coverage 2021-22 to 2025-26; continuation/amendment for 2026-27 not yet sourced (OQ-01). Seeded active version is 2025-26. Rules preserve research failure_result semantics (mostly manual_review); research-only operators/severities are documented in ADR-023. PM002 is mapped to derived.tribe_listed_for_domicile which stays MISSING until an official notified-ST list is seeded (OQ-10). The income certificate (PMDOC004) and rules PM009/PMR007 are not required for an orphan supported by a guardian, applying the documented income-condition exception (PM008; test case PM_ELG_004).",
+  "effective_from": "2022-10-17",
+  "effective_to": null,
+  "rules": [
+    {
+      "rule_set": "eligibility",
+      "rule_code": "PM001",
+      "sequence": 1,
+      "name": "Scheduled Tribe Category",
+      "description": null,
+      "field_key": "profile.category",
+      "operator": "equals",
+      "expected_value": "ST",
+      "severity": "mandatory",
+      "failure_result": "manual_review",
+      "applies_when": null,
+      "pass_message": null,
+      "fail_message": "The applicant's Scheduled Tribe category must be verified using the certificate issued by the competent authority.",
+      "missing_message": null,
+      "source_reference": "MoTA Pre-Matric Scholarship Guidelines dated 17 October 2022 §3.2 - Eligibility p.3",
+      "notes": "The system may check the declared category and certificate details, but the competent authority's certificate verification is required.",
+      "policy_sources": null,
+      "is_active": true
+    },
+    {
+      "rule_set": "eligibility",
+      "rule_code": "PM002",
+      "sequence": 2,
+      "name": "Tribe Must Be Recognised in Domicile State or UT",
+      "description": null,
+      "field_key": "derived.tribe_listed_for_domicile",
+      "operator": "equals",
+      "expected_value": true,
+      "severity": "mandatory",
+      "failure_result": "manual_review",
+      "applies_when": null,
+      "pass_message": null,
+      "fail_message": "The applicant's Scheduled Tribe must be recognised in the State or Union Territory of domicile.",
+      "missing_message": null,
+      "source_reference": "MoTA Pre-Matric Scholarship Guidelines dated 17 October 2022 §3.2 - Eligibility p.3",
+      "notes": "Do not determine tribe recognition using a generic nationwide list alone. Verification must consider the applicable State or UT. Mapped to derived notified-ST-list fact; MISSING until an official list is seeded (OQ-10).",
+      "policy_sources": null,
+      "is_active": true
+    },
+    {
+      "rule_set": "eligibility",
+      "rule_code": "PM003",
+      "sequence": 3,
+      "name": "Eligible Class",
+      "description": null,
+      "field_key": "form.class_level",
+      "operator": "in",
+      "expected_value": [
+        "IX",
+        "X"
+      ],
+      "severity": "mandatory",
+      "failure_result": "fail",
+      "applies_when": null,
+      "pass_message": null,
+      "fail_message": "This scholarship is intended for eligible ST students studying in Class IX or Class X.",
+      "missing_message": null,
+      "source_reference": "MoTA Pre-Matric Scholarship Guidelines dated 17 October 2022 §1 - Objective and 3.2 - Eligibility p.1",
+      "notes": null,
+      "policy_sources": null,
+      "is_active": true
+    },
+    {
+      "rule_set": "eligibility",
+      "rule_code": "PM004",
+      "sequence": 4,
+      "name": "Recognised School",
+      "description": null,
+      "field_key": "institution.recognition_status",
+      "operator": "in",
+      "expected_value": [
+        "government_school",
+        "government_recognised_school",
+        "school_recognised_by_central_or_state_board"
+      ],
+      "severity": "mandatory",
+      "failure_result": "manual_review",
+      "applies_when": null,
+      "pass_message": null,
+      "fail_message": "The applicant must study in a government school or a school recognised by the Government or the relevant Central or State Board.",
+      "missing_message": null,
+      "source_reference": "MoTA Pre-Matric Scholarship Guidelines dated 17 October 2022 §3.2 - Eligibility p.3",
+      "notes": "If the institution's recognition status cannot be verified automatically, send the application for officer review.",
+      "policy_sources": null,
+      "is_active": true
+    },
+    {
+      "rule_set": "eligibility",
+      "rule_code": "PM005",
+      "sequence": 5,
+      "name": "Annual Family Income Limit",
+      "description": null,
+      "field_key": "derived.family_income_total",
+      "operator": "less_than_or_equal",
+      "expected_value": 250000,
+      "severity": "mandatory",
+      "failure_result": "fail",
+      "applies_when": {
+        "not": {
+          "fact": "derived.is_orphan_under_guardian",
+          "equals": true
+        }
+      },
+      "pass_message": null,
+      "fail_message": "The annual gross family income must not exceed INR 2,50,000.",
+      "missing_message": null,
+      "source_reference": "MoTA Pre-Matric Scholarship Guidelines dated 17 October 2022 §3.2 - Eligibility and income calculation p.3",
+      "notes": "Use gross income from the sources specified in the guideline. Do not independently apply tax deductions or exemptions. If the income calculation or certificate is unclear, return manual_review.",
+      "policy_sources": null,
+      "is_active": true
+    },
+    {
+      "rule_set": "eligibility",
+      "rule_code": "PM006",
+      "sequence": 6,
+      "name": "Income Calculation When Both Parents Are Working",
+      "description": null,
+      "field_key": "derived.family_income_total",
+      "operator": "equals_sum_of",
+      "expected_value": [
+        "profile.father_annual_income",
+        "profile.mother_annual_income"
+      ],
+      "severity": "mandatory",
+      "failure_result": "manual_review",
+      "applies_when": {
+        "fact": "profile.guardian_status",
+        "equals": "both_parents"
+      },
+      "pass_message": null,
+      "fail_message": "When both parents are working, their gross annual incomes must be considered together for the family income calculation.",
+      "missing_message": null,
+      "source_reference": "MoTA Pre-Matric Scholarship Guidelines dated 17 October 2022 §3.2 - Income calculation p.3",
+      "notes": "Other earning family members' income is not included under the guideline's stated calculation. Verify the income certificate and supporting details.",
+      "policy_sources": null,
+      "is_active": true
+    },
+    {
+      "rule_set": "eligibility",
+      "rule_code": "PM007",
+      "sequence": 7,
+      "name": "Income Calculation When Only One Parent Is Alive",
+      "description": null,
+      "field_key": "derived.family_income_total",
+      "operator": "is_present",
+      "expected_value": null,
+      "severity": "mandatory",
+      "failure_result": "manual_review",
+      "applies_when": {
+        "fact": "profile.guardian_status",
+        "equals": "one_parent_alive"
+      },
+      "pass_message": null,
+      "fail_message": "When only one parent is alive, the income of the surviving parent is considered.",
+      "missing_message": null,
+      "source_reference": "MoTA Pre-Matric Scholarship Guidelines dated 17 October 2022 §3.2 - Income calculation p.3",
+      "notes": "If the family circumstances or supporting evidence are unclear, send the case for manual verification. Normalised operator: derived.family_income_total must be unambiguous (single surviving parent's income).",
+      "policy_sources": null,
+      "is_active": true
+    },
+    {
+      "rule_set": "eligibility",
+      "rule_code": "PM008",
+      "sequence": 8,
+      "name": "Income Condition for Orphan Students Supported by a Guardian",
+      "description": null,
+      "field_key": "derived.is_orphan_under_guardian",
+      "operator": "equals",
+      "expected_value": true,
+      "severity": "exception",
+      "failure_result": "not_applicable",
+      "applies_when": null,
+      "pass_message": null,
+      "fail_message": "The family income condition does not apply to an orphan student supported by a guardian, as specified in the guideline.",
+      "missing_message": null,
+      "source_reference": "MoTA Pre-Matric Scholarship Guidelines dated 17 October 2022 §3.2 - Income calculation p.3",
+      "notes": "This exception applies only when the applicant meets the stated orphan and guardian-supported circumstances. Supporting evidence and applicability must be verified by an officer. Do not automatically apply this exception to every student living with a guardian.",
+      "policy_sources": null,
+      "is_active": true
+    },
+    {
+      "rule_set": "eligibility",
+      "rule_code": "PM009",
+      "sequence": 9,
+      "name": "Income Certificate Validity",
+      "description": null,
+      "field_key": "documents.income_certificate",
+      "operator": "valid_for_class_IX_and_X",
+      "expected_value": true,
+      "severity": "mandatory",
+      "failure_result": "manual_review",
+      "applies_when": {
+        "not": {
+          "fact": "derived.is_orphan_under_guardian",
+          "equals": true
+        }
+      },
+      "pass_message": null,
+      "fail_message": "The income certificate should meet the scheme's timing and validity requirements.",
+      "missing_message": null,
+      "source_reference": "MoTA Pre-Matric Scholarship Guidelines dated 17 October 2022 §3.2 - Income certificate p.3",
+      "notes": "The guideline states that the income certificate is obtained once at admission to Class IX and remains valid for Class X. It should be issued in the same year as admission to Class IX. For salaried parents, the previous financial year's income is considered. Orphan students supported by a guardian are exempt from the income condition and therefore from income-certificate validity (PM008 exception).",
+      "policy_sources": null,
+      "is_active": true
+    },
+    {
+      "rule_set": "eligibility",
+      "rule_code": "PM010",
+      "sequence": 10,
+      "name": "Scheduled Bank Account",
+      "description": null,
+      "field_key": "profile.bank_account_type",
+      "operator": "equals",
+      "expected_value": "scheduled_bank_account",
+      "severity": "mandatory",
+      "failure_result": "manual_review",
+      "applies_when": null,
+      "pass_message": null,
+      "fail_message": "A valid account in a scheduled bank is required for scholarship payment.",
+      "missing_message": null,
+      "source_reference": "MoTA Pre-Matric Scholarship Guidelines dated 17 October 2022 §3.2 - Eligibility and application procedure p.3",
+      "notes": "The account may be in the student's or parent's name as permitted by the guideline. The account must be active and non-dormant. Do not collect or expose complete bank account details in AI training datasets.",
+      "policy_sources": null,
+      "is_active": true
+    },
+    {
+      "rule_set": "eligibility",
+      "rule_code": "PM011",
+      "sequence": 11,
+      "name": "Aadhaar and Mobile Linkage",
+      "description": null,
+      "field_key": "profile.bank_linkage_status",
+      "operator": "equals",
+      "expected_value": "linked",
+      "severity": "mandatory",
+      "failure_result": "manual_review",
+      "applies_when": null,
+      "pass_message": null,
+      "fail_message": "The required Aadhaar and mobile linkage status must be verified according to the applicable scheme and payment process.",
+      "missing_message": null,
+      "source_reference": "MoTA Pre-Matric Scholarship Guidelines dated 17 October 2022 §3.2 - Eligibility and application procedure p.3",
+      "notes": "The project must use synthetic or masked identity data. Do not implement real Aadhaar authentication or store full Aadhaar numbers in AI datasets.",
+      "policy_sources": null,
+      "is_active": true
+    },
+    {
+      "rule_set": "eligibility",
+      "rule_code": "PM012",
+      "sequence": 12,
+      "name": "No Other Scholarship at the Same Time",
+      "description": null,
+      "field_key": "form.other_scholarship",
+      "operator": "equals",
+      "expected_value": false,
+      "severity": "mandatory",
+      "failure_result": "manual_review",
+      "applies_when": null,
+      "pass_message": null,
+      "fail_message": "The applicant should not be receiving another scholarship simultaneously.",
+      "missing_message": null,
+      "source_reference": "MoTA Pre-Matric Scholarship Guidelines dated 17 October 2022 §3.2 - Eligibility p.3",
+      "notes": "If another scholarship is declared or detected, send the case for officer review to determine whether the schemes overlap and whether the applicant is eligible. Do not automatically reject based only on an ambiguous declaration.",
+      "policy_sources": null,
+      "is_active": true
+    },
+    {
+      "rule_set": "eligibility",
+      "rule_code": "PM013",
+      "sequence": 13,
+      "name": "One Scholarship Award per Class",
+      "description": null,
+      "field_key": "form.previous_award_for_same_class",
+      "operator": "equals",
+      "expected_value": false,
+      "severity": "mandatory",
+      "failure_result": "fail",
+      "applies_when": null,
+      "pass_message": null,
+      "fail_message": "A student cannot receive the scholarship again for the same class.",
+      "missing_message": null,
+      "source_reference": "MoTA Pre-Matric Scholarship Guidelines dated 17 October 2022 §3.2 - Eligibility p.3",
+      "notes": "Check the student's previous award history for the same class. If reliable award-history data is unavailable, return manual_review instead of assuming that no previous award exists.",
+      "policy_sources": null,
+      "is_active": true
+    },
+    {
+      "rule_set": "eligibility",
+      "rule_code": "PM014",
+      "sequence": 14,
+      "name": "Domicile State Processes the Application",
+      "description": null,
+      "field_key": "application.processing_state",
+      "operator": "equals_field",
+      "expected_value": "profile.domicile_state",
+      "severity": "mandatory",
+      "failure_result": "manual_review",
+      "applies_when": null,
+      "pass_message": null,
+      "fail_message": "The application should be processed by the State or UT of the student's domicile.",
+      "missing_message": null,
+      "source_reference": "MoTA Pre-Matric Scholarship Guidelines dated 17 October 2022 §2 - Scope and 4 - Application procedure p.2",
+      "notes": "A student studying in another State should still be routed to the domicile State or UT for processing, as applicable under the guideline. Processing State/UT (application.processing_state) must match the student's domicile State/UT (profile.domicile_state).",
+      "policy_sources": null,
+      "is_active": true
+    },
+    {
+      "rule_set": "eligibility",
+      "rule_code": "PM015",
+      "sequence": 15,
+      "name": "Good Conduct",
+      "description": null,
+      "field_key": "form.good_conduct_status",
+      "operator": "equals",
+      "expected_value": true,
+      "severity": "mandatory",
+      "failure_result": "manual_review",
+      "applies_when": null,
+      "pass_message": null,
+      "fail_message": "The scholarship is subject to the student's good conduct.",
+      "missing_message": null,
+      "source_reference": "MoTA Pre-Matric Scholarship Guidelines dated 17 October 2022 §3.5 - Duration and renewal p.5",
+      "notes": "The guideline does not define an automated conduct-scoring formula. Use institution confirmation and officer review.",
+      "policy_sources": null,
+      "is_active": true
+    },
+    {
+      "rule_set": "eligibility",
+      "rule_code": "PM016",
+      "sequence": 16,
+      "name": "Regular Attendance",
+      "description": null,
+      "field_key": "form.regular_attendance_confirmed",
+      "operator": "equals",
+      "expected_value": true,
+      "severity": "mandatory",
+      "failure_result": "manual_review",
+      "applies_when": null,
+      "pass_message": null,
+      "fail_message": "The scholarship is subject to regular attendance.",
+      "missing_message": null,
+      "source_reference": "MoTA Pre-Matric Scholarship Guidelines dated 17 October 2022 §3.5 - Duration and renewal p.5",
+      "notes": "The cited central guideline states regular attendance but does not specify a universal numeric attendance percentage. Do not invent a central percentage threshold. Any State-specific attendance rule must be stored separately and verified.",
+      "policy_sources": null,
+      "is_active": true
+    },
+    {
+      "rule_set": "renewal",
+      "rule_code": "PMR001",
+      "sequence": 1,
+      "name": "Previous Scholarship Record",
+      "description": null,
+      "field_key": "form.previous_class",
+      "operator": "equals",
+      "expected_value": "IX",
+      "severity": "mandatory",
+      "failure_result": "manual_review",
+      "applies_when": null,
+      "pass_message": null,
+      "fail_message": "The renewal application must be associated with the student's previous Class IX scholarship record.",
+      "missing_message": null,
+      "source_reference": "Project-derived renewal rule from the research package continuation requirements (no official source object; [Pending verification])",
+      "notes": "Use the previous application or award record to establish the renewal link. If the record cannot be found, refer the case for officer verification. Project rule derived from guideline continuation requirements in the research package (no official source object).",
+      "policy_sources": null,
+      "is_active": true
+    },
+    {
+      "rule_set": "renewal",
+      "rule_code": "PMR002",
+      "sequence": 2,
+      "name": "Promotion to Class X",
+      "description": null,
+      "field_key": "form.class_level",
+      "operator": "equals",
+      "expected_value": "X",
+      "severity": "mandatory",
+      "failure_result": "fail",
+      "applies_when": null,
+      "pass_message": null,
+      "fail_message": "This renewal process is intended for a student progressing from Class IX to Class X.",
+      "missing_message": null,
+      "source_reference": "Project-derived renewal rule from the research package continuation requirements (no official source object; [Pending verification])",
+      "notes": "Project rule derived from guideline continuation requirements in the research package (no official source object).",
+      "policy_sources": null,
+      "is_active": true
+    },
+    {
+      "rule_set": "renewal",
+      "rule_code": "PMR003",
+      "sequence": 3,
+      "name": "Passed Class IX",
+      "description": null,
+      "field_key": "form.previous_class_result",
+      "operator": "equals",
+      "expected_value": "pass",
+      "severity": "mandatory",
+      "failure_result": "fail",
+      "applies_when": null,
+      "pass_message": null,
+      "fail_message": "The student must pass Class IX to qualify for renewal in Class X.",
+      "missing_message": null,
+      "source_reference": "Project-derived renewal rule from the research package continuation requirements (no official source object; [Pending verification])",
+      "notes": "The result must be supported by the institution's academic record or marksheet and verified by the authorised officer. Project rule derived from guideline continuation requirements in the research package (no official source object).",
+      "policy_sources": null,
+      "is_active": true
+    },
+    {
+      "rule_set": "renewal",
+      "rule_code": "PMR004",
+      "sequence": 4,
+      "name": "Good Conduct",
+      "description": null,
+      "field_key": "form.good_conduct_status",
+      "operator": "equals",
+      "expected_value": true,
+      "severity": "mandatory",
+      "failure_result": "manual_review",
+      "applies_when": null,
+      "pass_message": null,
+      "fail_message": "Renewal is subject to the student's good conduct.",
+      "missing_message": null,
+      "source_reference": "Project-derived renewal rule from the research package continuation requirements (no official source object; [Pending verification])",
+      "notes": "Do not create an automated conduct score. Use institution confirmation and officer verification. Project rule derived from guideline continuation requirements in the research package (no official source object).",
+      "policy_sources": null,
+      "is_active": true
+    },
+    {
+      "rule_set": "renewal",
+      "rule_code": "PMR005",
+      "sequence": 5,
+      "name": "Regular Attendance",
+      "description": null,
+      "field_key": "form.regular_attendance_confirmed",
+      "operator": "equals",
+      "expected_value": true,
+      "severity": "mandatory",
+      "failure_result": "manual_review",
+      "applies_when": null,
+      "pass_message": null,
+      "fail_message": "Renewal is subject to regular attendance.",
+      "missing_message": null,
+      "source_reference": "Project-derived renewal rule from the research package continuation requirements (no official source object; [Pending verification])",
+      "notes": "The central guideline does not specify a universal numeric attendance percentage. Do not invent one. Store any applicable State-specific threshold separately after verification. Project rule derived from guideline continuation requirements in the research package (no official source object).",
+      "policy_sources": null,
+      "is_active": true
+    },
+    {
+      "rule_set": "renewal",
+      "rule_code": "PMR006",
+      "sequence": 6,
+      "name": "No Repeat Award for the Same Class",
+      "description": null,
+      "field_key": "form.previous_award_for_class_x",
+      "operator": "equals",
+      "expected_value": false,
+      "severity": "mandatory",
+      "failure_result": "fail",
+      "applies_when": null,
+      "pass_message": null,
+      "fail_message": "The scholarship cannot be awarded again for the same class.",
+      "missing_message": null,
+      "source_reference": "Project-derived renewal rule from the research package continuation requirements (no official source object; [Pending verification])",
+      "notes": "Check the available award history. If reliable history is unavailable, send the case for manual review. Project rule derived from guideline continuation requirements in the research package (no official source object).",
+      "policy_sources": null,
+      "is_active": true
+    },
+    {
+      "rule_set": "renewal",
+      "rule_code": "PMR007",
+      "sequence": 7,
+      "name": "Income Certificate Validity",
+      "description": null,
+      "field_key": "documents.income_certificate",
+      "operator": "valid_for_class_X",
+      "expected_value": true,
+      "severity": "mandatory",
+      "failure_result": "manual_review",
+      "applies_when": {
+        "not": {
+          "fact": "derived.is_orphan_under_guardian",
+          "equals": true
+        }
+      },
+      "pass_message": null,
+      "fail_message": "Verify that the income certificate submitted at admission to Class IX remains valid for Class X.",
+      "missing_message": null,
+      "source_reference": "Project-derived renewal rule from the research package continuation requirements (no official source object; [Pending verification])",
+      "notes": "The guideline states that the income certificate is obtained once at admission to Class IX and remains valid for Class X, subject to the stated requirements. Orphan students supported by a guardian are exempt from the income condition. Project rule derived from guideline continuation requirements in the research package (no official source object).",
+      "policy_sources": null,
+      "is_active": true
+    },
+    {
+      "rule_set": "renewal",
+      "rule_code": "PMR008",
+      "sequence": 8,
+      "name": "Continued Compliance with Scheme Conditions",
+      "description": null,
+      "field_key": "application.central_scheme_conditions",
+      "operator": "verified",
+      "expected_value": true,
+      "severity": "mandatory",
+      "failure_result": "manual_review",
+      "applies_when": null,
+      "pass_message": null,
+      "fail_message": "The student's continuing compliance with applicable scheme conditions must be verified.",
+      "missing_message": null,
+      "source_reference": "Project-derived renewal rule from the research package continuation requirements (no official source object; [Pending verification])",
+      "notes": "Re-check relevant conditions such as ST status, domicile, institution recognition, bank details and scholarship overlap where required or where information has changed. Project rule derived from guideline continuation requirements in the research package (no official source object).",
+      "policy_sources": null,
+      "is_active": true
+    },
+    {
+      "rule_set": "renewal",
+      "rule_code": "PMR009",
+      "sequence": 9,
+      "name": "Institute Verification",
+      "description": null,
+      "field_key": "application.institute_nodal_officer_status",
+      "operator": "equals",
+      "expected_value": "verified",
+      "severity": "mandatory",
+      "failure_result": "manual_review",
+      "applies_when": null,
+      "pass_message": null,
+      "fail_message": "The renewal application requires verification by the Institute Nodal Officer.",
+      "missing_message": null,
+      "source_reference": "Project-derived renewal rule from the research package continuation requirements (no official source object; [Pending verification])",
+      "notes": "Project rule derived from guideline continuation requirements in the research package (no official source object).",
+      "policy_sources": null,
+      "is_active": true
+    },
+    {
+      "rule_set": "renewal",
+      "rule_code": "PMR010",
+      "sequence": 10,
+      "name": "Further State or District Verification",
+      "description": null,
+      "field_key": "application.state_or_district_officer_status",
+      "operator": "verified_or_not_yet_processed",
+      "expected_value": true,
+      "severity": "mandatory",
+      "failure_result": "manual_review",
+      "applies_when": null,
+      "pass_message": null,
+      "fail_message": "The application must follow the applicable State or UT verification process.",
+      "missing_message": null,
+      "source_reference": "Project-derived renewal rule from the research package continuation requirements (no official source object; [Pending verification])",
+      "notes": "The system should track the verification stage and route the case to the appropriate authorised officer. It must not create or assume real officer identities. Project rule derived from guideline continuation requirements in the research package (no official source object).",
+      "policy_sources": null,
+      "is_active": true
+    }
+  ],
+  "form_fields": {
+    "fresh": [
+      {
+        "field_key": "form.class_level",
+        "section": "academic",
+        "label": "Current class",
+        "input_type": "select",
+        "required": true,
+        "options": [
+          {
+            "value": "IX",
+            "label": "Class IX"
+          },
+          {
+            "value": "X",
+            "label": "Class X"
+          }
+        ],
+        "validation": null,
+        "help_text": null,
+        "is_active": true,
+        "sequence": 1
+      },
+      {
+        "field_key": "form.accommodation_type",
+        "section": "benefits",
+        "label": "Accommodation type",
+        "input_type": "radio",
+        "required": true,
+        "options": [
+          {
+            "value": "day_scholar",
+            "label": "Day scholar"
+          },
+          {
+            "value": "hosteller",
+            "label": "Hosteller"
+          }
+        ],
+        "validation": null,
+        "help_text": "Day scholar or hosteller for scholarship rate.",
+        "is_active": true,
+        "sequence": 2
+      },
+      {
+        "field_key": "form.school_type",
+        "section": "institution",
+        "label": "School type",
+        "input_type": "select",
+        "required": true,
+        "options": [
+          {
+            "value": "government",
+            "label": "Government"
+          },
+          {
+            "value": "government_recognised",
+            "label": "Recognised by the Government"
+          },
+          {
+            "value": "school_recognised_by_central_or_state_board",
+            "label": "Recognised by a Central or State Board"
+          }
+        ],
+        "validation": null,
+        "help_text": null,
+        "is_active": true,
+        "sequence": 3
+      },
+      {
+        "field_key": "form.studying_outside_domicile_state",
+        "section": "institution",
+        "label": "Are you studying outside your home State/UT?",
+        "input_type": "checkbox",
+        "required": true,
+        "options": null,
+        "validation": null,
+        "help_text": null,
+        "is_active": true,
+        "sequence": 4
+      },
+      {
+        "field_key": "form.previous_award_for_same_class",
+        "section": "academic",
+        "label": "Have you already received this scholarship for the same class?",
+        "input_type": "checkbox",
+        "required": true,
+        "options": null,
+        "validation": null,
+        "help_text": null,
+        "is_active": true,
+        "sequence": 5
+      },
+      {
+        "field_key": "form.other_scholarship",
+        "section": "declarations",
+        "label": "Do you receive any other scholarship or stipend?",
+        "input_type": "checkbox",
+        "required": true,
+        "options": null,
+        "validation": null,
+        "help_text": null,
+        "is_active": true,
+        "sequence": 6
+      },
+      {
+        "field_key": "form.good_conduct_status",
+        "section": "declarations",
+        "label": "Has your institution confirmed your good conduct?",
+        "input_type": "checkbox",
+        "required": true,
+        "options": null,
+        "validation": null,
+        "help_text": null,
+        "is_active": true,
+        "sequence": 7
+      },
+      {
+        "field_key": "form.regular_attendance_confirmed",
+        "section": "declarations",
+        "label": "Has your institution confirmed your regular attendance?",
+        "input_type": "checkbox",
+        "required": true,
+        "options": null,
+        "validation": null,
+        "help_text": null,
+        "is_active": true,
+        "sequence": 8
+      },
+      {
+        "field_key": "form.disability_allowance_claimed",
+        "section": "benefits",
+        "label": "Are you claiming the additional disability allowance?",
+        "input_type": "checkbox",
+        "required": true,
+        "options": null,
+        "validation": null,
+        "help_text": "Requires a valid certificate from the competent medical authority and officer verification.",
+        "is_active": true,
+        "sequence": 9
+      }
+    ],
+    "renewal": [
+      {
+        "field_key": "form.previous_class",
+        "section": "academic",
+        "label": "Previous class",
+        "input_type": "select",
+        "required": true,
+        "options": [
+          {
+            "value": "IX",
+            "label": "Class IX"
+          }
+        ],
+        "validation": null,
+        "help_text": null,
+        "is_active": true,
+        "sequence": 1
+      },
+      {
+        "field_key": "form.class_level",
+        "section": "academic",
+        "label": "Current class",
+        "input_type": "select",
+        "required": true,
+        "options": [
+          {
+            "value": "X",
+            "label": "Class X"
+          }
+        ],
+        "validation": null,
+        "help_text": null,
+        "is_active": true,
+        "sequence": 2
+      },
+      {
+        "field_key": "form.previous_class_result",
+        "section": "academic",
+        "label": "Previous class result",
+        "input_type": "select",
+        "required": true,
+        "options": [
+          {
+            "value": "pass",
+            "label": "Passed"
+          },
+          {
+            "value": "fail",
+            "label": "Failed"
+          },
+          {
+            "value": "repeated",
+            "label": "Repeated"
+          }
+        ],
+        "validation": null,
+        "help_text": null,
+        "is_active": true,
+        "sequence": 3
+      },
+      {
+        "field_key": "form.accommodation_type",
+        "section": "benefits",
+        "label": "Accommodation type",
+        "input_type": "radio",
+        "required": true,
+        "options": [
+          {
+            "value": "day_scholar",
+            "label": "Day scholar"
+          },
+          {
+            "value": "hosteller",
+            "label": "Hosteller"
+          }
+        ],
+        "validation": null,
+        "help_text": null,
+        "is_active": true,
+        "sequence": 4
+      },
+      {
+        "field_key": "form.school_type",
+        "section": "institution",
+        "label": "School type",
+        "input_type": "select",
+        "required": true,
+        "options": [
+          {
+            "value": "government",
+            "label": "Government"
+          },
+          {
+            "value": "government_recognised",
+            "label": "Recognised by the Government"
+          },
+          {
+            "value": "school_recognised_by_central_or_state_board",
+            "label": "Recognised by a Central or State Board"
+          }
+        ],
+        "validation": null,
+        "help_text": null,
+        "is_active": true,
+        "sequence": 5
+      },
+      {
+        "field_key": "form.previous_award_for_class_x",
+        "section": "academic",
+        "label": "Have you already received this scholarship for Class X?",
+        "input_type": "checkbox",
+        "required": true,
+        "options": null,
+        "validation": null,
+        "help_text": null,
+        "is_active": true,
+        "sequence": 6
+      },
+      {
+        "field_key": "form.previous_award_for_same_class",
+        "section": "academic",
+        "label": "Have you already received this scholarship for the same class?",
+        "input_type": "checkbox",
+        "required": true,
+        "options": null,
+        "validation": null,
+        "help_text": null,
+        "is_active": true,
+        "sequence": 7
+      },
+      {
+        "field_key": "form.other_scholarship",
+        "section": "declarations",
+        "label": "Do you receive any other scholarship or stipend?",
+        "input_type": "checkbox",
+        "required": true,
+        "options": null,
+        "validation": null,
+        "help_text": null,
+        "is_active": true,
+        "sequence": 8
+      },
+      {
+        "field_key": "form.good_conduct_status",
+        "section": "declarations",
+        "label": "Has your institution confirmed your good conduct?",
+        "input_type": "checkbox",
+        "required": true,
+        "options": null,
+        "validation": null,
+        "help_text": null,
+        "is_active": true,
+        "sequence": 9
+      },
+      {
+        "field_key": "form.regular_attendance_confirmed",
+        "section": "declarations",
+        "label": "Has your institution confirmed your regular attendance?",
+        "input_type": "checkbox",
+        "required": true,
+        "options": null,
+        "validation": null,
+        "help_text": null,
+        "is_active": true,
+        "sequence": 10
+      },
+      {
+        "field_key": "form.disability_allowance_claimed",
+        "section": "benefits",
+        "label": "Are you claiming the additional disability allowance?",
+        "input_type": "checkbox",
+        "required": true,
+        "options": null,
+        "validation": null,
+        "help_text": null,
+        "is_active": true,
+        "sequence": 11
+      },
+      {
+        "field_key": "form.information_changed",
+        "section": "documents",
+        "label": "Has any of your information changed since the previous award?",
+        "input_type": "checkbox",
+        "required": true,
+        "options": null,
+        "validation": null,
+        "help_text": "If yes, upload updated documents as requested.",
+        "is_active": true,
+        "sequence": 12
+      }
+    ]
+  },
+  "document_requirements": [
+    {
+      "application_type": "both",
+      "slot_key": "aadhaar_details",
+      "label": "Aadhaar Card or Aadhaar Details",
+      "description": "Identity-related information and the Aadhaar linkage requirement specified by the scheme.",
+      "requirement_type": "mandatory",
+      "condition": null,
+      "accepted_formats": [
+        "pdf",
+        "jpg",
+        "jpeg",
+        "png"
+      ],
+      "max_size_mb": 5,
+      "expected_document_type": "identity_document",
+      "sequence": 1,
+      "ai_validation_policy": {
+        "role": "advisory_only",
+        "authenticity_proof": false,
+        "human_verification_required": true
+      },
+      "source_reference": "Pre-Matric required_documents.json PMDOC001 (listed_in_guideline)",
+      "is_active": true
+    },
+    {
+      "application_type": "both",
+      "slot_key": "domicile_certificate",
+      "label": "Domicile Certificate",
+      "description": "To establish the student's State or UT of domicile for scheme processing.",
+      "requirement_type": "mandatory",
+      "condition": null,
+      "accepted_formats": [
+        "pdf",
+        "jpg",
+        "jpeg",
+        "png"
+      ],
+      "max_size_mb": 5,
+      "expected_document_type": "domicile_certificate",
+      "sequence": 2,
+      "ai_validation_policy": {
+        "role": "advisory_only",
+        "authenticity_proof": false,
+        "human_verification_required": true
+      },
+      "source_reference": "Pre-Matric required_documents.json PMDOC002 (listed_in_guideline)",
+      "is_active": true
+    },
+    {
+      "application_type": "both",
+      "slot_key": "st_certificate",
+      "label": "Scheduled Tribe Certificate",
+      "description": "To provide evidence of the applicant's Scheduled Tribe category.",
+      "requirement_type": "mandatory",
+      "condition": null,
+      "accepted_formats": [
+        "pdf",
+        "jpg",
+        "jpeg",
+        "png"
+      ],
+      "max_size_mb": 5,
+      "expected_document_type": "st_caste_certificate",
+      "sequence": 3,
+      "ai_validation_policy": {
+        "role": "advisory_only",
+        "authenticity_proof": false,
+        "human_verification_required": true
+      },
+      "source_reference": "Pre-Matric required_documents.json PMDOC003 (listed_in_guideline)",
+      "is_active": true
+    },
+    {
+      "application_type": "both",
+      "slot_key": "income_certificate",
+      "label": "Family Income Certificate",
+      "description": "To establish the applicable annual gross family income. Not required for an orphan student supported by a guardian (income-condition exception, PM008).",
+      "requirement_type": "conditional",
+      "condition": {
+        "not": {
+          "fact": "derived.is_orphan_under_guardian",
+          "equals": true
+        }
+      },
+      "accepted_formats": [
+        "pdf",
+        "jpg",
+        "jpeg",
+        "png"
+      ],
+      "max_size_mb": 5,
+      "expected_document_type": "income_certificate",
+      "sequence": 4,
+      "carry_forward": true,
+      "ai_validation_policy": {
+        "role": "advisory_only",
+        "authenticity_proof": false,
+        "human_verification_required": true
+      },
+      "source_reference": "Pre-Matric required_documents.json PMDOC004 (listed_in_guideline)",
+      "is_active": true
+    },
+    {
+      "application_type": "both",
+      "slot_key": "disability_certificate",
+      "label": "Disability Certificate",
+      "description": "To support the claim for the applicable additional disability allowance.",
+      "requirement_type": "conditional",
+      "condition": {
+        "fact": "form.disability_allowance_claimed",
+        "equals": true
+      },
+      "accepted_formats": [
+        "pdf",
+        "jpg",
+        "jpeg",
+        "png"
+      ],
+      "max_size_mb": 5,
+      "expected_document_type": "disability_certificate",
+      "sequence": 5,
+      "ai_validation_policy": {
+        "role": "advisory_only",
+        "authenticity_proof": false,
+        "human_verification_required": true
+      },
+      "source_reference": "Pre-Matric required_documents.json PMDOC005 (required_if_applicable)",
+      "is_active": true
+    },
+    {
+      "application_type": "both",
+      "slot_key": "photograph",
+      "label": "Passport-size Photograph",
+      "description": "To provide the student's photograph for the application.",
+      "requirement_type": "mandatory",
+      "condition": null,
+      "accepted_formats": [
+        "jpg",
+        "jpeg",
+        "png"
+      ],
+      "max_size_mb": 5,
+      "expected_document_type": "student_photograph",
+      "sequence": 6,
+      "ai_validation_policy": {
+        "role": "advisory_only",
+        "authenticity_proof": false,
+        "human_verification_required": true
+      },
+      "source_reference": "Pre-Matric required_documents.json PMDOC006 (listed_in_guideline)",
+      "is_active": true
+    },
+    {
+      "application_type": "renewal",
+      "slot_key": "previous_application_reference",
+      "label": "Previous application reference",
+      "description": "Link to the previous Class IX application.",
+      "requirement_type": "mandatory",
+      "condition": null,
+      "accepted_formats": [
+        "pdf",
+        "jpg",
+        "jpeg",
+        "png"
+      ],
+      "max_size_mb": 5,
+      "expected_document_type": "application_reference",
+      "sequence": 101,
+      "ai_validation_policy": {
+        "role": "advisory_only",
+        "authenticity_proof": false,
+        "human_verification_required": true
+      },
+      "source_reference": "Project workflow requirement (Pre-Matric renewal_application_documents).",
+      "is_active": true
+    },
+    {
+      "application_type": "renewal",
+      "slot_key": "class_ix_result",
+      "label": "Class IX Result or Promotion Evidence",
+      "description": "School or institution academic record establishing promotion to Class X.",
+      "requirement_type": "mandatory",
+      "condition": null,
+      "accepted_formats": [
+        "pdf",
+        "jpg",
+        "jpeg",
+        "png"
+      ],
+      "max_size_mb": 5,
+      "expected_document_type": "academic_result",
+      "sequence": 102,
+      "ai_validation_policy": {
+        "role": "advisory_only",
+        "authenticity_proof": false,
+        "human_verification_required": true
+      },
+      "source_reference": "Pre-Matric required_documents.json renewal_application_documents.class_IX_result_or_promotion_evidence.",
+      "is_active": true
+    },
+    {
+      "application_type": "renewal",
+      "slot_key": "updated_documents",
+      "label": "Updated Documents (if information changed)",
+      "description": "Updated student/domicile/bank documents only when information changes or the portal requests them.",
+      "requirement_type": "conditional",
+      "condition": {
+        "fact": "form.information_changed",
+        "equals": true
+      },
+      "accepted_formats": [
+        "pdf",
+        "jpg",
+        "jpeg",
+        "png"
+      ],
+      "max_size_mb": 5,
+      "expected_document_type": "supporting_document",
+      "sequence": 103,
+      "ai_validation_policy": {
+        "role": "advisory_only",
+        "authenticity_proof": false,
+        "human_verification_required": true
+      },
+      "source_reference": "Pre-Matric required_documents.json renewal_application_documents.updated_documents.",
+      "is_active": true
+    }
+  ],
+  "benefit_components": [
+    {
+      "component_key": "pm_day_scholarship",
+      "label": "Scholarship — Day Scholar (₹225 × 10 months)",
+      "calc_kind": "per_month_fixed",
+      "applies_to": {
+        "fact": "form.accommodation_type",
+        "equals": "day_scholar"
+      },
+      "rate": 225,
+      "months": 10,
+      "params": null,
+      "is_additive": true,
+      "reference_note": null,
+      "source_reference": "Pre-Matric Guidelines 17 Oct 2022 §3.4 rates and duration (scholarship_amounts.csv / payment_rules.json)",
+      "sequence": 1,
+      "is_active": true
+    },
+    {
+      "component_key": "pm_hostel_scholarship",
+      "label": "Scholarship — Hosteller (₹525 × 10 months)",
+      "calc_kind": "per_month_fixed",
+      "applies_to": {
+        "fact": "form.accommodation_type",
+        "equals": "hosteller"
+      },
+      "rate": 525,
+      "months": 10,
+      "params": null,
+      "is_additive": true,
+      "reference_note": null,
+      "source_reference": "Pre-Matric Guidelines 17 Oct 2022 §3.4 rates and duration (scholarship_amounts.csv / payment_rules.json)",
+      "sequence": 2,
+      "is_active": true
+    },
+    {
+      "component_key": "pm_day_books",
+      "label": "Books and Ad-hoc Grant — Day Scholar",
+      "calc_kind": "per_year_fixed",
+      "applies_to": {
+        "fact": "form.accommodation_type",
+        "equals": "day_scholar"
+      },
+      "rate": 750,
+      "months": 1,
+      "params": null,
+      "is_additive": true,
+      "reference_note": null,
+      "source_reference": "Pre-Matric Guidelines 17 Oct 2022 §3.4 rates and duration (scholarship_amounts.csv / payment_rules.json)",
+      "sequence": 3,
+      "is_active": true
+    },
+    {
+      "component_key": "pm_hostel_books",
+      "label": "Books and Ad-hoc Grant — Hosteller",
+      "calc_kind": "per_year_fixed",
+      "applies_to": {
+        "fact": "form.accommodation_type",
+        "equals": "hosteller"
+      },
+      "rate": 1000,
+      "months": 1,
+      "params": null,
+      "is_additive": true,
+      "reference_note": null,
+      "source_reference": "Pre-Matric Guidelines 17 Oct 2022 §3.4 rates and duration (scholarship_amounts.csv / payment_rules.json)",
+      "sequence": 4,
+      "is_active": true
+    },
+    {
+      "component_key": "pm_disability_day",
+      "label": "Additional Disability Allowance — Day Scholar (₹600 × 12 months)",
+      "calc_kind": "per_month_fixed",
+      "applies_to": {
+        "all": [
+          {
+            "fact": "form.accommodation_type",
+            "equals": "day_scholar"
+          },
+          {
+            "fact": "form.disability_allowance_claimed",
+            "equals": true
+          },
+          {
+            "fact": "documents.disability_certificate",
+            "equals": "valid"
+          }
+        ]
+      },
+      "rate": 600,
+      "months": 12,
+      "params": null,
+      "is_additive": true,
+      "reference_note": null,
+      "source_reference": "Pre-Matric Guidelines 17 Oct 2022 §3.4 rates and duration (scholarship_amounts.csv / payment_rules.json)",
+      "sequence": 5,
+      "is_active": true
+    },
+    {
+      "component_key": "pm_disability_hostel",
+      "label": "Additional Disability Allowance — Hosteller (₹800 × 12 months)",
+      "calc_kind": "per_month_fixed",
+      "applies_to": {
+        "all": [
+          {
+            "fact": "form.accommodation_type",
+            "equals": "hosteller"
+          },
+          {
+            "fact": "form.disability_allowance_claimed",
+            "equals": true
+          },
+          {
+            "fact": "documents.disability_certificate",
+            "equals": "valid"
+          }
+        ]
+      },
+      "rate": 800,
+      "months": 12,
+      "params": null,
+      "is_additive": true,
+      "reference_note": null,
+      "source_reference": "Pre-Matric Guidelines 17 Oct 2022 §3.4 rates and duration (scholarship_amounts.csv / payment_rules.json)",
+      "sequence": 6,
+      "is_active": true
+    }
+  ],
+  "workflow": {
+    "version_label": "v1",
+    "status": "active",
+    "notes": "[Provisional configuration derived from repository research summaries; Pending verification OQ-08.] Institution review -> District review -> State/UT review -> Approved/Rejected. District-stage applicability for Pre-Matric is pending verification.",
+    "student_withdrawal": "before_review",
+    "stages": [
+      {
+        "stage_key": "INSTITUTION_REVIEW",
+        "label": "Institution Review",
+        "sequence": 1,
+        "is_review_stage": true,
+        "is_terminal": false,
+        "description": "Institution Nodal Officer verifies the application."
+      },
+      {
+        "stage_key": "DISTRICT_REVIEW",
+        "label": "District Review",
+        "sequence": 2,
+        "is_review_stage": true,
+        "is_terminal": false,
+        "description": "District Nodal Officer reviews forwarded applications."
+      },
+      {
+        "stage_key": "STATE_REVIEW",
+        "label": "State/UT Review",
+        "sequence": 3,
+        "is_review_stage": true,
+        "is_terminal": false,
+        "description": "State/UT Nodal Officer approves or rejects."
+      },
+      {
+        "stage_key": "APPROVED",
+        "label": "Approved",
+        "sequence": 4,
+        "is_review_stage": false,
+        "is_terminal": true,
+        "description": "Approved by State/UT authority; sanction is generated separately."
+      },
+      {
+        "stage_key": "REJECTED",
+        "label": "Rejected",
+        "sequence": 5,
+        "is_review_stage": false,
+        "is_terminal": true,
+        "description": "Rejected with recorded reason."
+      }
+    ],
+    "transitions": [
+      {
+        "from_stage_key": "INSTITUTION_REVIEW",
+        "action_key": "verify_forward",
+        "to_stage_key": "DISTRICT_REVIEW",
+        "allowed_role_codes": [
+          "INSTITUTION_OFFICER"
+        ],
+        "requires_reason": false,
+        "requires_remarks": false,
+        "requires_correction_items": false,
+        "condition": null,
+        "sequence": 1,
+        "is_active": true
+      },
+      {
+        "from_stage_key": "INSTITUTION_REVIEW",
+        "action_key": "request_correction",
+        "to_stage_key": "__CORRECTION__",
+        "allowed_role_codes": [
+          "INSTITUTION_OFFICER"
+        ],
+        "requires_reason": true,
+        "requires_remarks": false,
+        "requires_correction_items": true,
+        "condition": null,
+        "sequence": 2,
+        "is_active": true
+      },
+      {
+        "from_stage_key": "INSTITUTION_REVIEW",
+        "action_key": "remark",
+        "to_stage_key": "INSTITUTION_REVIEW",
+        "allowed_role_codes": [
+          "INSTITUTION_OFFICER"
+        ],
+        "requires_reason": false,
+        "requires_remarks": true,
+        "requires_correction_items": false,
+        "condition": null,
+        "sequence": 3,
+        "is_active": true
+      },
+      {
+        "from_stage_key": "INSTITUTION_REVIEW",
+        "action_key": "reject",
+        "to_stage_key": "REJECTED",
+        "allowed_role_codes": [
+          "INSTITUTION_OFFICER"
+        ],
+        "requires_reason": true,
+        "requires_remarks": false,
+        "requires_correction_items": false,
+        "condition": null,
+        "sequence": 4,
+        "is_active": true
+      },
+      {
+        "from_stage_key": "DISTRICT_REVIEW",
+        "action_key": "verify_forward",
+        "to_stage_key": "STATE_REVIEW",
+        "allowed_role_codes": [
+          "DISTRICT_OFFICER"
+        ],
+        "requires_reason": false,
+        "requires_remarks": false,
+        "requires_correction_items": false,
+        "condition": null,
+        "sequence": 5,
+        "is_active": true
+      },
+      {
+        "from_stage_key": "DISTRICT_REVIEW",
+        "action_key": "request_correction",
+        "to_stage_key": "__CORRECTION__",
+        "allowed_role_codes": [
+          "DISTRICT_OFFICER"
+        ],
+        "requires_reason": true,
+        "requires_remarks": false,
+        "requires_correction_items": true,
+        "condition": null,
+        "sequence": 6,
+        "is_active": true
+      },
+      {
+        "from_stage_key": "DISTRICT_REVIEW",
+        "action_key": "remark",
+        "to_stage_key": "DISTRICT_REVIEW",
+        "allowed_role_codes": [
+          "DISTRICT_OFFICER"
+        ],
+        "requires_reason": false,
+        "requires_remarks": true,
+        "requires_correction_items": false,
+        "condition": null,
+        "sequence": 7,
+        "is_active": true
+      },
+      {
+        "from_stage_key": "DISTRICT_REVIEW",
+        "action_key": "reject",
+        "to_stage_key": "REJECTED",
+        "allowed_role_codes": [
+          "DISTRICT_OFFICER"
+        ],
+        "requires_reason": true,
+        "requires_remarks": false,
+        "requires_correction_items": false,
+        "condition": null,
+        "sequence": 8,
+        "is_active": true
+      },
+      {
+        "from_stage_key": "STATE_REVIEW",
+        "action_key": "approve",
+        "to_stage_key": "APPROVED",
+        "allowed_role_codes": [
+          "STATE_OFFICER"
+        ],
+        "requires_reason": false,
+        "requires_remarks": false,
+        "requires_correction_items": false,
+        "condition": null,
+        "sequence": 9,
+        "is_active": true
+      },
+      {
+        "from_stage_key": "STATE_REVIEW",
+        "action_key": "reject",
+        "to_stage_key": "REJECTED",
+        "allowed_role_codes": [
+          "STATE_OFFICER"
+        ],
+        "requires_reason": true,
+        "requires_remarks": false,
+        "requires_correction_items": false,
+        "condition": null,
+        "sequence": 10,
+        "is_active": true
+      },
+      {
+        "from_stage_key": "STATE_REVIEW",
+        "action_key": "request_correction",
+        "to_stage_key": "__CORRECTION__",
+        "allowed_role_codes": [
+          "STATE_OFFICER"
+        ],
+        "requires_reason": true,
+        "requires_remarks": false,
+        "requires_correction_items": true,
+        "condition": null,
+        "sequence": 11,
+        "is_active": true
+      },
+      {
+        "from_stage_key": "STATE_REVIEW",
+        "action_key": "remark",
+        "to_stage_key": "STATE_REVIEW",
+        "allowed_role_codes": [
+          "STATE_OFFICER"
+        ],
+        "requires_reason": false,
+        "requires_remarks": true,
+        "requires_correction_items": false,
+        "condition": null,
+        "sequence": 12,
+        "is_active": true
+      }
+    ]
+  }
+}
