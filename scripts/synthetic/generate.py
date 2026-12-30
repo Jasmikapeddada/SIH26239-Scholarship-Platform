@@ -242,9 +242,12 @@ def main() -> int:
     parser.add_argument("--config", type=Path, default=people.CONFIG_PATH)
     parser.add_argument("--replace", action="store_true", help="delete the document folders of an earlier run first")
     args = parser.parse_args()
+    import name_pairs
     import signatures
+    import tampering
 
-    existing = [args.out / name for name in (*DOC_TYPES, *signatures.FOLDERS, "ground_truth", "splits") if (args.out / name).exists()]
+    folders = (*DOC_TYPES, *signatures.FOLDERS, tampering.FOLDER, "ground_truth", "splits")
+    existing = [args.out / name for name in folders if (args.out / name).exists()]
     if existing and not args.replace:
         parser.error(f"{args.out} already holds a document set. Choose another folder or add --replace.")
     for folder in existing:
@@ -252,6 +255,8 @@ def main() -> int:
     config = people.load_config(args.config)
     generate(args.out, config, log=print)
     signatures.generate(args.out, config, log=print)
+    tampering.generate(args.out, config, log=print)
+    name_pairs.generate(args.out, config)
     import validate
 
     return validate.report(args.out)

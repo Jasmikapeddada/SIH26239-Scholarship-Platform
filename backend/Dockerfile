@@ -16,5 +16,6 @@ COPY app ./app
 
 EXPOSE 8000
 
-# Apply database migrations, then start the API process.
-CMD ["sh", "-c", "python -m alembic upgrade head && exec uvicorn app.main:app --host 0.0.0.0 --port 8000"]
+# Apply database migrations, add missing reference data and demo accounts (development only),
+# then start the API process.
+CMD ["sh", "-c", "python -m alembic upgrade head && python -m app.seed --startup && exec uvicorn app.main:app --host 0.0.0.0 --port 8000"]

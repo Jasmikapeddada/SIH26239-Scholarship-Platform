@@ -207,12 +207,75 @@ def check_signatures(out: Path, config: dict[str, Any], *, same_bytes: bool = Tr
     return problems
 
 
+def check_tampering(out: Path, config: dict[str, Any], *, same_bytes: bool = True) -> list[str]:
+    truth, problems = out / "ground_truth", []
+    splits = {a["applicant_id"]: a["split"] for a in json.loads((truth / "applicants.json").read_text(encoding="utf-8"))}
+    rows = json.loads((truth / "tampering.json").read_text(encoding="utf-8"))
+    files = {r["file"]: r for r in rows}
+
+    def need(ok: bool, message: str) -> None:
+        if not ok:
+            problems.append(message)
+
+    need({f"tampering/{p.name}" for p in (out / "tampering").iterdir()} == set(files), "tampering: the folder and the list of files differ")
+    for split, types in config["tampering"]["types"].items():
+        for kind, wanted in types.items():
+            need(sum(r["split"] == split and r["type"] == kind for r in rows) == wanted, f"tampering: wrong number of {kind} in {split}")
+    for r in rows:
+        name, twin = r["file"], files.get(r["twin"])
+        need(r["split"] == splits[r["applicant_id"]], f"{name}: wrong split")
+        need((r["type"] != "none") == r["tampered"] == (r["corners"] is not None), f"{name}: the answers disagree with each other")
+        need("pasted_from" not in r or r["pasted_from"] is None or splits[r["pasted_from"]] == r["split"], f"{name}: pasted from another split")
+        same = ("twin", "applicant_id", "document_type", "finish", "first_jpeg_quality", "last_jpeg_quality", "width", "height")
+        if twin is None or twin["twin"] != name or twin["tampered"] == r["tampered"] or any(r[k] != twin[k] for k in same[1:]):
+            problems.append(f"{name}: its twin does not fit")
+            continue
+        path = out / name
+        if not path.is_file():
+            continue
+        need(not same_bytes or hashlib.sha256(path.read_bytes()).hexdigest() == r["sha256"], f"{name}: file changed since it was created")
+        need(path.stat().st_size < MAX_BYTES, f"{name}: too large to upload")
+        if r["tampered"] and (out / r["twin"]).is_file():
+            edited, clean = (np.asarray(read_image(out / f).convert("L"), dtype=int) for f in (name, r["twin"]))
+            need(edited.shape == (r["height"], r["width"]), f"{name}: size differs from the list")
+            (left, top), (right, bottom) = np.min(r["corners"], axis=0), np.max(r["corners"], axis=0)
+            changed = np.abs(edited - clean)
+            inside = changed[max(0, int(top)): int(bottom) + 1, max(0, int(left)): int(right) + 1]
+            need(inside.size > 0 and inside.max() > 40, f"{name}: nothing was changed in the marked area")
+            changed[max(0, int(top) - 18): int(bottom) + 19, max(0, int(left) - 18): int(right) + 19] = 0
+            need(changed.max() <= 2, f"{name}: something outside the marked area was changed")
+    return problems
+
+
+def check_name_pairs(out: Path, config: dict[str, Any]) -> list[str]:
+    from name_pairs import EXPECTED
+
+    with (out / "ground_truth/name_pairs.csv").open(encoding="utf-8-sig", newline="") as handle:
+        rows = list(csv.DictReader(handle))
+    applicants = {a["applicant_id"]: a for a in json.loads((out / "ground_truth/applicants.json").read_text(encoding="utf-8"))}
+    problems = [f"name pairs: wrong number of {kind}" for kind, wanted in config["name_pairs"]["counts"].items()
+                if sum(r["difference"] == kind for r in rows) != wanted]
+    if len({(r["name_1"], r["name_2"]) for r in rows}) != len(rows):
+        problems.append("name pairs: a pair is there twice")
+    for r in rows:
+        a = applicants[r["applicant_id"]]
+        if r["split"] != a["split"] or r["name_1"] != a["full_name"] or r["expected"] != EXPECTED[r["difference"]] or r["name_1"] == r["name_2"]:
+            problems.append(f"name pair {r['pair_id']} is wrong")
+    return problems
+
+
 def report(out: Path, *, same_bytes: bool = True) -> int:
     problems = check(out, load_config(), same_bytes=same_bytes)
     if (out / "signatures").is_dir():
         problems += check_signatures(out, load_config(), same_bytes=same_bytes)
     else:
-        print("There is no signatures folder, so only the documents were checked.")
+        print("There is no signatures folder, so the signatures were not checked.")
+    if (out / "tampering").is_dir():
+        problems += check_tampering(out, load_config(), same_bytes=same_bytes)
+    else:
+        print("There is no tampering folder, so the tampered documents were not checked.")
+    if (out / "ground_truth/name_pairs.csv").is_file():
+        problems += check_name_pairs(out, load_config())
     for problem in problems:
         print("PROBLEM", problem)
     print(f"{len(problems)} problems found" if problems else "All checks passed")

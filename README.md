@@ -84,7 +84,7 @@ The sections above describe the original research/dataset repository. The applic
 |---|---|
 | `backend/` | FastAPI + SQLAlchemy 2 + Alembic API (`/api/v1`). Accounts and roles, audit log, versioned scheme configuration, student applications and documents, and the rules, benefit, document and institution engines. |
 | `frontend/` | React + TypeScript + Vite + Tailwind SPA. Sign-in pages, public scheme pages, the student portal (profile, eligibility check, applications, documents, notifications), and the administrator's scheme configuration workspace. |
-| `scripts/synthetic/` | Creates and checks the 500 synthetic documents and the synthetic signatures in `05_Test_Data/synthetic_documents/` (not in Git). |
+| `scripts/synthetic/` | Creates and checks the 500 synthetic documents, the synthetic signatures, tampered documents and name pairs in `05_Test_Data/synthetic_documents/` (not in Git). |
 | `sample_documents/` | Placeholder files for trying uploads. Not real documents. |
 | `docs/` | Phase 0 knowledge baseline, Phase 1 design set (`docs/design/`), current status and decisions. |
 | `docker-compose.yml` | `db` (PostgreSQL 16), `api` (runs migrations on start) and `frontend` (nginx) services. |
@@ -101,7 +101,7 @@ cd backend
 python -m venv .venv
 .\.venv\Scripts\python.exe -m pip install -r requirements-dev.txt
 .\.venv\Scripts\python.exe -m alembic upgrade head
-.\.venv\Scripts\python.exe -m app.seed          # requires SEED_* variables for accounts, see .env.example
+.\.venv\Scripts\python.exe -m app.seed          # demo accounts, see below
 .\.venv\Scripts\python.exe -m uvicorn app.main:app --reload --port 8000
 ```
 
@@ -118,24 +118,37 @@ Open http://localhost:5173. The Vite dev server proxies `/api` and `/health` to 
 - Readiness (database + storage): http://localhost:8000/api/v1/health
 - OpenAPI docs (development only): http://localhost:8000/docs
 - Auth pages: `/login` (role choice), `/login/student`, `/login/officer`, `/register`, `/forgot-password`, `/reset-password`, `/change-password`; portals `/student`, `/officer`, `/admin`
-- Seed accounts are synthetic and controlled by env: admin `SEED_ADMIN_EMAIL` + `SEED_ADMIN_PASSWORD`; demo officers (`institution.officer@`, `district.officer@`, `state.officer@`, `ministry.officer@`, `committee.member@example.test`) and demo student `student@example.test` use `SEED_DEMO_PASSWORD`. `python -m app.seed` also creates fictional institutions students can choose when `SEED_DEMO_PASSWORD` is set. It is idempotent and skips account creation when the corresponding password variable is blank.
+- Demo accounts: see below.
+
+### Demo accounts (development only)
+
+| Role | Email | Password | Page |
+|---|---|---|---|
+| Student | `student@example.test` | `Team14@MoTA2` | Student sign in |
+| Officer | `state.officer@example.test` | `Team14@MoTA2` | Officer sign in |
+| Admin | `admin@example.test` | `Team14@MoTA1` | Officer sign in |
+
+`institution.officer@`, `district.officer@`, `ministry.officer@` and `committee.member@example.test` have the officer password too. All are fictional, and so are the institutions created with them.
+
+- **These passwords are public.** Never use them for a real account. Docker opens the website to your own PC only; change that with `FRONTEND_BIND` in `.env`, but then others on the network can sign in too.
+- To use your own passwords, set `SEED_ADMIN_PASSWORD` and `SEED_DEMO_PASSWORD` in `.env` before the first start. An existing account always keeps its password.
+- With `ENV=production` no demo account is created, and the API refuses to start while an `@example.test` account still has one of these passwords.
 
 ### Run with Docker Compose
 
 Prerequisites: Docker Engine/Desktop with Compose v2 running.
 
 ```powershell
-Copy-Item .env.example .env   # set SEED_ADMIN_PASSWORD / SEED_DEMO_PASSWORD before first seed
 docker compose up --build -d
-docker compose exec api python -m app.seed
 ```
 
 - Frontend (nginx): http://localhost:8080
 - API: http://localhost:8000/health and http://localhost:8000/api/v1/health
-- PostgreSQL 16: `localhost:5432` (credentials from `.env`)
-- The `api` container runs `python -m alembic upgrade head` before uvicorn starts. Seeding is a manual one-off command so it can use the passwords you choose.
+- PostgreSQL 16: `localhost:5432`
+- A `.env` file is optional. Copy `.env.example` to `.env` to change ports or passwords.
+- The `api` container applies migrations and adds missing reference data and demo accounts before the API starts.
 
-After updating the code, run `alembic upgrade head` and `python -m app.seed` again. The seed is safe to repeat.
+After updating the code, run `docker compose up --build -d` again. Without Docker, run `alembic upgrade head` and `python -m app.seed`. The seed is safe to repeat.
 
 Stop with `docker compose down` (add `-v` to remove local database/storage volumes).
 

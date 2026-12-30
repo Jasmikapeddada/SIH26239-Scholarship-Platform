@@ -205,3 +205,9 @@
   - Samples need separate consent, are encrypted, are seen only by the student and the assigned officer when there is a finding, and are deleted when consent is withdrawn. Refusing has no effect on the application.
 - **Test data:** invented signatures and signed pages were added to the synthetic set on 29 Dec 2026. They test the flow and compare methods, not real accuracy.
 - **Consequences:** needs a page signed by the student (OQ-28) and public signature sets for training, which is a limited exception to ADR-007. Expected accuracy on Indian scripts is well below the figures for CEDAR.
+
+## ADR-029 — Published demo accounts, created automatically in development
+- **Status:** `[Accepted]` (30 Dec 2026, owner's decision). Replaces the manual seed step of Phase 3.
+- **Decision:** the API container runs `python -m app.seed --startup`. In development it adds missing reference data and the fictional demo accounts, with passwords published in the code unless `.env` sets others. Existing accounts are never changed.
+- **Limits:** nothing is created in production, and the API refuses to start there while an `@example.test` account has a published password. The website listens on `127.0.0.1` unless `FRONTEND_BIND` says otherwise.
+- **Consequences:** anyone who can reach a development copy can sign in as administrator. Never put a development copy on the internet.

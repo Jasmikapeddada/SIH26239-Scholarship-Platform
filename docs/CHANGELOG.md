@@ -5,6 +5,20 @@ Format: `[Phase] - YYYY-MM-DD - summary` (newest first).
 
 ---
 
+## [Setup] - 2026-12-30 — Demo accounts are created automatically
+
+- `docker compose up --build -d` is now enough: in development the API container seeds reference data and the demo accounts when it starts. The owner chose to publish the demo passwords (`backend/app/seed/demo_accounts.py`, README).
+- Blank `SEED_*` values mean the published passwords. Existing accounts keep theirs.
+- Production creates no demo account and refuses to start while one still has a published password.
+- Docker opens the website to the same PC only (`FRONTEND_BIND`), because the passwords are public.
+
+## [Test data] - 2026-12-29 — Tampered documents and name pairs
+
+- Added `05_Test_Data/synthetic_documents/tampering/`: 200 edited documents (changed text, copied inside the page, pasted from another document, erased; 50 each) and an untouched twin of each, with the edited area recorded.
+- Added `ground_truth/name_pairs.csv`: 400 pairs of fictional names with the expected answer.
+- New `scripts/synthetic/tampering.py` and `name_pairs.py`; `validate.py` checks both. The earlier documents and signatures are unchanged.
+- The team's testing now counts tampering detection as step 7 and signature verification as step 8.
+
 ## [Test data] - 2026-12-29 — Synthetic signatures
 
 - Added 1,600 invented signatures (per applicant: 5 references, 5 genuine, 5 imitations, 1 pasted copy) and 100 signed declaration pages to `05_Test_Data/synthetic_documents/`, for the team's signature tests.

@@ -1,6 +1,6 @@
 # 10 — Student Signature Verification Design
 
-> Status: **planned, nothing built** (29 Dec 2026). The owner approved adding this after the Review 0 panel asked how a forged student signature would be detected. ADR-028, AI-14, STU-15, OQ-28. The team tests the methods first, as the sixth step of its algorithm testing. The build is in Phases 8 and 9.
+> Status: **planned, nothing built** (29 Dec 2026). The owner approved adding this after the Review 0 panel asked how a forged student signature would be detected. ADR-028, AI-14, STU-15, OQ-28. The team tests the methods first, as step 8 of its algorithm testing. The build is in Phases 8 and 9.
 
 ## 1. What it does, and what it can't do
 

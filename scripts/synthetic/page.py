@@ -52,6 +52,10 @@ class Page:
         self.draw = ImageDraw.Draw(self.image)
         self.texts: list[dict[str, Any]] = []
         self.fields: dict[str, list[dict[str, Any]]] = {}
+        self.regions: dict[str, list[Box]] = {}  # where photos, signatures and seals are
+        # The page before its synthetic marks, and the marks alone, so tampering.py can edit under the marks.
+        self.unmarked: Image.Image | None = None
+        self.marks: Image.Image | None = None
 
     @property
     def width(self) -> int:
@@ -83,7 +87,8 @@ class Page:
         if text.strip():
             self.texts.append({"text": text, "box": box})
         if field:
-            self.fields.setdefault(field, []).append({"text": text, "box": box})
+            face = {"x": start, "baseline": baseline, "size": size, "family": family, "bold": bold, "underline": underline, "fill": fill}
+            self.fields.setdefault(field, []).append({"text": text, "box": box, "face": face})
         return x
 
     def paragraph(self, x: float, y: float, width: float, parts: list[Any], size: int = 20, family: str = "verdana",
@@ -141,13 +146,19 @@ class Page:
 
     def paste(self, other: Page, x: int, y: int) -> None:
         self.image.paste(other.image, (x, y))
+        if self.unmarked and self.marks and other.unmarked and other.marks:
+            self.unmarked.paste(other.unmarked, (x, y))
+            self.marks.paste(other.marks, (x, y))
+        for name, boxes in other.regions.items():
+            self.regions.setdefault(name, []).extend((x0 + x, y0 + y, x1 + x, y1 + y) for x0, y0, x1, y1 in boxes)
 
         def moved(items: list[dict[str, Any]]) -> list[dict[str, Any]]:
             return [{"text": i["text"], "box": tuple(v + d for v, d in zip(i["box"], (x, y, x, y), strict=True))} for i in items]
 
         self.texts += moved(other.texts)
         for name, items in other.fields.items():
-            self.fields.setdefault(name, []).extend(moved(items))
+            faces = [{**i["face"], "x": i["face"]["x"] + x, "baseline": i["face"]["baseline"] + y} for i in items]
+            self.fields.setdefault(name, []).extend({**m, "face": f} for m, f in zip(moved(items), faces, strict=True))
 
     # Decoration. Every emblem, stamp, photo and code below is a made-up placeholder.
 
@@ -177,6 +188,7 @@ class Page:
         d.text((w / 2, h * 0.93), "NO REAL PERSON", font=font("sans", max(9, w // 10), True), fill="white", anchor="mm")
         self.image.paste(tile, (x, y))
         self.draw.rectangle((x, y, x + w, y + h), outline="#444", width=2)
+        self.regions.setdefault("photo", []).append((x, y, x + w, y + h))
 
     def fake_qr(self, x: int, y: int, size: int, rng: random.Random, modules: int = 33) -> None:
         """Random squares in the shape of a QR code. It holds no data and does not scan."""
@@ -207,6 +219,7 @@ class Page:
             points.append((x + w * (t + loop * math.sin(t * turns + phase)),
                            y + h / 2 + h * 0.45 * math.sin(freq * t * 6.28 + phase) * (1 - 0.6 * t) * math.cos(t * 3)))
         self.draw.line(points, fill=colour, width=3, joint="curve")
+        self.regions.setdefault("signature", []).append((x - 22, y - 6, x + w + 24, y + h + 10))
         self.text(x + w / 2, y + h - 8, "SPECIMEN", 13, bold=True, fill="#a33", align="center")
 
     def stamp(self, cx: int, cy: int, r: int, colour: str = "#3b3f8f") -> None:
@@ -218,6 +231,7 @@ class Page:
             d.text((c, c + r * dy), line, font=font("sans", max(10, r // 4), True), fill=colour, anchor="mm")
         layer = layer.rotate(12, resample=Image.Resampling.BICUBIC)
         self.image.paste(layer, (cx - r, cy - r), layer)
+        self.regions.setdefault("seal", []).append((cx - r, cy - r, cx + r + 4, cy + r + 4))
 
     def guilloche(self, cx: float, cy: float, rx: float, ry: float, colour: str, petals: int = 9, rings: int = 14) -> None:
         for ring in range(rings):
@@ -260,6 +274,7 @@ class Page:
                 x = round(self.width * (0.27 + 0.48 * c) - tile.width / 2 + (r % 2) * 30)
                 layer.alpha_composite(tile, (max(0, x), min(max(0, round((r + 0.5) * self.height / rows - tile.height / 2)),
                                                             self.height - tile.height)))
+        self.unmarked, self.marks = self.image.copy(), layer
         self.image.paste(layer, (0, 0), layer)
         if banner:
             d = self.draw

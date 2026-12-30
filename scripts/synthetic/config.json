@@ -39,5 +39,18 @@
       "clean": 18, "rotation": 12, "tilt": 12, "blur": 8, "noise": 6, "lighting": 6, "shadow": 6, "compression": 4,
       "low_resolution": 4, "combined": 4, "zerox": 20
     }
+  },
+  "tampering": {
+    "version": "1.0.0",
+    "types": {
+      "train": {"changed_text": 35, "copy_move": 35, "pasted_from_other": 35, "erased": 35},
+      "validation": {"changed_text": 8, "copy_move": 8, "pasted_from_other": 7, "erased": 7},
+      "test": {"changed_text": 7, "copy_move": 7, "pasted_from_other": 8, "erased": 8}
+    },
+    "finishes": {"high_quality": 0.45, "lower_quality": 0.15, "messaging_app": 0.2, "zerox": 0.2}
+  },
+  "name_pairs": {
+    "version": "1.0.0",
+    "counts": {"same": 40, "changed_order": 60, "ocr_error": 100, "initials": 60, "spelling": 40, "different_given_name": 60, "different_surname": 40}
   }
 }

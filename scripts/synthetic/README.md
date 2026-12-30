@@ -1,6 +1,6 @@
 # Synthetic documents
 
-Creates 500 fictional documents for training and testing: 100 Aadhaar-style cards, 100 income certificates, 100 community (caste) certificates and 100 marksheets, for 100 fictional applicants, plus 25 zerox (black-and-white) copies of each type. Each applicant has one of each, so details can be compared between documents. It also creates invented signatures and signed declaration pages: see "Signatures".
+Creates 500 fictional documents for training and testing: 100 Aadhaar-style cards, 100 income certificates, 100 community (caste) certificates and 100 marksheets, for 100 fictional applicants, plus 25 zerox (black-and-white) copies of each type. Each applicant has one of each, so details can be compared between documents. It also creates invented signatures and signed declaration pages: see "Signatures". It also makes edited copies of the documents and pairs of names: see "Tampered documents" and "Name pairs".
 
 **None of these files is an official document.** Every page has a red `SYNTHETIC — NOT VALID` banner and marks across the page. This can't be switched off.
 
@@ -14,7 +14,7 @@ backend\.venv\Scripts\python -m pip install -r backend\requirements-dev.txt
 backend\.venv\Scripts\python scripts\synthetic\generate.py --replace
 ```
 
-It takes about 8 minutes and checks itself at the end. To make only the signatures again, run `signatures.py --replace` instead; it leaves the 500 documents alone. To check an existing set:
+It takes about 12 minutes and checks itself at the end. To make only the signatures again, run `signatures.py --replace` instead; it leaves the 500 documents alone. `tampering.py --replace` does the same for the tampered documents and the name pairs. To check an existing set:
 
 ```powershell
 backend\.venv\Scripts\python scripts\synthetic\validate.py
@@ -34,6 +34,7 @@ The same settings, seed and library versions give the same files. Another Pillow
 | `ground_truth/expected_outcomes.json` | What a correct system should find for each applicant, and the results of the project's own rules. |
 | `ground_truth/summary.json` | Counts and settings. |
 | `signatures/`, `signed_declarations/` | See "Signatures" below. |
+| `tampering/` | See "Tampered documents" below. |
 | `splits/` | 70 applicants for training, 15 for validation, 15 for testing. All documents of an applicant are in the same split. |
 
 ## Layouts
@@ -61,7 +62,7 @@ A missing, duplicate or wrong document needs no file of its own: leave a slot em
 
 ## Signatures
 
-For testing the signature check (step 7, `07_Document_Authenticity/Signature_Verification`). All are invented and drawn by a program from pen strokes, a different style for each applicant.
+For testing the signature check (step 8 of the team's testing). All are invented and drawn by a program from pen strokes, a different style for each applicant.
 
 `signatures/SIM-APP-0001/` and so on hold 16 pictures per applicant, 1,600 in all:
 
@@ -91,6 +92,49 @@ How to test: train only on rows with split `train`, choose the threshold on `val
 A simple comparison of stroke directions, tried once, had an equal error rate of about 20% on the imitations and 1% on other people's signatures. So the set is neither trivial nor impossible.
 
 These are computer-drawn, in English letters only. Their "forgeries" follow our own formula, so a good result shows that the code works, **not** that it catches real forgers. Use public sets of real signatures (CEDAR, BHSig260) for that.
+
+## Tampered documents
+
+For testing tampering detection (step 7 of the team's testing). `tampering/` holds 400 JPG files, `tamper_001.jpg` to `tamper_400.jpg`: 200 edited documents and an untouched twin of each. Two documents of every applicant were used, with the same text and layout as in the main folders.
+
+| Type | Files | What was done |
+|---|---|---|
+| `changed_text` | 50 | A name, date, income or mark was typed over, with the same or another font |
+| `copy_move` | 50 | A digit, seal or signature was copied from one place to another on the same page |
+| `pasted_from_other` | 50 | A photo, signature or text was pasted in from another applicant's document |
+| `erased` | 50 | A value was covered with paper colour or blurred |
+
+A twin has the same scan noise, first saving and last saving. Only the edited area is different, so file size, quality and format can't give the answer away. File numbers are in random order. The last saving is `high_quality` (91 of the 200 pairs), `lower_quality` (29), `messaging_app` (40: made smaller and compressed) or `zerox` (40).
+
+`ground_truth/tampering.csv` has the answers: `tampered` (yes or no), `type`, `method`, `field`, `original_text`, `shown_text`, `area` (the edited part, `left top right bottom` in pixels), `copied_from_area`, `finish`, and the name of the twin. `tampering.json` adds exact corners, JPEG qualities and checksums.
+
+Rules for a fair test:
+
+- Give the method the picture only. Never compare a file with its twin while detecting; real uploads have no twin.
+- Report how many edited files were found, how many untouched files were wrongly flagged, and whether the right area was marked. Give each type and each `finish` separately.
+- 140 edited files are for training, 30 for validation and 30 for testing, by the applicant split.
+
+A simple trial shows this is hard. Error level analysis with one fixed quality of 90 did no better than guessing on whole pages. Trying the qualities 70 to 88 and keeping the best fit gave an area under the ROC curve of 0.75 on `high_quality` files (0.5 is guessing, 1.0 is perfect). It stayed at about 0.5 on `lower_quality`, `messaging_app` and `zerox` files. The trial used all 200 pairs and was not tuned.
+
+The marks across the page run on over each edit, so they don't show where it is. Edits were made by a program: good results don't prove that real forgeries would be found.
+
+## Name pairs
+
+For testing name matching between documents (step 6). `ground_truth/name_pairs.csv` has 400 rows: two names, `difference` and `expected`. Compare `name_1` with `name_2` and check the result against `expected`. `difference` is only for the report; a method must not use it.
+
+| `difference` | Rows | `expected` | Example |
+|---|---|---|---|
+| `same` (capitals, spaces, title) | 40 | MATCH | Ragikonda Revathi, RAGIKONDA REVATHI |
+| `changed_order` | 60 | MATCH | Maredukona Ravi, Ravi Maredukona |
+| `ocr_error` | 100 | MATCH | Gaddivanam Ravi, Gadd1vanam Ravi |
+| `initials` | 60 | NEEDS_REVIEW | Tellakaluva Sarala, T. Sarala |
+| `spelling` | 40 | NEEDS_REVIEW | Meghamala Anitha, Meghamala Anita |
+| `different_given_name` | 60 | MISMATCH | Selayeti Suresh, Selayeti Mahesh |
+| `different_surname` | 40 | MISMATCH | Ragikonda Lokesh, Tellakaluva Lokesh |
+
+280 rows are for training or choosing limits, 60 for validation, 60 for testing. With limits chosen on the training rows, a single similarity score gave the expected answer on 53% (Levenshtein), 63% (Jaro-Winkler) and 70% (token sort) of the test rows. Extra rules for initials and for comparing surname and given name separately are needed.
+
+`expected` for `spelling` and `initials` is this project's choice: an officer looks at them.
 
 ## What is fictional
 

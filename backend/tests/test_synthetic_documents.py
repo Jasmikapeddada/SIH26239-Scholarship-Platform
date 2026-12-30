@@ -16,8 +16,10 @@ sys.path.insert(0, str(SCRIPTS))
 
 import effects  # noqa: E402
 import generate  # noqa: E402
+import name_pairs  # noqa: E402
 import people  # noqa: E402
 import signatures  # noqa: E402
+import tampering  # noqa: E402
 import templates  # noqa: E402
 import validate  # noqa: E402
 from page import Page  # noqa: E402
@@ -207,3 +209,44 @@ def test_the_red_marks_stay_off_the_signature(config, applicants):
         inside = np.asarray(page.image).astype(int)[top + 4:bottom - 4, left + 4:right - 4]
         assert np.ptp(inside, axis=2).max() <= 4
         assert np.ptp(np.asarray(page.image).astype(int), axis=2).max() > 100
+
+
+def test_a_tampered_document_differs_from_its_twin_only_in_the_marked_area(tmp_path, config):
+    tampering.generate(tmp_path, config, limit=4)
+    rows = json.loads((tmp_path / "ground_truth/tampering.json").read_text(encoding="utf-8"))
+    assert len(rows) == 8
+    files = {r["file"]: r for r in rows}
+    for r in (r for r in rows if r["tampered"]):
+        twin = files[r["twin"]]
+        assert not twin["tampered"]
+        assert all(twin[k] == r[k] for k in ("finish", "last_jpeg_quality", "applicant_id"))
+        pictures = [np.asarray(Image.open(tmp_path / f).convert("L")).astype(int) for f in (r["file"], r["twin"])]
+        changed = np.abs(pictures[0] - pictures[1])
+        (left, top), (right, bottom) = np.min(r["corners"], axis=0), np.max(r["corners"], axis=0)
+        assert changed.max() > 40
+        changed[max(0, int(top) - 18):int(bottom) + 19, max(0, int(left) - 18):int(right) + 19] = 0
+        assert changed.max() <= 2
+
+
+def test_tampering_plan_keeps_the_splits_and_counts(config, applicants):
+    jobs = tampering.plan(config, applicants)
+    assert len({(j["applicant"]["applicant_id"], j["document_type"]) for j in jobs}) == len(jobs) == 200
+    assert all(j["split"] == j["applicant"]["split"] for j in jobs)
+    assert {t: sum(j["type"] == t for j in jobs) for t in tampering.EDITS} == dict.fromkeys(tampering.EDITS, 50)
+
+
+def test_name_pairs_have_the_right_answers(config, applicants):
+    rows = name_pairs.build(config)
+    assert rows == name_pairs.build(config)
+    assert len(rows) == len({(r["name_1"], r["name_2"]) for r in rows}) == 400
+    split = {a["applicant_id"]: a["split"] for a in applicants}
+    people_named = {a["full_name"] for a in applicants}
+    for r in rows:
+        assert r["split"] == split[r["applicant_id"]]
+        surname, given = r["name_1"].split()
+        if r["difference"] == "different_given_name":
+            assert r["name_2"].split()[0] == surname
+            assert r["name_2"].split()[1] != given
+        if r["difference"] == "ocr_error":
+            # A misread name must not turn into another applicant's name, or the answer would be wrong.
+            assert r["name_2"] not in people_named

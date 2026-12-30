@@ -1,15 +1,15 @@
 # SIH26239 — Development Status
 
-> **Last updated:** 29 December 2026 (500 synthetic documents, and synthetic signatures for the team's tests). Section 0 is the current position; sections 3 to 3e are history.
+> **Last updated:** 29 December 2026 (500 synthetic documents, and synthetic signatures, tampered documents and name pairs for the team's tests). Section 0 is the current position; sections 3 to 3e are history.
 > **How to use:** Update this file at the end of every working session. It is the short status snapshot; session memory and instructions live in `docs/PROJECT_MASTER_CONTEXT.md`.
 
 ---
 
 ## 0. Current position (29 December 2026)
 
-**Completed:** Phase A and Phases 4 to 7 for Pre-Matric, Post-Matric and NFST. Phase 7 made 500 synthetic documents (for each of Aadhaar, income, caste and marksheet: 100 documents and 25 zerox copies) with their correct answers. Also 1,600 invented signatures and 100 signed declaration pages for the team's signature tests. Audit defects D1–D9 and D11, and S1–S4, are fixed.
+**Completed:** Phase A and Phases 4 to 7 for Pre-Matric, Post-Matric and NFST. Phase 7 made 500 synthetic documents (for each of Aadhaar, income, caste and marksheet: 100 documents and 25 zerox copies) with their correct answers. Also 1,600 invented signatures and 100 signed declaration pages, 200 tampered documents with untouched twins, and 400 name pairs for the team's tests. Audit defects D1–D9 and D11, and S1–S4, are fixed.
 
-**Verified:** 327 backend tests (after the signatures were added) and 54 frontend tests (Phase 6, not changed since); the document checker found no problems in the 500 files or in the signature files; an OCR trial read 94% of the printed fields on the readable documents and 96% on the zerox copies. From Phase 6: ruff, ESLint and build clean; upgrade, seed and simultaneous uploads on PostgreSQL 16; the full document journey in Chrome. Docker Compose was not run.
+**Verified:** 335 backend tests (after the automatic demo accounts were added) and 54 frontend tests (Phase 6, not changed since); the document checker found no problems in the 500 files the signatures, the tampered documents or the name pairs; an OCR trial read 94% of the printed fields on the readable documents and 96% on the zerox copies. From Phase 6: ruff, ESLint and build clean; upgrade, seed and simultaneous uploads on PostgreSQL 16; the full document journey in Chrome. Docker Compose was not run.
 
 **Remaining:** Phases 8–13. Top Class and NOS are **on hold** until the team supplies their data; do not configure them before the owner says so.
 
@@ -34,9 +34,9 @@
 | Application code written | Backend: 26 tables (19 foundation + 7 scheme-configuration tables), Alembic `0001_foundation` + `0002_scheme_config`, idempotent seed + config-bundle loader, auth service/routes, rules/benefits/documents/institution-eligibility engines, public catalogue + student discovery + admin scheme configuration APIs. Frontend: auth flows/guards/portal shells, public scheme catalogue + detail, student scheme discovery + config detail, admin scheme catalogue + version workspace (tabs, JSON edit modals, activation/retirement) |
 | Repo branch / state | Working copy is this local folder. Phases 0–3 are in Git history (`dc9ec4a`); Phase 4 was never committed. Nothing is pushed without the owner's approval |
 | Schema migrations | `0005_documents` (documents table, reuse setting), after `0004_applications` (8 application tables, 4 columns), `0003_refresh_token_family`, `0001_foundation` (19 tables) + `0002_scheme_config` (7 new tables + `scheme_versions` columns + enum check constraints; partial unique index one active version per scheme+year); upgrade/`alembic check`/downgrade verified on SQLite (tests) and PostgreSQL 16 (Docker) |
-| Tests | Backend 327 pytest tests and frontend 54 Vitest tests passing (6 files) |
+| Tests | Backend 335 pytest tests and frontend 54 Vitest tests passing (6 files) |
 | AI models trained | None |
-| Datasets | `05_Test_Data/synthetic_documents/`, 500 documents (version 1.1.0), 1,600 signatures and 100 declaration pages (version 1.0.0), not in Git; made by `scripts/synthetic/` |
+| Datasets | `05_Test_Data/synthetic_documents/`, 500 documents (version 1.1.0), 1,600 signatures and 100 declaration pages, 400 tampering files, 400 name pairs (each version 1.0.0), not in Git; made by `scripts/synthetic/` |
 
 ---
 
